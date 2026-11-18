@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import "./target-planner.css";
 
 import { StandaloneTargetPlanner } from "@/components/calculators/StandaloneTargetPlanner";
 import { WhatsAppContact } from "@/components/feedback/WhatsAppContact";
@@ -67,7 +68,7 @@ export default async function TargetGpaCalculatorPage() {
   const pageUrl = routes.targetPlanner();
 
   return (
-    <>
+    <div className="target-page">
       <JsonLd
         data={webPageJsonLd({
           name: targetPlannerPageContent.heading,
@@ -83,6 +84,7 @@ export default async function TargetGpaCalculatorPage() {
       />
 
       <PageHero
+        artwork={<div className="target-dial"><span /></div>}
         eyebrow={targetPlannerPageContent.eyebrow}
         title={targetPlannerPageContent.heading}
         description={targetPlannerPageContent.intro}
@@ -92,16 +94,16 @@ export default async function TargetGpaCalculatorPage() {
         ]}
       />
 
-      <Container className="py-6 sm:py-12">
+      <Container className="target-sections py-5 sm:py-8">
         {/* The planner reads the URL in the browser, so it needs a Suspense boundary. */}
         <Suspense
           fallback={
             <div
               aria-busy="true"
-              className="min-h-[18rem] rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-brand-50 p-4 sm:p-8"
+              className="min-h-[18rem] rounded-3xl border border-violet-200 bg-brand-900 p-4 sm:p-8"
             >
-              <h2 className="text-xl font-bold text-ink-900 sm:text-2xl">What GPA gets you there?</h2>
-              <p className="mt-3 text-sm text-ink-700">Loading the planner...</p>
+              <h2 className="text-xl font-bold text-marker-200 sm:text-2xl">What GPA gets you there?</h2>
+              <p className="mt-3 text-sm text-brand-100">Loading the planner...</p>
             </div>
           }
         >
@@ -109,7 +111,7 @@ export default async function TargetGpaCalculatorPage() {
         </Suspense>
 
         {/* ---------- How it works ---------- */}
-        <Reveal as="section" className="mt-9 sm:mt-12" aria-labelledby="how-it-works-heading">
+        <Reveal as="section" className="target-steps mt-9 sm:mt-12" aria-labelledby="how-it-works-heading">
           <h2 id="how-it-works-heading" className="text-xl font-bold text-ink-900 sm:text-2xl">
             {targetPlannerPageContent.howItWorksHeading}
           </h2>
@@ -128,7 +130,7 @@ export default async function TargetGpaCalculatorPage() {
         </Reveal>
 
         {/* ---------- Glossary ---------- */}
-        <Reveal as="section" className="mt-9 sm:mt-12" aria-labelledby="glossary-heading">
+        <Reveal as="section" className="target-glossary mt-9 sm:mt-12" aria-labelledby="glossary-heading">
           <h2 id="glossary-heading" className="text-xl font-bold text-ink-900 sm:text-2xl">
             {targetPlannerPageContent.glossaryHeading}
           </h2>
@@ -144,7 +146,7 @@ export default async function TargetGpaCalculatorPage() {
         </Reveal>
 
         {/* ---------- Worked examples ---------- */}
-        <Reveal as="section" className="mt-9 sm:mt-10" aria-labelledby="worked-example-heading">
+        <Reveal as="section" className="target-examples mt-9 sm:mt-10" aria-labelledby="worked-example-heading">
           <h2 id="worked-example-heading" className="text-xl font-bold text-ink-900 sm:text-2xl">
             {targetPlannerPageContent.worked.heading}
           </h2>
@@ -167,7 +169,7 @@ export default async function TargetGpaCalculatorPage() {
         </Reveal>
 
         {/* ---------- FAQ ---------- */}
-        <Reveal as="section" className="mt-9 sm:mt-10" aria-labelledby="faq-heading">
+        <Reveal as="section" className="target-faq mt-9 sm:mt-10" aria-labelledby="faq-heading">
           <h2 id="faq-heading" className="text-xl font-bold text-ink-900 sm:text-2xl">
             {targetPlannerPageContent.faqHeading}
           </h2>
@@ -212,6 +214,6 @@ export default async function TargetGpaCalculatorPage() {
 
         <WhatsAppContact className="mt-12" message={generalFeedbackMessage()} />
       </Container>
-    </>
+    </div>
   );
 }

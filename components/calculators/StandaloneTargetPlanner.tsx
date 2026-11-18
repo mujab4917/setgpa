@@ -68,21 +68,21 @@ export function StandaloneTargetPlanner({ universities }: StandaloneTargetPlanne
     return (
       <section
         id="target-planner-setup"
-        className="scroll-mt-24 rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-brand-50 p-4 sm:p-8"
+        className="target-setup scroll-mt-24"
       >
-        <h2 className="text-xl font-bold text-ink-900 sm:text-2xl">What GPA gets you there?</h2>
+        <h2 className="target-setup-title">What GPA gets you there?</h2>
 
         {!useManualScale ? (
           <div className="mt-4 sm:mt-6">
-            <h3 className="text-sm font-semibold text-ink-900">{targetPlannerPageContent.universityPickerHeading}</h3>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-ink-700">{targetPlannerPageContent.universityPickerBody}</p>
-            <div className="mt-3 rounded-2xl bg-white p-3.5 shadow-sm sm:mt-4 sm:p-5">
+            <h3 className="target-search-heading">{targetPlannerPageContent.universityPickerHeading}</h3>
+            <p className="target-search-intro">{targetPlannerPageContent.universityPickerBody}</p>
+            <div className="target-search-box">
               <UniversityGradingPicker universities={universities} onSelect={setUniversity} />
             </div>
             <button
               type="button"
               onClick={() => setUseManualScale(true)}
-              className="mt-4 text-sm font-semibold text-violet-700 hover:text-violet-800 hover:underline"
+              className="target-manual-link"
             >
               {targetPlannerPageContent.scaleFallbackToggle}
             </button>

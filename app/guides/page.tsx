@@ -5,12 +5,11 @@ import { GuideBrowser } from "@/components/guides/GuideBrowser";
 import { GuideCover } from "@/components/guides/GuideCover";
 import { GuideHeroBand } from "@/components/guides/GuideHeroBand";
 import { GuideCta } from "@/components/guides/GuideParts";
+import { QuickAnswers } from "@/components/guides/QuickAnswers";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
-import { articles } from "@/data/articles";
 import { getSummary, guideSummaries } from "@/data/guide-index";
-import { gpaVsCgpaFaq, howToFaq } from "@/data/guides";
 import { routes } from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo/schema";
@@ -41,22 +40,9 @@ const goals = [
   { href: routes.cgpaFullForm(), heading: "I want the terms explained", hint: "CGPA, SGPA and GPA in plain words" },
 ];
 
-/** First question of every guide, then the second of the newest ones: 8 quick answers. */
-function quickAnswers() {
-  const faqs = [
-    ...articles.map((a) => ({ href: routes.guide(a.slug), category: a.category, faq: a.faq })),
-    { href: routes.howToCalculateGpa(), category: "Basics", faq: howToFaq },
-    { href: routes.gpaVsCgpa(), category: "Basics", faq: gpaVsCgpaFaq },
-  ];
-  const firsts = faqs.map((f) => ({ href: f.href, category: f.category, question: f.faq[0].question }));
-  const seconds = faqs.slice(0, 3).map((f) => ({ href: f.href, category: f.category, question: f.faq[1].question }));
-  return [...firsts, ...seconds];
-}
-
 export default function GuidesPage() {
   const [lead] = guideSummaries;
   const start = getSummary(routes.howToCalculateGpa());
-  const answers = quickAnswers();
 
   return (
     <>
@@ -212,37 +198,7 @@ export default function GuidesPage() {
       )}
 
       {/* ---------- Quick answers ---------- */}
-      <section aria-labelledby="answers-heading" className="bg-white/60 py-12 sm:py-16">
-        <Container>
-          <h2 id="answers-heading" className="font-serif text-3xl font-semibold text-ink-900 sm:text-4xl">
-            Quick answers
-          </h2>
-          <p className="mt-2 max-w-xl text-ink-700">The questions students ask most, each answered in its guide.</p>
-          <ul className="mt-7 divide-y divide-ink-900/10 overflow-hidden rounded-3xl border border-ink-900/10 bg-white">
-            {answers.map((item) => (
-              <li key={item.question}>
-                <Link
-                  href={`${item.href}#faq-heading`}
-                  className="flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-brand-50 sm:px-7 sm:py-5"
-                >
-                  <span>
-                    <span className="block text-xs font-bold text-terracotta-600">{item.category}</span>
-                    <span className="mt-0.5 block font-serif text-lg font-semibold leading-snug text-ink-900">
-                      {item.question}
-                    </span>
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink-900/20 text-ink-900"
-                  >
-                    &rsaquo;
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      <QuickAnswers />
 
       {/* ---------- Closing band ---------- */}
       <Container className="pb-12 sm:pb-16">

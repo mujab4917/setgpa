@@ -101,7 +101,7 @@ export function UniversityGradingPicker({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={onKeyDown}
-          placeholder="Type a university or city, e.g. FAST or Lahore"
+          placeholder="University or city, e.g. FAST"
           autoComplete="off"
           role="combobox"
           aria-expanded={hasQuery}
