@@ -1,5 +1,7 @@
+import { JsonLd } from "@/components/seo/JsonLd";
 import { faqContent } from "@/data/site-content";
 import type { FaqItem } from "@/lib/seo/faq";
+import { faqJsonLd } from "@/lib/seo/schema";
 
 /**
  * FAQ list, rendered with native <details> elements.
@@ -8,13 +10,19 @@ import type { FaqItem } from "@/lib/seo/faq";
  * JavaScript, and the answer text stays in the HTML even while collapsed, so
  * search engines still read it.
  *
+ * The same items are also written out as FAQPage structured data, so every
+ * page that shows this list (home, universities, cities, guides) is marked up
+ * and the markup always matches what is on screen.
+ *
  * Server Component - no client JavaScript.
  */
 export function UniversityFaq({ items, serif = false }: { items: FaqItem[]; serif?: boolean }) {
   if (items.length === 0) return null;
 
   return (
-    <section aria-labelledby="faq-heading" className={serif ? "mt-16 scroll-mt-24" : "mt-8 scroll-mt-24 sm:mt-12"}>
+    <>
+      <JsonLd data={faqJsonLd(items)} />
+      <section aria-labelledby="faq-heading" className={serif ? "mt-16 scroll-mt-24" : "mt-8 scroll-mt-24 sm:mt-12"}>
       <h2
         id="faq-heading"
         className={serif ? "font-serif text-[1.65rem] font-semibold text-ink-900 sm:text-[2.1rem]" : "text-xl font-bold text-ink-900 sm:text-2xl"}
@@ -42,6 +50,7 @@ export function UniversityFaq({ items, serif = false }: { items: FaqItem[]; seri
           </details>
         ))}
       </div>
-    </section>
+      </section>
+    </>
   );
 }

@@ -5,15 +5,13 @@
  * validator report no errors and no warnings:
  *
  *   - Only types whose required fields we can always fill truthfully:
- *     Organization, WebSite, WebPage, CollectionPage, Article, BreadcrumbList
- *     and CollegeOrUniversity.
+ *     Organization, WebSite, WebPage, CollectionPage, Article, BreadcrumbList,
+ *     CollegeOrUniversity and FAQPage.
  *   - Every block is SELF-CONTAINED: author and publisher are written out in
  *     full instead of pointing at an @id defined on another page.
  *   - NOT used on purpose:
  *       WebApplication / SoftwareApplication - Google's rich-result version
  *         requires a star rating or review, which we must never invent.
- *       FAQPage - Google retired FAQ rich results in 2026; the visible FAQ
- *         text is what matters, not markup for a feature that no longer exists.
  *       HowTo - deprecated by Google.
  *       SearchAction - our search box is not a URL-based search.
  *
@@ -108,6 +106,28 @@ export function articleJsonLd(input: {
     dateModified: input.dateModified,
     author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
     publisher: organizationNode(),
+  };
+}
+
+/**
+ * FAQPage markup for a list of questions that is ALSO shown on the page.
+ *
+ * Google no longer shows expandable FAQ rich results for most sites, so this is
+ * not a ranking trick. It is accurate structured data that other search
+ * engines and AI tools can read. The rule that keeps it valid: it is built
+ * from the very same list the visitor sees (see UniversityFaq), so the markup
+ * can never claim a question or answer that is not on the page. Answers are
+ * plain text (FaqItem.answer).
+ */
+export function faqJsonLd(items: ReadonlyArray<{ question: string; answer: string }>) {
+  return {
+    "@context": CONTEXT,
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
   };
 }
 

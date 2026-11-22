@@ -15,7 +15,7 @@ import { getAllUniversitiesWithGrading } from "@/lib/queries/universities";
 import { routes } from "@/lib/routes";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo/schema";
+import { breadcrumbJsonLd, faqJsonLd, webPageJsonLd } from "@/lib/seo/schema";
 import { generalFeedbackMessage } from "@/lib/whatsapp";
 
 /**
@@ -169,6 +169,7 @@ export default async function TargetGpaCalculatorPage() {
         </Reveal>
 
         {/* ---------- FAQ ---------- */}
+        <JsonLd data={faqJsonLd(targetPlannerPageContent.faq)} />
         <Reveal as="section" className="target-faq mt-9 sm:mt-10" aria-labelledby="faq-heading">
           <h2 id="faq-heading" className="text-xl font-bold text-ink-900 sm:text-2xl">
             {targetPlannerPageContent.faqHeading}
