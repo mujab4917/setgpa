@@ -7,6 +7,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cityFocus } from "@/data/focus-pages";
+import { FocusSections } from "@/components/universities/FocusSections";
+import { UniversityFaq } from "@/components/universities/UniversityFaq";
 import { breadcrumbJsonLd } from "@/lib/seo/schema";
 
 import { WhatsAppContact } from "@/components/feedback/WhatsAppContact";
@@ -175,6 +177,9 @@ export default async function CityPage({ params }: CityPageProps) {
       </section>
 
         <CityGradingGuide cityName={city.name} citySlug={city.slug} universities={gradingOverview} />
+
+        {focus?.sections && <FocusSections sections={focus.sections} idPrefix="city" />}
+        {focus?.faq && <UniversityFaq items={focus.faq} />}
 
         <CampusScene key={city.slug} citySlug={city.slug} cityName={city.name} photo={cityPhotos[city.slug]} />
         {/* The focus intro replaced the description at the top, so show it here instead. */}

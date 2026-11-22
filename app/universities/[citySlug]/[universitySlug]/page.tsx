@@ -15,6 +15,7 @@ import { RelatedUniversities } from "@/components/universities/RelatedUniversiti
 import { UniversityFaq } from "@/components/universities/UniversityFaq";
 import { UniversityWorkedExample } from "@/components/universities/UniversityWorkedExample";
 import { universityFocus } from "@/data/focus-pages";
+import { FocusSections } from "@/components/universities/FocusSections";
 import { buildFocusFaq } from "@/lib/seo/focus-faq";
 import { Reveal } from "@/components/ui/Reveal";
 import { footerContent, universityPageContent } from "@/data/site-content";
@@ -111,7 +112,7 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
   // Questions generated from this university's own data (lib/seo/faq.ts).
   const faqItems = [
     ...buildUniversityFaq(university),
-    ...(focus ? buildFocusFaq(university, university.shortName ?? university.name) : []),
+    ...(focus ? buildFocusFaq(university, university.shortName ?? university.name, focus) : []),
   ];
 
   return (
@@ -203,6 +204,8 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
           secondSemester={focus.secondSemester}
         />
       )}
+
+      {focus?.sections && <FocusSections sections={focus.sections} idPrefix="uni" />}
 
         {/* ---------- Basic information ---------- */}
         <section aria-labelledby="university-info-heading" className="mt-9 sm:mt-16">

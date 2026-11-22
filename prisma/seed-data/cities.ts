@@ -184,6 +184,6 @@ export const cities: SeedCity[] = [
     slug: "kampala",
     tagline: "Uganda's capital and its main university city",
     description:
-      "Kampala is the capital of Uganda and its main centre for higher education. Ugandan universities grade on a 5.0 scale, not the 4.0 scale used in Pakistan, so each university here has its own grade table with its marks bands. Pick your university to open a calculator that uses those rules.",
+      "Kampala is the capital of Uganda and its main centre for higher education. Makerere, Uganda's oldest public university, grades on a 5.0 scale rather than the 4.0 scale used in Pakistan, so each university here has its own grade table with its marks bands. Pick your university to open a calculator that uses those rules.",
   },
 ];
