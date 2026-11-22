@@ -11,6 +11,7 @@ export const REGION_ORDER = [
   "Islamabad",
   "Balochistan",
   "Azad Kashmir",
+  "Uganda",
   "Other",
 ] as const;
 
@@ -41,6 +42,7 @@ const CITY_REGION: Record<string, Region> = {
   islamabad: "Islamabad",
   quetta: "Balochistan",
   muzaffarabad: "Azad Kashmir",
+  kampala: "Uganda",
 };
 
 export function getRegion(citySlug: string): Region {

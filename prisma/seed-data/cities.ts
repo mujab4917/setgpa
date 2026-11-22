@@ -179,4 +179,11 @@ export const cities: SeedCity[] = [
     description:
       "Muzaffarabad is the capital of Azad Jammu and Kashmir and hosts the region's principal university and medical college.",
   },
+  {
+    name: "Kampala",
+    slug: "kampala",
+    tagline: "Uganda's capital and its main university city",
+    description:
+      "Kampala is the capital of Uganda and its main centre for higher education. Ugandan universities grade on a 5.0 scale, not the 4.0 scale used in Pakistan, so each university here has its own grade table with its marks bands. Pick your university to open a calculator that uses those rules.",
+  },
 ];

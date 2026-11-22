@@ -68,10 +68,10 @@ export const cityOrder = {
 
 /** The /cities page. */
 export const citiesPageContent = {
-  metaTitle: "GPA Calculator by City: Universities in Pakistan",
+  metaTitle: "GPA Calculator by City: Pakistan and Uganda",
   metaDescription:
-    "Choose your city to find your university's GPA and CGPA calculator. Browse every Pakistani city we cover, each university with its own grade table.",
-  heading: "GPA calculators by city in Pakistan",
+    "Choose your city to find your university's GPA and CGPA calculator. Browse every city we cover in Pakistan and Uganda, each university with its own grade table.",
+  heading: "GPA calculators by city",
   intro:
     "Pick the city your campus is in to see the universities covered there. Every university has its own grade table, so the calculator you get matches the rules your department actually uses.",
   searchLabel: "Search for a city",
@@ -82,14 +82,14 @@ export const citiesPageContent = {
 } as const;
 
 export const homeContent = {
-  heroEyebrow: "Built for Pakistani students",
+  heroEyebrow: "Built for Pakistani students, now covering Uganda",
   heroHeading: "Pakistan University GPA & CGPA Calculator",
   heroSubheading:
     "Find your university and calculate your GPA or CGPA according to its own grading system.",
   heroIntro:
-    "Every university in Pakistan uses a slightly different grade table. A grade that is worth 4.00 at one university may be worth 3.67 at another, so a generic calculator gives you the wrong number. This site keeps one grade table per university and feeds it into the same calculator, so the result matches the rules your own department uses.",
+    "Every university uses a slightly different grade table. A grade that is worth 4.00 at one university may be worth 3.67 at another, so a generic calculator gives you the wrong number. This site keeps one grade table per university and feeds it into the same calculator, so the result matches the rules your own department uses.",
 
-  citiesHeading: "Cities in Pakistan",
+  citiesHeading: "Cities we cover",
   citiesSubheading: "Find university GPA and CGPA calculators by city.",
   citiesEmptyMessage:
     "No cities are available yet. Please check back soon.",
@@ -204,7 +204,7 @@ export const targetPlannerPageContent = {
       icon: "shield",
       tone: "amber",
       ratio: 0.5,
-      description: "The floor most Pakistani universities use before academic probation kicks in.",
+      description: "The floor most universities use before academic probation kicks in.",
     },
     {
       key: "good",
@@ -297,7 +297,7 @@ export const targetPlannerPageContent = {
     {
       question: "Where do the scholarship, good-standing and probation numbers come from?",
       answer:
-        "They're typical bands seen across Pakistani universities (roughly the top 7-8% for scholarships, a comfortable average around 75% of the scale, and a floor around half the scale before probation), not a specific university's official policy. Always check your own handbook for the exact cutoff - this is a starting point, not a substitute.",
+        "They're typical bands seen across universities (roughly the top 7-8% for scholarships, a comfortable average around 75% of the scale, and a floor around half the scale before probation), not a specific university's official policy. Always check your own handbook for the exact cutoff - this is a starting point, not a substitute.",
     },
   ],
 
@@ -458,7 +458,7 @@ export const aboutContent = {
     "Who runs this GPA and CGPA calculator, where each university's grading data comes from, how it is checked, and what the site does not do.",
   heading: "About this site",
   intro:
-    "This is an independent student project. It exists because a generic GPA calculator gives Pakistani students the wrong number: every university sets its own grade table, so the same letter grade can be worth different grade points depending on where you study.",
+    "This is an independent student project. It exists because a generic GPA calculator gives students the wrong number: every university sets its own grade table, so the same letter grade can be worth different grade points depending on where you study.",
   sections: [
     {
       heading: "What the site does",

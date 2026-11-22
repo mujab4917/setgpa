@@ -56,6 +56,7 @@ import { lahoreUniversities } from "./seed-data/universities-lahore";
 import { northUniversities } from "./seed-data/universities-north";
 import { punjabUniversities } from "./seed-data/universities-punjab";
 import { sindhUniversities } from "./seed-data/universities-sindh";
+import { ugandaUniversities } from "./seed-data/universities-uganda";
 
 const prisma = new PrismaClient();
 
@@ -64,7 +65,16 @@ const universities: SeedUniversity[] = [
   ...punjabUniversities,
   ...sindhUniversities,
   ...northUniversities,
+  ...ugandaUniversities,
 ];
+
+/**
+ * SEED_MODE=missing: add only the cities and universities that are not in the
+ * database yet, and change nothing that already exists. The deploy script
+ * uses this so a new university in the seed data goes live on the next push
+ * without overwriting edits made in the database.
+ */
+const MISSING_ONLY = process.env.SEED_MODE === "missing";
 
 // ---------------------------------------------------------------------------
 // Text that follows the same pattern for every university.
@@ -76,15 +86,30 @@ const universities: SeedUniversity[] = [
  * otherwise the shared named scale.
  */
 function gradesFor(university: SeedUniversity): readonly SeedGrade[] {
-  return university.customGrades ?? GRADE_SCALES[university.scale];
+  const rules = university.customGrades ?? (university.scale ? GRADE_SCALES[university.scale] : undefined);
+  if (!rules) {
+    throw new Error(`University "${university.name}" needs either a scale or customGrades.`);
+  }
+  return rules;
 }
+
+/** The top grade point is the scale: 4.0 for most of Pakistan, 5.0 for Makerere. */
+function scaleFor(university: SeedUniversity): number {
+  return Math.max(...gradesFor(university).map((rule) => rule.gradePoint));
+}
+
+const SCALE_WORDS: Record<number, string> = { 4: "four point", 5: "five point" };
 
 function buildGradingNotes(university: SeedUniversity): string {
   const rules = gradesFor(university);
   const top = rules[0];
-  const lowestPass = rules[rules.length - 2];
+  const lowestPass =
+    (university.passGrade && rules.find((rule) => rule.grade === university.passGrade)) ||
+    rules[rules.length - 2];
+  const scale = scaleFor(university);
+  const scaleWords = SCALE_WORDS[scale] ?? `${scale}-point`;
 
-  return `The table below records the grade points used at ${university.name} on a four point scale. The highest grade, ${top.grade}, is worth ${top.gradePoint.toFixed(2)}, and the lowest passing grade, ${lowestPass.grade}, is worth ${lowestPass.gradePoint.toFixed(2)}. Values are stored per university, so they never affect any other campus.`;
+  return `The table below records the grade points used at ${university.name} on a ${scaleWords} scale. The highest grade, ${top.grade}, is worth ${top.gradePoint.toFixed(2)}, and the lowest passing grade, ${lowestPass.grade}, is worth ${lowestPass.gradePoint.toFixed(2)}. Values are stored per university, so they never affect any other campus.`;
 }
 
 function buildGpaExplanation(university: SeedUniversity): string {
@@ -111,6 +136,13 @@ async function seedCities(): Promise<Map<string, string>> {
   const cityIdBySlug = new Map<string, string>();
 
   for (const city of cities) {
+    if (MISSING_ONLY) {
+      const existing = await prisma.city.findUnique({ where: { slug: city.slug }, select: { id: true } });
+      if (existing) {
+        cityIdBySlug.set(city.slug, existing.id);
+        continue;
+      }
+    }
     const data = {
       name: city.name,
       tagline: city.tagline,
@@ -153,6 +185,15 @@ async function seedUniversities(cityIdBySlug: Map<string, string>): Promise<void
     }
     seenSlugs.add(key);
 
+    if (MISSING_ONLY) {
+      const existing = await prisma.university.findUnique({
+        where: { cityId_slug: { cityId, slug: university.slug } },
+        select: { id: true },
+      });
+      if (existing) continue;
+      console.log(`  adding ${key}`);
+    }
+
     const data = {
       name: university.name,
       shortName: university.shortName,
@@ -165,7 +206,7 @@ async function seedUniversities(cityIdBySlug: Map<string, string>): Promise<void
       sector: university.sector,
       universityType: university.type,
       notableFor: university.notableFor,
-      gpaScale: 4,
+      gpaScale: scaleFor(university),
       gradingSystemNotes: buildGradingNotes(university),
       gpaExplanation: buildGpaExplanation(university),
       cgpaExplanation: buildCgpaExplanation(university),
@@ -252,7 +293,7 @@ async function main(): Promise<void> {
   console.log("Seeding cities and universities...");
   const cityIdBySlug = await seedCities();
   await seedUniversities(cityIdBySlug);
-  await retireMissingUniversities();
+  if (!MISSING_ONLY) await retireMissingUniversities();
   console.log(
     `Seed complete: ${cities.length} cities, ${universities.length} universities.`,
   );

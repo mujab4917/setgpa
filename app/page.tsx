@@ -64,10 +64,10 @@ export default async function HomePage() {
         name: city.name,
         universityCount: city.universityCount,
         region,
-        group: mainRegions.includes(region) ? region : "Islamabad & more",
+        group: mainRegions.includes(region) ? region : region === "Uganda" ? "Uganda" : "Islamabad & more",
       };
     });
-  const posterGroups = [...mainRegions, "Islamabad & more"].filter((group) =>
+  const posterGroups = [...mainRegions, "Islamabad & more", "Uganda"].filter((group) =>
     posters.some((poster) => poster.group === group),
   );
   // Universities that have a real, licensed campus photo become the showcase

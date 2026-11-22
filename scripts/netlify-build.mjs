@@ -110,7 +110,13 @@ if (cityCount === 0) {
   console.log("\nDatabase is empty: loading the starter data (first deploy only).");
   run("npx prisma db seed");
 } else {
-  console.log(`\nDatabase already has ${cityCount} cities: skipping the seed so existing data is kept.`);
+  console.log(`\nDatabase already has ${cityCount} cities: adding only cities and universities that are missing; nothing existing is changed.`);
+  try {
+    run("npx prisma db seed", { SEED_MODE: "missing" });
+  } catch {
+    // Never fail the deploy over this: the site still builds with the data it has.
+    console.warn("\nCould not add the missing universities. Continuing with the existing data.");
+  }
 }
 
 // ---------------------------------------------------------------------------

@@ -130,7 +130,7 @@ export interface SeedUniversity {
    * not set. The named scales are shared by many universities, so NEVER edit
    * one to fix a single campus - give that campus `customGrades` instead.
    */
-  scale: ScaleName;
+  scale?: ScaleName;
 
   /**
    * This university's own grade table, overriding `scale` completely.
@@ -140,6 +140,12 @@ export interface SeedUniversity {
    * first; sort order follows the array.
    */
   customGrades?: SeedGrade[];
+
+  /**
+   * The lowest PASSING grade, e.g. "D". Only needed when it is not simply the
+   * grade above the failing one (a table with a "marginal fail" grade).
+   */
+  passGrade?: string;
 
   /**
    * Set true once the grade table has been checked against a source you
