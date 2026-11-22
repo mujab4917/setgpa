@@ -19,7 +19,7 @@
  *
  * Why Makerere (Uganda): a student asked for it directly, it uses a 5.0 scale
  * that a generic 4.0 calculator gets wrong, and Makerere publishes its grading
- * rules on mak.ac.ug/students/grading, which every number below is taken from.
+ * rules in its Academic Policies Manual (Revised Version 2025) and on mak.ac.ug/students/grading, which every number below is taken from.
  *
  * Keys: universities use "<citySlug>/<universitySlug>", cities use the slug.
  */
@@ -68,6 +68,13 @@ export interface UniversityFocus {
   skipFaq?: FocusFaqKey[];
 }
 
+/** Makerere's policy document: the grading table, degree classes, retakes and probation. */
+const MAKERERE_POLICY_MANUAL = {
+  label: "Makerere University Academic Policies Manual, Revised Version 2025 (policies.mak.ac.ug), checked 22 November 2026",
+  href: "https://policies.mak.ac.ug/sites/default/files/policies/Makerere-Academic-Policies-Manual-Revised-Version-2025.pdf",
+};
+
+/** The "Grading" page on the university website: same table for A+ to D. */
 const MAKERERE_GRADING_PAGE = {
   label: "Makerere University, Grading page (mak.ac.ug), checked 22 November 2026",
   href: "https://mak.ac.ug/students/grading",
@@ -123,10 +130,9 @@ export const universityFocus: Record<string, UniversityFocus> = {
     ],
     secondSemester: { gpa: 4.1, creditHours: 18 },
 
-    // The generated "lowest passing grade" question would name E- (the lowest
-    // grade with points), but at Makerere D is the lowest pass. The minus-grade
-    // and percentage questions are replaced by the written ones below.
-    skipFaq: ["lowestPass", "minus", "percentage"],
+    // The lowest-pass and percentage questions are replaced by fuller written
+    // ones below (they cover the 50 mark pass line and the 10-point warning).
+    skipFaq: ["lowestPass", "percentage"],
 
     sections: [
       {
@@ -134,16 +140,16 @@ export const universityFocus: Record<string, UniversityFocus> = {
         heading: "How Makerere University grading works",
         paragraphs: [
           "At Makerere University every course is marked out of 100. Your overall mark in a course becomes a letter grade, and each letter carries grade points on a 5.0 scale. A mark of 85 is an A, worth 5.0 grade points. A mark of 72 is a B, worth 4.0.",
-          "A+ (90 to 100 marks) and A (80 to 89) are both worth 5.0, so the top of the scale is reached from 80 marks. D (50 to 54) is the lowest passing grade. E (45 to 49) is a marginal fail and E- (40 to 44) is a clear fail. Below 40 is an F, worth 0.",
+          "A+ (90 to 100 marks) and A (80 to 89) are both worth 5.0, so the top of the scale is reached from 80 marks. D (50 to 54) is the lowest passing grade, and anything below 50 is a fail worth 0.",
           "Courses are counted in credit units, usually between 2 and 5 per course. Makerere defines the grade points of a course as its credit units multiplied by the grade value, and counts a course as earned credit when you get a D or higher. The calculator above adds up the grade points for the semester and divides by the total credit units, which is the standard GPA method.",
         ],
-        source: MAKERERE_GRADING_PAGE,
+        source: MAKERERE_POLICY_MANUAL,
       },
       {
         id: "degree-classes",
         heading: "Makerere degree classification by CGPA",
         paragraphs: [
-          "In the final year Makerere awards a classified degree, decided by your cumulative grade point average (CGPA). These are the bands printed on Makerere's grading page:",
+          "In the final year Makerere awards a classified degree, decided by your cumulative grade point average (CGPA). These are the bands in Makerere's Academic Policies Manual:",
         ],
         table: {
           caption: "Makerere degree classes by CGPA",
@@ -152,6 +158,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
             ["First Class", "4.40 - 5.00"],
             ["Second Class, Upper Division", "3.60 - 4.39"],
             ["Second Class, Lower Division", "2.80 - 3.59"],
+            ["Pass", "2.00 - 2.79"],
           ],
         },
         links: [
@@ -160,14 +167,14 @@ export const universityFocus: Record<string, UniversityFocus> = {
             href: routes.targetPlannerFor({ citySlug: "kampala", universitySlug: "makerere-university" }),
           },
         ],
-        source: MAKERERE_GRADING_PAGE,
+        source: MAKERERE_POLICY_MANUAL,
       },
       {
         id: "fails-and-retakes",
         heading: "Failed a course or want a better mark at Makerere?",
         paragraphs: [
-          "Makerere's grading page says a student who fails a course can still move on to the next semester or academic year, but must retake the failed course when it is next offered. Students may also re-sit an exam to improve a mark.",
-          "If you disagree with a result, the page says an appeal must be made within 30 days of the results being displayed. Ask your faculty or the Academic Registrar's office how a retake or re-sit is recorded in your CGPA, because the grading page does not set that out.",
+          "Under Makerere's Academic Policies Manual, an undergraduate needs at least 50% to pass a course. A student who fails, or whose CGPA falls below 2.0, is placed on probation: they can move on to the next semester or year but must retake the failed course when it is next offered. A student can also retake a course to improve a low pass grade, except a course where they already earned 5.0.",
+          "When a course is retaken, the better of the two grades is used in your CGPA. A student cannot carry more than five retake courses at a time. If you disagree with a result, an appeal must be made in writing within 30 days of the final results being published. Postgraduate rules differ: the pass mark is 60% and the probation CGPA is 3.0.",
         ],
         links: [
           { label: "How to calculate GPA and CGPA", href: routes.howToCalculateGpa() },
@@ -182,7 +189,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
       {
         question: "What is the lowest passing grade at Makerere University?",
         answer:
-          "D is the lowest passing grade in Makerere's table: 50 to 54 marks, worth 2.0 grade points, described as a marginal pass. E (45 to 49 marks, 1.5 points) is a marginal fail, E- (40 to 44 marks, 1.0 point) is a clear fail, and anything below 40 is an F worth 0. Courses where you get a D or higher count as earned credit.",
+          "D is the lowest passing grade in Makerere's grading table: 50 to 54 marks, worth 2.0 grade points. The pass mark for an undergraduate course is 50%, and anything below 50 is a fail worth 0. For postgraduate courses the pass mark is 60%. Courses where you get a D or higher count as earned credit.",
       },
       {
         question: "Are A+ and A both worth 5.0 at Makerere?",
@@ -192,7 +199,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
       {
         question: "What CGPA do I need for a First Class degree at Makerere?",
         answer:
-          "Makerere's grading page gives First Class as a CGPA of 4.40 to 5.00, Second Class Upper Division as 3.60 to 4.39 and Second Class Lower Division as 2.80 to 3.59. It gives no CGPA range for a Pass, so check your faculty's regulations for that. To see what your next semester must deliver, use the Target GPA calculator.",
+          "Makerere's Academic Policies Manual sets First Class at a CGPA of 4.40 to 5.00, Second Class Upper Division at 3.60 to 4.39, Second Class Lower Division at 2.80 to 3.59 and Pass at 2.00 to 2.79. To see what your next semester must deliver, use the Target GPA calculator.",
       },
       {
         question: "What is a credit unit at Makerere, and what do I enter in the calculator?",
@@ -205,24 +212,29 @@ export const universityFocus: Record<string, UniversityFocus> = {
           "Look up the letter grade for each course mark in the table (for example 85 marks is an A, worth 5.0), multiply the grade points by the course's credit units, add those results up for the semester, then divide by the total credit units. A 3-unit course with an A adds 15 grade points. In the calculator you can type your marks and the grade fills in.",
       },
       {
-        question: "Do E and E- grades count in my GPA at Makerere?",
+        question: "Does Makerere have E or E- grades?",
         answer:
-          "In the marks table on Makerere's grading page, E is worth 1.5 and E- is worth 1.0, and both are failing grades (marginal fail and clear fail). The grade point list elsewhere on the same page leaves E and E- out, so if you received one, check your transcript or ask the Academic Registrar's office how it is counted.",
+          "The grading table in Makerere's 2025 Academic Policies Manual has no E or E- grade: marks below 50 are a fail worth 0 grade points. The Grading page on Makerere's website lists E (45 to 49 marks) and E- (40 to 44 marks) as well, but this calculator follows the policy manual. If your own transcript shows an E, message us on WhatsApp and we will check it.",
       },
       {
         question: "What happens if I fail a course at Makerere?",
         answer:
-          "According to Makerere's grading page, you can still progress to the next semester or academic year, but you must retake the failed course when it is next offered. Re-sitting an exam to improve a mark is also allowed, and an appeal against a result must be made within 30 days of the results being displayed. Confirm the details with your faculty.",
+          "An undergraduate needs 50% to pass a course. If you fail, or your CGPA drops below 2.0, you are placed on probation: you can move on, but you must retake the failed course when it is next offered. When a course is retaken, the better of the two grades counts in your CGPA, and you cannot hold more than five retake courses at a time. Confirm the details with your faculty.",
+      },
+      {
+        question: "What is a conceded pass at Makerere?",
+        answer:
+          "A conceded pass is a one-time, discretionary pass for a final-year undergraduate whose mark in a course is 45 to 49% after three attempts and whose CGPA is at least 2.0. It is recorded on the transcript as \"CP\" with the true mark, and it can be awarded only once in a student's programme. Ask your faculty whether you qualify.",
       },
       {
         question: "How do I convert my Makerere CGPA to a percentage?",
         answer:
-          "Makerere's grading page does not print a CGPA to percentage conversion, because each course is marked out of 100 and then converted to grade points. The calculator on this page shows an approximate percentage (CGPA divided by 5.00, times 100), so a 4.00 CGPA is about 80%. Do not use conversion rules meant for a 10-point CGPA, such as multiplying by 9.5. For official documents, use what your transcript states.",
+          "Makerere does not publish a CGPA to percentage conversion, because each course is marked out of 100 and then converted to grade points. The calculator on this page shows an approximate percentage (CGPA divided by 5.00, times 100), so a 4.00 CGPA is about 80%. Do not use conversion rules meant for a 10-point CGPA, such as multiplying by 9.5. For official documents, use what your transcript states.",
       },
       {
         question: "Where does this Makerere grade table come from, and does it cover every programme?",
         answer:
-          "The table is copied from the Grading page on Makerere University's website (mak.ac.ug/students/grading), checked on 22 November 2026. The page gives one table and does not separate undergraduate from postgraduate courses, so if your programme publishes its own grading rules, those take priority. This is an independent student project, not a Makerere service.",
+          "The table is Table 1 in section 26 of Makerere University's Academic Policies Manual (Revised Version 2025), checked on 22 November 2026 and cross-checked with the Grading page on mak.ac.ug. The manual gives one table for all courses, so if your programme or school publishes its own grading rules, those take priority. This is an independent student project, not a Makerere service.",
       },
     ],
   },
@@ -314,7 +326,7 @@ export const cityFocus: Record<string, CityFocus> = {
       {
         question: "What GPA scale does Makerere University use?",
         answer:
-          "Makerere uses a 5.0 scale. A+ (90 to 100 marks) and A (80 to 89 marks) are both worth 5.0, B+ is 4.5, B is 4.0, C+ is 3.5, C is 3.0, D+ is 2.5 and D is 2.0, the lowest pass. E and E- are marginal and clear fails, and F is 0.",
+          "Makerere uses a 5.0 scale. A+ (90 to 100 marks) and A (80 to 89 marks) are both worth 5.0, B+ is 4.5, B is 4.0, C+ is 3.5, C is 3.0, D+ is 2.5 and D is 2.0, the lowest pass. Anything below 50 is a fail worth 0.",
       },
       {
         question: "Can I use a 4.0 GPA calculator for Makerere?",
@@ -334,7 +346,7 @@ export const cityFocus: Record<string, CityFocus> = {
       {
         question: "Is this an official Makerere University service?",
         answer:
-          "No. This is an independent student project. The Makerere grade table is copied from the Grading page on Makerere's website and was checked on 22 November 2026, but you should confirm anything important with your faculty or the Academic Registrar's office.",
+          "No. This is an independent student project. The Makerere grade table comes from the university's Academic Policies Manual (2025) and was checked on 22 November 2026, but you should confirm anything important with your faculty or the Academic Registrar's office.",
       },
     ],
   },
