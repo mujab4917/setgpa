@@ -100,6 +100,14 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Load AdSense once across all pages on the production site. */}
+        {process.env.NODE_ENV === "production" && siteConfig.indexable && (
+          <script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6454271849456242"
+            crossOrigin="anonymous"
+          />
+        )}
         {/*
           Marks the page as "JavaScript is working" before anything renders.
           The scroll-reveal styles only hide content under html.js, so if this
