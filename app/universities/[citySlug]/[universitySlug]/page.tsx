@@ -19,12 +19,13 @@ import { UniversityWorkedExample } from "@/components/universities/UniversityWor
 import { universityFocus } from "@/data/focus-pages";
 import { FocusSections } from "@/components/universities/FocusSections";
 import { buildFocusFaq } from "@/lib/seo/focus-faq";
+import { buildGradeInsights } from "@/lib/seo/university-insights";
 import { Reveal } from "@/components/ui/Reveal";
 import { footerContent, universityPageContent } from "@/data/site-content";
 import type { GradingSystem } from "@/lib/calculators/types";
 import {
   getAllUniversityPaths,
-  getAllUniversitiesForSearch,
+  getAllUniversitiesWithGrading,
   getRelatedUniversities,
   getUniversityBySlug,
 } from "@/lib/queries/universities";
@@ -94,7 +95,7 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
   const [university, related, everyUniversity] = await Promise.all([
     getUniversityBySlug(citySlug, universitySlug),
     getRelatedUniversities(citySlug, universitySlug, 40),
-    getAllUniversitiesForSearch(),
+    getAllUniversitiesWithGrading(),
   ]);
 
   if (!university) notFound();
@@ -114,6 +115,9 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
   const focus = universityFocus[`${citySlug}/${universitySlug}`];
 
   // Questions generated from this university's own data (lib/seo/faq.ts).
+  const self = everyUniversity.find((u) => u.citySlug === citySlug && u.slug === universitySlug);
+  const insights = self ? buildGradeInsights(self, everyUniversity) : null;
+
   const faqItems = [
     ...buildUniversityFaq(university),
     ...(focus ? buildFocusFaq(university, university.shortName ?? university.name, focus) : []),
@@ -208,6 +212,9 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
           secondSemester={focus.secondSemester}
         />
       )}
+
+      {/* Worked out from this university's own grade table (lib/seo/university-insights.ts). */}
+      {insights && <FocusSections sections={[insights]} idPrefix="uni" />}
 
       {focus?.sections && <FocusSections sections={focus.sections} idPrefix="uni" />}
 

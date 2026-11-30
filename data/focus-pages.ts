@@ -111,6 +111,314 @@ export const universityFocus: Record<string, UniversityFocus> = {
     ],
   },
 
+  // ---------------------------------------------------------------------------
+  // Universities people actually search for (Search Console, 3 months to
+  // 28 Nov 2026). Every statement about a grade is taken from the grade table
+  // on the page; nothing here claims a rule that the table does not show.
+  // ---------------------------------------------------------------------------
+
+  // "nust gpa calculator" 310 impressions, position 5.4; "nust cgpa calculator" 53; "gpa calculator nust" 74.
+  "islamabad/nust": {
+    h1: "NUST GPA Calculator & CGPA Calculator",
+    heroDescription:
+      "Free NUST GPA calculator and CGPA calculator on NUST's 0.50-step grade table: A is 4.00, B+ is 3.50, and there are no minus grades.",
+    metaTitle: "NUST GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free NUST GPA calculator and NUST CGPA calculator. Uses the NUST grade table (A = 4.00, B+ = 3.50, no minus grades), with the formulas explained.",
+      "Free NUST GPA and CGPA calculator using the NUST grade table: A = 4.00, B+ = 3.50, no minus grades.",
+      "Free NUST GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 4, grade: "B" },
+      { creditHours: 3, grade: "C+" },
+      { creditHours: 1, grade: "A" },
+    ],
+    secondSemester: { gpa: 3.2, creditHours: 16 },
+    extraFaq: [
+      {
+        question: "Is there a NUST GPA calculator and CGPA calculator?",
+        answer:
+          "Yes. This page is a free NUST GPA calculator and NUST CGPA calculator. Pick the grade for each course and enter its credit hours to get your semester GPA, then use the CGPA tab to combine your semesters. It uses the NUST grade table shown on this page.",
+      },
+      {
+        question: "Does NUST have minus grades like A- or B-?",
+        answer:
+          "Not in the NUST table used here. The grades are A, B+, B, C+, C, D+, D and F, in steps of 0.50 grade points, so a B+ is worth 3.50 and a B is worth 3.00.",
+      },
+      {
+        question: "Can I use another university's GPA calculator for NUST?",
+        answer:
+          "It can give the wrong answer, because universities do not agree on what a letter is worth. A B+ is 3.50 in the NUST table but 3.33 at some other universities. Use the calculator built on your own university's table.",
+      },
+    ],
+  },
+
+  // "uet gpa calculator" 113 / "gpa calculator uet" 67 (position 5.7) / "cgpa calculator uet" 22 (position 62).
+  "lahore/uet-lahore": {
+    h1: "UET Lahore GPA Calculator & CGPA Calculator",
+    heroDescription:
+      "Free UET Lahore GPA calculator and UET CGPA calculator. Pick your grades and credit hours; A+ and A are both 4.00 and A- is 3.70 in this table.",
+    metaTitle: "UET Lahore GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free UET Lahore GPA calculator and UET CGPA calculator. Uses the UET grade table (A+ and A = 4.00, A- = 3.70), with the formulas explained.",
+      "Free UET Lahore GPA and CGPA calculator using the UET grade table: A+ and A = 4.00, A- = 3.70.",
+      "Free UET Lahore GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "A-" },
+      { creditHours: 4, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 1, grade: "A+" },
+    ],
+    secondSemester: { gpa: 3.4, creditHours: 17 },
+    extraFaq: [
+      {
+        question: "Is this the UET GPA calculator for Lahore?",
+        answer:
+          "Yes. This is the GPA calculator and CGPA calculator for the University of Engineering and Technology Lahore (UET Lahore). Other UET campuses have their own pages where they are listed, because grade tables can differ between campuses.",
+      },
+      {
+        question: "How do I calculate my UET CGPA?",
+        answer:
+          "Work out the GPA of each semester, multiply it by that semester's credit hours, add the results, and divide by the total credit hours. The CGPA tab on this page does it for you: enter each semester's GPA and credit hours.",
+      },
+      {
+        question: "What is an A worth at UET Lahore?",
+        answer:
+          "In the UET Lahore table used here, A+ and A are both worth 4.00, A- is 3.70 and B+ is 3.30. Check your department's notification if you were admitted under different rules.",
+      },
+    ],
+  },
+
+  // "gcu gpa calculator" 21 impressions, position 3.7 (6 clicks); "gpa calculator gcu" 10.
+  "lahore/gcu-lahore": {
+    h1: "GCU Lahore GPA Calculator & CGPA Calculator",
+    heroDescription:
+      "Free GCU Lahore GPA calculator and CGPA calculator. In this table only an A+ is worth 4.00; an A is 3.70, so a generic calculator can overstate your GPA.",
+    metaTitle: "GCU Lahore GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free GCU Lahore GPA calculator and CGPA calculator. In the GCU table only A+ is 4.00 and A is 3.70, with the formulas explained.",
+      "Free GCU Lahore GPA and CGPA calculator using the GCU table: A+ = 4.00, A = 3.70.",
+      "Free GCU Lahore GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A+" },
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 4, grade: "B" },
+      { creditHours: 2, grade: "B-" },
+    ],
+    secondSemester: { gpa: 3.3, creditHours: 15 },
+    extraFaq: [
+      {
+        question: "Is an A worth 4.00 at GCU Lahore?",
+        answer:
+          "Not in the GCU Lahore table used here. Only an A+ earns 4.00; an A is worth 3.70. That surprises students used to tables where A is 4.00, and it is why a generic calculator can overstate a GCU GPA.",
+      },
+      {
+        question: "Is this the Government College University Lahore (GCU) calculator?",
+        answer:
+          "Yes. This page is for Government College University Lahore. Government College University Faisalabad has its own page, because its grade table is not the same.",
+      },
+      {
+        question: "How do I calculate my GCU CGPA?",
+        answer:
+          "Multiply each semester's GPA by its credit hours, add the results and divide by the total credit hours. The CGPA tab on this page does this when you enter each semester's GPA and credit hours.",
+      },
+    ],
+  },
+
+  // "karachi university gpa" position 1.8; "gpa calculator karachi university" 45 (position 48); "ku gpa calculator" 24 (position 59).
+  "karachi/university-of-karachi": {
+    h1: "University of Karachi (KU) GPA Calculator & CGPA Calculator",
+    heroDescription:
+      "Free Karachi University (KU) GPA calculator and CGPA calculator. A+ and A are both 4.00, and there are no minus grades in this table.",
+    metaTitle: "Karachi University GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free Karachi University (KU) GPA calculator and CGPA calculator. Uses the KU grade table (A+ and A = 4.00, B+ = 3.50, no minus grades).",
+      "Free Karachi University (KU) GPA and CGPA calculator using the KU grade table: A+ and A = 4.00, B+ = 3.50.",
+      "Free Karachi University (KU) GPA and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A+" },
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 4, grade: "B" },
+      { creditHours: 2, grade: "C+" },
+    ],
+    secondSemester: { gpa: 3.3, creditHours: 15 },
+    extraFaq: [
+      {
+        question: "Is KU the University of Karachi?",
+        answer:
+          "Yes. KU is the usual short name for the University of Karachi, which students also search for as Karachi University. This page uses the grade table recorded for the University of Karachi. Other Karachi universities have their own pages.",
+      },
+      {
+        question: "Does Karachi University have minus grades like A- or B-?",
+        answer:
+          "Not in the table used here. The grades are A+, A, B+, B, C+, C, D and F, so a B+ is worth 3.50 and a B is worth 3.00.",
+      },
+      {
+        question: "Is there a KU GPA calculator for marks?",
+        answer:
+          "This page calculates GPA and CGPA from grades. The Karachi University table here has no marks ranges recorded, so pick each course's grade directly in the calculator.",
+      },
+    ],
+  },
+
+  // "gpa calculator uol" 28 (position 58); "uol cgpa calculator" 22 (position 54).
+  "lahore/university-of-lahore": {
+    h1: "University of Lahore (UOL) GPA Calculator & CGPA Calculator",
+    heroDescription:
+      "Free UOL GPA calculator and UOL CGPA calculator for The University of Lahore. In this table A is 4.00, A- is 3.75 and B+ is 3.50.",
+    metaTitle: "UOL GPA Calculator & CGPA Calculator (University of Lahore)",
+    metaDescriptions: [
+      "Free UOL GPA calculator and CGPA calculator for the University of Lahore. Uses the UOL table (A = 4.00, A- = 3.75, B+ = 3.50).",
+      "Free UOL GPA and CGPA calculator for the University of Lahore: A = 4.00, A- = 3.75, B+ = 3.50.",
+      "Free UOL GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "A-" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 4, grade: "B" },
+      { creditHours: 2, grade: "C+" },
+    ],
+    secondSemester: { gpa: 3.4, creditHours: 15 },
+    extraFaq: [
+      {
+        question: "Is UOL the University of Lahore?",
+        answer:
+          "Yes. UOL is the usual short name for The University of Lahore. UOL Gujrat Campus and UOL Sargodha have their own pages, because their grade tables are recorded separately.",
+      },
+      {
+        question: "What is an A- worth at UOL?",
+        answer:
+          "In the table used on this page an A- is worth 3.75. The UOL Gujrat Campus page records an A- as 3.67, so check which campus your result belongs to.",
+      },
+      {
+        question: "How do I calculate my UOL CGPA?",
+        answer:
+          "Multiply each semester's GPA by its credit hours, add the results and divide by the total credit hours. The CGPA tab on this page does this for you.",
+      },
+    ],
+  },
+
+  // "uos grading system" 27 (position 9.9); "gpa calculator uos" 22 (position 49.5).
+  "sargodha/university-of-sargodha": {
+    h1: "University of Sargodha (UOS) GPA Calculator & CGPA Calculator",
+    heroDescription:
+      "Free UOS GPA calculator and CGPA calculator, with the UOS grading system laid out: A+ and A are 4.00, B+ is 3.50, and there are no minus grades.",
+    metaTitle: "UOS GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free UOS GPA calculator and CGPA calculator for the University of Sargodha, with the UOS grading system (A+ and A = 4.00, B+ = 3.50).",
+      "Free UOS GPA and CGPA calculator for the University of Sargodha: A+ and A = 4.00, B+ = 3.50.",
+      "Free UOS GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A+" },
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 4, grade: "B" },
+      { creditHours: 2, grade: "C+" },
+    ],
+    secondSemester: { gpa: 3.3, creditHours: 15 },
+    extraFaq: [
+      {
+        question: "Is UOS the University of Sargodha?",
+        answer:
+          "Yes. UOS is the usual short name for the University of Sargodha. UOL Sargodha, the Sargodha campus of the University of Lahore, has its own page because it uses its own table.",
+      },
+      {
+        question: "Does UOS have minus grades like A- or B-?",
+        answer:
+          "Not in the table used here. The grades are A+, A, B+, B, C+, C, D and F, so there is no A-, B- or C-.",
+      },
+      {
+        question: "How do I calculate my UOS CGPA?",
+        answer:
+          "Multiply each semester's GPA by its credit hours, add the results and divide by the total credit hours. The CGPA tab on this page does this for you.",
+      },
+    ],
+  },
+
+  // Punjab University: 236 impressions, 2 clicks.
+  "lahore/punjab-university": {
+    h1: "Punjab University (PU) GPA Calculator & CGPA Calculator",
+    heroDescription:
+      "Free Punjab University GPA calculator and CGPA calculator for the University of the Punjab. A+ and A are both 4.00, and A- is 3.70.",
+    metaTitle: "Punjab University GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free Punjab University (PU) GPA calculator and CGPA calculator. Uses the table with A+ and A = 4.00 and A- = 3.70, with the formulas explained.",
+      "Free Punjab University (PU) GPA and CGPA calculator: A+ and A = 4.00, A- = 3.70.",
+      "Free Punjab University (PU) GPA and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A+" },
+      { creditHours: 3, grade: "A-" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 4, grade: "B" },
+      { creditHours: 2, grade: "C+" },
+    ],
+    secondSemester: { gpa: 3.4, creditHours: 15 },
+    extraFaq: [
+      {
+        question: "Is this the University of the Punjab (PU) calculator?",
+        answer:
+          "Yes. Students search for it as Punjab University or PU. This page is for the University of the Punjab in Lahore.",
+      },
+      {
+        question: "Which grades are worth 4.00 at Punjab University?",
+        answer: "A+ and A are both worth 4.00 in the table used here. An A- is worth 3.70 and a B+ is worth 3.30.",
+      },
+      {
+        question: "Is there a D+ grade at Punjab University?",
+        answer:
+          "Not in the table used here. After C- (1.70) the next grade is D (1.00), and then F (0.00).",
+      },
+    ],
+  },
+
+  // IIUI: 126 impressions, 3 clicks. One of the few tables with marks ranges.
+  "islamabad/iiui": {
+    h1: "IIUI GPA Calculator & CGPA Calculator",
+    heroDescription:
+      "Free IIUI GPA calculator and CGPA calculator for the International Islamic University Islamabad. Type your marks and the grade fills in from the IIUI table.",
+    metaTitle: "IIUI GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free IIUI GPA calculator and CGPA calculator for the International Islamic University Islamabad. Type your marks and the grade fills in.",
+      "Free IIUI GPA and CGPA calculator. Enter your marks and the IIUI grade fills in.",
+      "Free IIUI GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 3, grade: "C+" },
+    ],
+    secondSemester: { gpa: 3.2, creditHours: 15 },
+    extraFaq: [
+      {
+        question: "Is this the IIUI GPA calculator?",
+        answer:
+          "Yes. This page is for the International Islamic University Islamabad (IIUI). It uses the grade table recorded for IIUI, which includes marks ranges for each grade.",
+      },
+      {
+        question: "Can I enter my marks at IIUI instead of picking a grade?",
+        answer:
+          "Yes. This table has marks ranges, so type your marks in the Marks box and the grade fills in. Only a small share of the universities on this site have marks ranges recorded.",
+      },
+      {
+        question: "Does IIUI have minus grades like A- or B-?",
+        answer:
+          "Not in the table used here. The grades are A, B+, B, C+, C, D+, D and F, so a B+ is worth 3.50.",
+      },
+    ],
+  },
+
   "kampala/makerere-university": {
     h1: "Makerere University GPA & CGPA Calculator",
     heroDescription:
