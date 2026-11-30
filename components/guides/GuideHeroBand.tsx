@@ -41,25 +41,26 @@ export function GuideHeroBand({
 }) {
   const symbol = glyph ?? (art ? glyphs[art] : "4.0");
   return (
-    <section
-      className={`relative overflow-hidden rounded-b-[2.25rem] text-[#fbf6ea] sm:rounded-b-[3.5rem] ${bands[tone]}`}
-    >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(251,246,234,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(251,246,234,0.07) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-10 -right-4 select-none font-serif text-[11rem] font-semibold leading-none sm:-bottom-24 sm:-right-8 sm:text-[24rem]"
-        style={{ color: "transparent", WebkitTextStroke: "2px rgba(251,246,234,0.17)" }}
-      >
-        {symbol}
-      </span>
+    // The section itself does not clip, so a dropdown (the university search on
+    // /universities) can hang over the page below. Only the decorations are
+    // clipped, inside their own rounded box.
+    <section className={`relative rounded-b-[2.25rem] text-[#fbf6ea] sm:rounded-b-[3.5rem] ${bands[tone]}`}>
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-b-[2.25rem] sm:rounded-b-[3.5rem]">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(251,246,234,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(251,246,234,0.07) 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+          }}
+        />
+        <span
+          className="pointer-events-none absolute -bottom-10 -right-4 select-none font-serif text-[11rem] font-semibold leading-none sm:-bottom-24 sm:-right-8 sm:text-[24rem]"
+          style={{ color: "transparent", WebkitTextStroke: "2px rgba(251,246,234,0.17)" }}
+        >
+          {symbol}
+        </span>
+      </div>
       {children}
     </section>
   );
