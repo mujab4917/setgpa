@@ -45,17 +45,17 @@ export function GuideBrowser({ guides }: { guides: GuideSummary[] }) {
         })}
       </div>
 
-      <ul className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-5 grid gap-4 sm:mt-7 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((guide) => (
           <li key={guide.href}>
             <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink-900/10 bg-white transition-shadow duration-200 hover:shadow-elevation-2">
-              <GuideCover cover={guide.cover} className="h-48" />
-              <div className="flex flex-1 flex-col p-6">
+              <GuideCover cover={guide.cover} className="h-28 sm:h-48" />
+              <div className="flex flex-1 flex-col p-4 sm:p-6">
                 <p className="flex items-center justify-between gap-3 text-xs font-bold">
                   <span className="text-terracotta-600">{guide.category}</span>
                   <span className="font-semibold text-ink-700">{guide.readingMinutes} min read</span>
                 </p>
-                <h3 className="mt-3 font-serif text-[1.35rem] font-semibold leading-snug text-ink-900">
+                <h3 className="mt-3 font-serif text-lg font-semibold leading-snug text-ink-900 sm:text-[1.35rem]">
                   <Link href={guide.href} className="after:absolute after:inset-0 group-hover:text-brand-700">
                     {guide.title}
                   </Link>

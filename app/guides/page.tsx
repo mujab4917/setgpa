@@ -63,7 +63,7 @@ export default function GuidesPage() {
 
       {/* ---------- Hero: headline + the newest guide ---------- */}
       <GuideHeroBand tone="brand" glyph="4.0">
-        <Container className="relative z-10 grid gap-12 pb-16 pt-6 sm:pb-24 sm:pt-10 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:pb-28 lg:pt-14">
+        <Container className="relative z-10 grid gap-6 pb-9 pt-5 sm:gap-12 sm:pb-24 sm:pt-10 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:pb-28 lg:pt-14">
           <div>
             <Breadcrumbs
               onDark
@@ -72,14 +72,14 @@ export default function GuidesPage() {
                 { label: "Guides", href: routes.guides() },
               ]}
             />
-            <h1 className="mt-6 font-serif text-[2.6rem] font-semibold leading-[1] tracking-[-0.035em] text-[#fbf6ea] sm:text-7xl">
+            <h1 className="mt-4 font-serif text-[1.9rem] font-semibold leading-[1.06] tracking-[-0.03em] text-[#fbf6ea] sm:mt-6 sm:text-7xl sm:leading-[1]">
               Grades, explained so you can check them yourself.
             </h1>
-            <p className="mt-6 max-w-xl text-[1.075rem] leading-relaxed text-[#fbf6ea]/85 sm:text-lg">
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#fbf6ea]/85 sm:mt-6 sm:text-lg">
               Short guides with real numbers and free converters for GPA, CGPA and SGPA, whichever country or
               grading scale you study under.
             </p>
-            <dl className="mt-9 flex gap-9 border-t border-white/20 pt-6">
+            <dl className="mt-5 flex gap-6 border-t border-white/20 pt-4 sm:mt-9 sm:gap-9 sm:pt-6">
               {[
                 [String(guideSummaries.length), "guides"],
                 ["2", "free converters"],
@@ -87,14 +87,14 @@ export default function GuidesPage() {
               ].map(([value, label]) => (
                 <div key={label}>
                   <dt className="sr-only">{label}</dt>
-                  <dd className="font-serif text-4xl font-semibold text-marker-300">{value}</dd>
+                  <dd className="font-serif text-2xl font-semibold text-marker-300 sm:text-4xl">{value}</dd>
                   <dd className="text-sm text-white/75">{label}</dd>
                 </div>
               ))}
             </dl>
           </div>
 
-          <Link href={lead.href} className="group relative block pb-6">
+          <Link href={lead.href} className="group relative hidden pb-6 sm:block">
             <span aria-hidden="true" className="absolute -right-5 -top-6 h-32 w-32 rounded-full bg-marker-300 sm:h-44 sm:w-44" />
             <span aria-hidden="true" className="absolute -left-5 bottom-12 h-24 w-24 rotate-12 rounded-3xl bg-terracotta-500 sm:h-28 sm:w-28" />
             <GuideCover
@@ -113,9 +113,9 @@ export default function GuidesPage() {
       </GuideHeroBand>
 
       {/* ---------- Latest guides ---------- */}
-      <section aria-labelledby="latest-heading" className="py-12 sm:py-16">
+      <section aria-labelledby="latest-heading" className="py-8 sm:py-16">
         <Container>
-          <h2 id="latest-heading" className="font-serif text-3xl font-semibold text-ink-900 sm:text-4xl">
+          <h2 id="latest-heading" className="font-serif text-2xl font-semibold text-ink-900 sm:text-4xl">
             Latest guides
           </h2>
           <p className="mt-2 max-w-xl text-ink-700">Every guide, newest first. Filter by topic.</p>
@@ -128,11 +128,11 @@ export default function GuidesPage() {
       {/* ---------- Pick your goal ---------- */}
       <section aria-labelledby="goal-heading" className="bg-brand-50 py-12 sm:py-16">
         <Container>
-          <h2 id="goal-heading" className="font-serif text-3xl font-semibold text-ink-900 sm:text-4xl">
+          <h2 id="goal-heading" className="font-serif text-2xl font-semibold text-ink-900 sm:text-4xl">
             Start with what you have
           </h2>
           <p className="mt-2 max-w-xl text-ink-700">Pick the situation closest to yours.</p>
-          <ul className="mt-7 grid gap-5 md:grid-cols-3">
+          <ul className="mt-5 grid gap-3 sm:mt-7 sm:gap-5 md:grid-cols-3">
             {goals.map((goal) => {
               const g = getSummary(goal.href);
               if (!g) return null;
@@ -142,8 +142,8 @@ export default function GuidesPage() {
                     href={goal.href}
                     className="group block overflow-hidden rounded-3xl bg-white shadow-elevation-1 transition-shadow hover:shadow-elevation-2"
                   >
-                    <GuideCover cover={g.cover} className="aspect-[16/9]" />
-                    <span className="block p-6">
+                    <GuideCover cover={g.cover} className="hidden aspect-[16/9] sm:block" />
+                    <span className="block p-4 sm:p-6">
                       <span className="block font-serif text-[1.35rem] font-semibold leading-snug text-ink-900 group-hover:text-brand-700">
                         {goal.heading}
                       </span>
@@ -159,9 +159,9 @@ export default function GuidesPage() {
 
       {/* ---------- Start here (the editor's pick) ---------- */}
       {start && (
-        <section aria-labelledby="start-heading" className="py-12 sm:py-20">
+        <section aria-labelledby="start-heading" className="py-8 sm:py-20">
           <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className="relative">
+            <div className="relative hidden sm:block">
               <GuideCover cover={start.cover} className="aspect-[4/3] rounded-[2rem] shadow-elevation-3" />
               <span
                 aria-hidden="true"
@@ -174,10 +174,10 @@ export default function GuidesPage() {
             </div>
             <div>
               <p className="text-sm font-bold text-terracotta-600">New to GPA?</p>
-              <h2 id="start-heading" className="mt-2 font-serif text-3xl font-semibold leading-tight text-ink-900 sm:text-5xl">
+              <h2 id="start-heading" className="mt-2 font-serif text-2xl font-semibold leading-tight text-ink-900 sm:text-5xl">
                 The method behind every number
               </h2>
-              <p className="mt-4 max-w-lg text-lg leading-relaxed text-ink-700">{start.description}</p>
+              <p className="mt-3 max-w-lg text-base leading-relaxed text-ink-700 sm:mt-4 sm:text-lg">{start.description}</p>
               <ul className="mt-5 space-y-2.5">
                 {start.points.map((point) => (
                   <li key={point} className="flex gap-3 text-base text-ink-900">

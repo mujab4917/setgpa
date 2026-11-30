@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ResponsiveDetails } from "@/components/ui/ResponsiveDetails";
 import type { FocusSection } from "@/data/focus-pages";
 
 /**
@@ -16,16 +17,30 @@ export function FocusSections({ sections, idPrefix = "focus" }: { sections: Focu
       {sections.map((section) => {
         const headingId = `${idPrefix}-${section.id}-heading`;
         return (
-          <section key={section.id} aria-labelledby={headingId} className="mt-9 sm:mt-16">
-            <h2 id={headingId} className="text-xl font-extrabold text-ink-900 sm:text-3xl">
+          <section key={section.id} aria-labelledby={headingId} className="mt-8 sm:mt-16">
+            <h2 id={headingId} className="text-xl font-extrabold leading-tight text-ink-900 sm:text-3xl">
               {section.heading}
             </h2>
 
-            {section.paragraphs.map((text) => (
-              <p key={text} className="mt-3 max-w-3xl leading-relaxed text-ink-700">
+            {section.paragraphs.slice(0, 2).map((text) => (
+              <p key={text} className="mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-700 sm:text-base">
                 {text}
               </p>
             ))}
+            {section.paragraphs.length > 2 && (
+              // On phones the rest sits behind "Read more"; on wide screens it is simply shown.
+              <ResponsiveDetails
+                className="group"
+                summaryClassName="mt-3 inline-flex min-h-10 items-center text-sm font-bold text-brand-700 underline underline-offset-4 group-open:hidden sm:hidden"
+                summary="Read more"
+              >
+                {section.paragraphs.slice(2).map((text) => (
+                  <p key={text} className="mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-700 sm:text-base">
+                    {text}
+                  </p>
+                ))}
+              </ResponsiveDetails>
+            )}
 
             {section.table && (
               <div className="mt-5 max-w-3xl overflow-hidden rounded-2xl border border-ink-900/10 bg-white shadow-sm">
@@ -37,7 +52,7 @@ export function FocusSections({ sections, idPrefix = "focus" }: { sections: Focu
                         <th
                           key={label}
                           scope="col"
-                          className={`px-3 py-2.5 font-semibold sm:px-4 sm:py-3 ${i > 0 ? "text-right" : ""}`}
+                          className={`px-3 py-2 font-semibold sm:px-4 sm:py-3 ${i > 0 ? "text-right" : ""}`}
                         >
                           {label}
                         </th>
@@ -49,11 +64,11 @@ export function FocusSections({ sections, idPrefix = "focus" }: { sections: Focu
                       <tr key={`${r}-${row[0]}`}>
                         {row.map((cell, i) =>
                           i === 0 ? (
-                            <th key={`${r}-${i}`} scope="row" className="px-3 py-2 font-semibold text-ink-900 sm:px-4 sm:py-3">
+                            <th key={`${r}-${i}`} scope="row" className="px-3 py-1.5 font-semibold text-ink-900 sm:px-4 sm:py-3">
                               {cell}
                             </th>
                           ) : (
-                            <td key={`${r}-${i}`} className="px-3 py-2 text-right tabular-nums text-ink-700 sm:px-4 sm:py-3">
+                            <td key={`${r}-${i}`} className="px-3 py-1.5 text-right tabular-nums text-ink-700 sm:px-4 sm:py-3">
                               {cell}
                             </td>
                           ),

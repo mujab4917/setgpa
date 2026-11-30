@@ -23,29 +23,29 @@ export function GuideSection({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="mt-16 scroll-mt-24">
+    <section id={id} aria-labelledby={`${id}-heading`} className="mt-10 scroll-mt-24 sm:mt-16">
       <span aria-hidden="true" className="block h-1 w-12 rounded-full bg-terracotta-500" />
       <h2
         id={`${id}-heading`}
-        className="mt-4 font-serif text-[1.65rem] font-semibold leading-tight tracking-tight text-ink-900 sm:text-[2.1rem]"
+        className="mt-3 font-serif text-[1.4rem] font-semibold leading-tight tracking-tight text-ink-900 sm:mt-4 sm:text-[2.1rem]"
       >
         {title}
       </h2>
-      <div className="mt-5 space-y-5 text-[1.075rem] leading-8 text-ink-700 sm:text-[1.125rem]">{children}</div>
+      <div className="mt-4 space-y-4 text-base leading-7 text-ink-700 sm:mt-5 sm:space-y-5 sm:text-[1.125rem] sm:leading-8">{children}</div>
     </section>
   );
 }
 
 export function GuideToc({ items }: { items: Array<{ id: string; label: string }> }) {
   return (
-    <nav aria-label="On this page" className="rounded-2xl border border-ink-900/10 bg-white p-5">
+    <nav aria-label="On this page" className="rounded-2xl border border-ink-900/10 bg-white p-4 sm:p-5">
       <p className="font-serif text-lg font-semibold text-ink-900">In this guide</p>
-      <ul className="mt-3 flex flex-wrap gap-2">
+      <ul className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
         {items.map((item) => (
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className="inline-block rounded-full border border-ink-900/15 px-4 py-2 text-sm font-semibold text-ink-900 transition-colors hover:border-brand-600 hover:bg-brand-50"
+              className="inline-block whitespace-nowrap rounded-full border border-ink-900/15 px-4 py-2 text-sm font-semibold text-ink-900 transition-colors hover:border-brand-600 hover:bg-brand-50"
             >
               {item.label}
             </a>
@@ -90,7 +90,7 @@ export function GuideCta() {
   return (
     <section
       aria-labelledby="guide-cta-heading"
-      className="relative mt-20 overflow-hidden rounded-[2rem] bg-ink-900 p-8 text-white sm:p-12"
+      className="relative mt-12 overflow-hidden rounded-[1.5rem] bg-ink-900 p-6 text-white sm:mt-20 sm:rounded-[2rem] sm:p-12"
     >
       <span aria-hidden="true" className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-brand-700/60" />
       <span aria-hidden="true" className="absolute -bottom-24 right-24 h-48 w-48 rounded-full bg-terracotta-600/40" />

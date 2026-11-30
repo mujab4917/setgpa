@@ -6,6 +6,7 @@ import { GuideHeroBand } from "@/components/guides/GuideHeroBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
+import { ResponsiveDetails } from "@/components/ui/ResponsiveDetails";
 import { FocusSections } from "@/components/universities/FocusSections";
 import { UniversityFaq } from "@/components/universities/UniversityFaq";
 import { UniversitySearch } from "@/components/universities/UniversitySearch";
@@ -114,7 +115,7 @@ export default async function AllUniversitiesPage() {
 
       {/* ---------- Band: find yours ---------- */}
       <GuideHeroBand tone="brand" glyph={String(universities.length)}>
-        <Container className="relative z-10 pb-12 pt-6 sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-12">
+        <Container className="relative z-10 pb-8 pt-5 sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-12">
           <Breadcrumbs
             onDark
             items={[
@@ -122,24 +123,24 @@ export default async function AllUniversitiesPage() {
               { label: "Universities", href: routes.universities() },
             ]}
           />
-          <h1 className="mt-6 max-w-3xl text-[2.4rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#fbf6ea] sm:text-6xl">
+          <h1 className="mt-4 max-w-3xl text-[1.85rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#fbf6ea] sm:mt-6 sm:text-6xl sm:leading-[1.02]">
             University GPA calculator: find yours
           </h1>
-          <p className="mt-4 max-w-xl text-[1.05rem] leading-relaxed text-[#fbf6ea]/85 sm:text-lg">
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#fbf6ea]/85 sm:mt-4 sm:text-lg">
             {universities.length} universities in Pakistan and Uganda, each with its own grade table. Type a name
             or a city, or browse the list below.
           </p>
 
-          <div className="mt-7 max-w-xl rounded-2xl bg-white p-3 shadow-elevation-3 sm:p-4">
+          <div className="mt-5 max-w-xl rounded-2xl bg-white p-3 shadow-elevation-3 sm:mt-7 sm:p-4">
             <UniversitySearch universities={universities} context="directory" placeholder="Type a university or city" />
           </div>
 
-          <nav aria-label="Jump to a region" className="mt-7 flex flex-wrap gap-2">
+          <nav aria-label="Jump to a region" className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-7 sm:flex-wrap sm:overflow-visible sm:px-0">
             {regions.map(({ region, count }) => (
               <a
                 key={region}
                 href={`#${regionId(region)}`}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white/10 px-4 text-sm font-semibold text-[#fbf6ea] ring-1 ring-white/25 transition-colors hover:bg-marker-300 hover:text-ink-900 hover:ring-marker-300"
+                className="inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white/10 px-4 text-sm font-semibold text-[#fbf6ea] ring-1 ring-white/25 transition-colors hover:bg-marker-300 hover:text-ink-900 hover:ring-marker-300"
               >
                 {regionLabel(region)}
                 <span className="opacity-70">{count}</span>
@@ -151,16 +152,16 @@ export default async function AllUniversitiesPage() {
 
       {/* ---------- Most used: the exact names people search for ---------- */}
       {mostUsed.length > 0 && (
-        <Container className="pt-9 sm:pt-12">
-          <h2 className="text-xl font-extrabold tracking-tight text-ink-900 sm:text-2xl">Most used calculators</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
+        <Container className="pt-6 sm:pt-12">
+          <h2 className="text-lg font-extrabold tracking-tight text-ink-900 sm:text-2xl">Most used calculators</h2>
+          <ul className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
             {mostUsed.map((item) => {
               const [citySlug, slug] = item.key.split("/");
               return (
                 <li key={item.key}>
                   <Link
                     href={routes.university(citySlug, slug)}
-                    className="inline-flex min-h-11 items-center rounded-full border-2 border-ink-900 bg-white px-4 text-[15px] font-bold text-ink-900 transition-colors hover:bg-marker-300"
+                    className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full border-2 border-ink-900 bg-white px-3.5 text-sm font-bold text-ink-900 transition-colors hover:bg-marker-300 sm:min-h-11 sm:px-4 sm:text-[15px]"
                   >
                     {item.label}
                   </Link>
@@ -172,7 +173,7 @@ export default async function AllUniversitiesPage() {
       )}
 
       {/* ---------- The index: one row per region ---------- */}
-      <div className="pb-6 pt-4 sm:pt-8">
+      <div className="pb-2 pt-2 sm:pb-6 sm:pt-8">
         {regions.map(({ region, cities, count }, index) => (
           <section
             key={region}
@@ -180,15 +181,15 @@ export default async function AllUniversitiesPage() {
             aria-labelledby={`${regionId(region)}-heading`}
             className={`scroll-mt-20 ${index % 2 === 1 ? "bg-white/60" : ""}`}
           >
-            <Container className="grid gap-6 py-10 sm:py-14 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
+            <Container className="grid gap-3 py-6 sm:gap-6 sm:py-14 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
               <div className="lg:sticky lg:top-24 lg:self-start">
                 <h2
                   id={`${regionId(region)}-heading`}
-                  className="text-[2rem] font-extrabold leading-none tracking-[-0.03em] text-ink-900 sm:text-5xl"
+                  className="text-2xl font-extrabold leading-none tracking-[-0.03em] text-ink-900 sm:text-5xl"
                 >
                   {regionLabel(region)}
                 </h2>
-                <p className="mt-2 text-base text-ink-700">
+                <p className="mt-1.5 text-sm text-ink-700 sm:mt-2 sm:text-base">
                   <span className="font-bold text-brand-800">{count}</span>{" "}
                   {count === 1 ? "university" : "universities"} in {cities.length}{" "}
                   {cities.length === 1 ? "city" : "cities"}
@@ -197,34 +198,57 @@ export default async function AllUniversitiesPage() {
 
               <div className="columns-1 gap-x-10 sm:columns-2 xl:columns-3">
                 {cities.map((city) => (
-                  <div key={city.slug} className="mb-8 break-inside-avoid">
-                    <h3 className="flex items-baseline justify-between gap-3 border-b-2 border-ink-900 pb-1.5">
-                      <Link
-                        href={routes.city(city.slug)}
-                        className="text-lg font-extrabold tracking-tight text-ink-900 hover:text-brand-700"
-                      >
-                        {city.name}
-                      </Link>
-                      <span className="text-sm font-semibold text-ink-700">{city.items.length}</span>
-                    </h3>
+                  <ResponsiveDetails
+                    key={city.slug}
+                    className="group/city mb-3 break-inside-avoid sm:mb-8"
+                    summaryClassName="flex min-h-12 items-center justify-between gap-3 border-b-2 border-ink-900 py-1.5"
+                    summary={
+                      <>
+                        <span className="text-base font-extrabold tracking-tight text-ink-900 sm:text-lg">{city.name}</span>
+                        <span className="flex items-center gap-2 text-sm font-semibold text-ink-700">
+                          {city.items.length}
+                          <svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                            className="h-4 w-4 transition-transform group-open/city:rotate-180 sm:hidden"
+                          >
+                            <path d="m3.5 6 4.5 4.5L12.5 6" />
+                          </svg>
+                        </span>
+                      </>
+                    }
+                  >
                     <ul>
                       {city.items.map((university) => (
                         <li key={university.id} className="border-b border-ink-900/10">
                           <Link
                             href={routes.university(university.citySlug, university.slug)}
-                            className="group block min-h-12 py-2.5 transition-colors hover:bg-marker-200/70"
+                            className="group block min-h-11 py-2 transition-colors hover:bg-marker-200/70 sm:min-h-12 sm:py-2.5"
                           >
-                            <span className="block text-base font-semibold leading-snug text-ink-900 group-hover:text-brand-800">
+                            <span className="block text-[15px] font-semibold leading-snug text-ink-900 group-hover:text-brand-800 sm:text-base">
                               {university.shortName ?? university.name}
                             </span>
                             {university.shortName && university.shortName !== university.name && (
-                              <span className="block text-sm leading-snug text-ink-700">{university.name}</span>
+                              <span className="block truncate text-xs leading-snug text-ink-700 sm:overflow-visible sm:whitespace-normal sm:text-clip sm:text-sm">{university.name}</span>
                             )}
                           </Link>
                         </li>
                       ))}
+                      <li>
+                        <Link
+                          href={routes.city(city.slug)}
+                          className="block min-h-11 py-2.5 text-sm font-bold text-brand-700 underline underline-offset-4 hover:text-brand-900"
+                        >
+                          All {city.name} universities
+                        </Link>
+                      </li>
                     </ul>
-                  </div>
+                  </ResponsiveDetails>
                 ))}
               </div>
             </Container>

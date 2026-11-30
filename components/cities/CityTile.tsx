@@ -17,24 +17,25 @@ export function CityTile({ city }: { city: CityListItem }) {
   return (
     <Link
       href={routes.city(city.slug)}
-      className="group flex min-h-16 items-center gap-4 border-b border-ink-900/15 py-3 transition-colors hover:bg-marker-200/70"
+      className="group flex min-h-14 items-center gap-2.5 border-b border-ink-900/15 py-2 transition-colors hover:bg-marker-200/70 sm:min-h-16 sm:gap-4 sm:py-3"
     >
       <span
         aria-hidden="true"
-        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-[family-name:var(--font-display)] text-xl font-extrabold text-white"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-[family-name:var(--font-display)] text-base font-extrabold text-white sm:h-12 sm:w-12 sm:rounded-xl sm:text-xl"
         style={{ backgroundImage: `linear-gradient(135deg, ${theme.from}, ${theme.to})` }}
       >
         {city.name.charAt(0)}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-lg font-extrabold tracking-tight text-ink-900">{city.name}</span>
-        <span className="block truncate text-sm text-ink-700">
-          {count} {count === 1 ? "university" : "universities"}, {getRegion(city.slug)}
+        <span className="block truncate text-[15px] font-extrabold tracking-tight text-ink-900 sm:text-lg">{city.name}</span>
+        <span className="block truncate text-xs text-ink-700 sm:text-sm">
+          {count} {count === 1 ? "university" : "universities"}
+          <span className="hidden sm:inline">, {getRegion(city.slug)}</span>
         </span>
       </span>
       <span
         aria-hidden="true"
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink-900/20 text-sm font-semibold text-ink-900 transition-all duration-200 group-hover:border-brand-600 group-hover:bg-brand-600 group-hover:text-white"
+        className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink-900/20 sm:flex text-sm font-semibold text-ink-900 transition-all duration-200 group-hover:border-brand-600 group-hover:bg-brand-600 group-hover:text-white"
       >
         &rarr;
       </span>

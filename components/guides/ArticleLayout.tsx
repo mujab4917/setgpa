@@ -59,20 +59,21 @@ export function ArticleLayout({
     <>
       {/* ---------- Header: headline beside the illustration ---------- */}
       <GuideHeroBand tone={cover.tone} art={cover.art}>
-        <Container className="relative z-10 grid gap-10 pb-14 pt-6 sm:pb-20 sm:pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:pb-24 lg:pt-14">
+        <Container className="relative z-10 grid gap-6 pb-9 pt-5 sm:gap-10 sm:pb-20 sm:pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:pb-24 lg:pt-14">
           <div>
             <Breadcrumbs items={breadcrumbs} onDark />
-            <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-bold">
+            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-bold sm:mt-6">
               <span className="rounded-full bg-marker-300 px-3.5 py-1 text-ink-900">{category}</span>
               <span className="text-white/75">{readingMinutes} min read</span>
+              <span className="text-white/75 sm:hidden">Updated {date}</span>
             </p>
-            <h1 className="mt-5 font-serif text-[2.35rem] font-semibold leading-[1.03] tracking-[-0.03em] text-[#fbf6ea] sm:text-5xl lg:text-[3.6rem]">
+            <h1 className="mt-3 font-serif text-[1.75rem] font-semibold leading-[1.08] tracking-[-0.025em] text-[#fbf6ea] sm:mt-5 sm:text-5xl sm:leading-[1.03] lg:text-[3.6rem]">
               {title}
             </h1>
-            <p className="mt-5 max-w-xl text-[1.075rem] leading-relaxed text-[#fbf6ea]/85 sm:text-lg">{intro}</p>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#fbf6ea]/85 sm:mt-5 sm:text-lg">{intro}</p>
           </div>
 
-          <div className="relative pb-12">
+          <div className="relative hidden pb-12 sm:block">
             <span aria-hidden="true" className={`absolute -right-5 -top-5 h-28 w-28 rounded-full sm:h-36 sm:w-36 ${shapes.dot}`} />
             <span aria-hidden="true" className={`absolute -left-4 bottom-16 h-20 w-20 rotate-12 rounded-3xl sm:h-24 sm:w-24 ${shapes.square}`} />
             <GuideCover

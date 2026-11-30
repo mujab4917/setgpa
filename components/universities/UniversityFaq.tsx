@@ -22,10 +22,10 @@ export function UniversityFaq({ items, serif = false }: { items: FaqItem[]; seri
   return (
     <>
       <JsonLd data={faqJsonLd(items)} />
-      <section aria-labelledby="faq-heading" className={serif ? "mt-16 scroll-mt-24" : "mt-8 scroll-mt-24 sm:mt-12"}>
+      <section aria-labelledby="faq-heading" className={serif ? "mt-10 scroll-mt-24 sm:mt-16" : "mt-8 scroll-mt-24 sm:mt-12"}>
       <h2
         id="faq-heading"
-        className={serif ? "font-serif text-[1.65rem] font-semibold text-ink-900 sm:text-[2.1rem]" : "text-xl font-bold text-ink-900 sm:text-2xl"}
+        className={serif ? "font-serif text-[1.4rem] font-semibold text-ink-900 sm:text-[2.1rem]" : "text-xl font-bold text-ink-900 sm:text-2xl"}
       >
         {faqContent.heading}
       </h2>

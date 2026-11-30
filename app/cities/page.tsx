@@ -63,7 +63,7 @@ export default async function CitiesPage() {
 
       {/* ---------- Band ---------- */}
       <GuideHeroBand tone="cream" glyph={String(cities.length)}>
-        <Container className="relative z-10 pb-12 pt-6 sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-12">
+        <Container className="relative z-10 pb-8 pt-5 sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-12">
           <Breadcrumbs
             onDark
             items={[
@@ -71,14 +71,14 @@ export default async function CitiesPage() {
               { label: citiesPageContent.heading, href: routes.cities() },
             ]}
           />
-          <h1 className="mt-6 max-w-3xl text-[2.4rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#fbf6ea] sm:text-6xl">
+          <h1 className="mt-4 max-w-3xl text-[1.85rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#fbf6ea] sm:mt-6 sm:text-6xl sm:leading-[1.02]">
             GPA calculator by city
           </h1>
-          <p className="mt-4 max-w-xl text-[1.05rem] leading-relaxed text-[#fbf6ea]/85 sm:text-lg">
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#fbf6ea]/85 sm:mt-4 sm:text-lg">
             {citiesPageContent.intro}
           </p>
 
-          <dl className="mt-8 flex gap-9 border-t border-white/20 pt-6">
+          <dl className="mt-5 flex gap-6 border-t border-white/20 pt-4 sm:mt-8 sm:gap-9 sm:pt-6">
             {[
               [String(cities.length), "cities"],
               [String(totalUniversities), "universities"],
@@ -86,7 +86,7 @@ export default async function CitiesPage() {
             ].map(([value, label]) => (
               <div key={label}>
                 <dt className="sr-only">{label}</dt>
-                <dd className="text-4xl font-extrabold tracking-tight text-marker-300">{value}</dd>
+                <dd className="text-2xl font-extrabold tracking-tight text-marker-300 sm:text-4xl">{value}</dd>
                 <dd className="text-sm text-white/75">{label}</dd>
               </div>
             ))}
@@ -96,14 +96,14 @@ export default async function CitiesPage() {
 
       {/* ---------- Biggest cities, then the full list ---------- */}
       {biggest.length > 0 && (
-        <Container className="pt-9 sm:pt-12">
-          <h2 className="text-xl font-extrabold tracking-tight text-ink-900 sm:text-2xl">Cities with the most universities</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
+        <Container className="pt-6 sm:pt-12">
+          <h2 className="text-lg font-extrabold tracking-tight text-ink-900 sm:text-2xl">Cities with the most universities</h2>
+          <ul className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
             {biggest.map((city) => (
               <li key={city.id}>
                 <Link
                   href={routes.city(city.slug)}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink-900 bg-white px-4 text-[15px] font-bold text-ink-900 transition-colors hover:bg-marker-300"
+                  className="inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border-2 border-ink-900 bg-white px-3.5 text-sm font-bold text-ink-900 transition-colors hover:bg-marker-300 sm:min-h-11 sm:px-4 sm:text-[15px]"
                 >
                   {city.name}
                   <span className="text-sm font-semibold text-ink-700">{city.universityCount}</span>
