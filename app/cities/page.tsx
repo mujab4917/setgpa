@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { CityDirectory } from "@/components/cities/CityDirectory";
 import { WhatsAppContact } from "@/components/feedback/WhatsAppContact";
@@ -69,6 +70,13 @@ export default async function CitiesPage() {
 
       <Container className="pb-4 pt-8 sm:pt-10">
         <CityDirectory cities={cities} />
+        <p className="mt-8 text-sm text-ink-700">
+          Looking for a university by name?{" "}
+          <Link href={routes.universities()} className="font-semibold text-brand-700 underline underline-offset-4">
+            See every university in one list
+          </Link>
+          .
+        </p>
       </Container>
 
       {/* The payoff for reaching the bottom of the page: a clear, friendly

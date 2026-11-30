@@ -11,7 +11,9 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/ui/Container";
 import { DataQualityNotice } from "@/components/universities/DataQualityNotice";
 import { GradeScaleTable } from "@/components/universities/GradeScaleTable";
+import { MoreUniversities } from "@/components/universities/MoreUniversities";
 import { RelatedUniversities } from "@/components/universities/RelatedUniversities";
+import { pickCrossLinks } from "@/lib/universities/cross-links";
 import { UniversityFaq } from "@/components/universities/UniversityFaq";
 import { UniversityWorkedExample } from "@/components/universities/UniversityWorkedExample";
 import { universityFocus } from "@/data/focus-pages";
@@ -22,6 +24,7 @@ import { footerContent, universityPageContent } from "@/data/site-content";
 import type { GradingSystem } from "@/lib/calculators/types";
 import {
   getAllUniversityPaths,
+  getAllUniversitiesForSearch,
   getRelatedUniversities,
   getUniversityBySlug,
 } from "@/lib/queries/universities";
@@ -88,9 +91,10 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
   const { citySlug, universitySlug } = await params;
 
   // Both queries run at the same time instead of one after the other.
-  const [university, related] = await Promise.all([
+  const [university, related, everyUniversity] = await Promise.all([
     getUniversityBySlug(citySlug, universitySlug),
     getRelatedUniversities(citySlug, universitySlug, 40),
+    getAllUniversitiesForSearch(),
   ]);
 
   if (!university) notFound();
@@ -331,6 +335,14 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
         universities={related}
         cityName={university.city.name}
         citySlug={university.city.slug}
+      />
+
+      <MoreUniversities
+        universities={pickCrossLinks(
+          everyUniversity,
+          everyUniversity.find((u) => u.citySlug === citySlug && u.slug === universitySlug)?.id ?? "",
+          6,
+        )}
       />
 
         <WhatsAppContact

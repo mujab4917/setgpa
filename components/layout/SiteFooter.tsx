@@ -7,6 +7,7 @@ import { MailIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { guideLinks } from "@/data/guides";
 import { footerContent, navContent } from "@/data/site-content";
 import { siteConfig } from "@/lib/site-config";
+import { routes } from "@/lib/routes";
 import { buildWhatsAppLink, generalFeedbackMessage } from "@/lib/whatsapp";
 
 const footerLinkClass =
@@ -54,6 +55,11 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href={routes.universities()} className={footerLinkClass}>
+                All universities
+              </Link>
+            </li>
           </ul>
         </div>
 

@@ -6,6 +6,8 @@
 export const routes = {
   home: () => "/",
   cities: () => "/cities",
+  /** Every university in one list (app/universities/page.tsx). */
+  universities: () => "/universities",
   about: () => "/about",
   contact: () => "/contact",
   targetPlanner: () => "/target-gpa-calculator",

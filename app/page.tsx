@@ -272,6 +272,13 @@ export default async function HomePage() {
           ) : (
             <CityExplorer cities={posters} groups={posterGroups} universityTotal={universities.length} />
           )}
+          <p className="mt-6 text-center text-sm text-ink-700 sm:mt-8 sm:text-base">
+            Know your university&rsquo;s name?{" "}
+            <Link href={routes.universities()} className="font-semibold text-brand-700 underline underline-offset-4">
+              Browse all {universities.length} universities
+            </Link>
+            .
+          </p>
         </Container>
       </section>
       {/* ---------- Featured universities: real campus photography ---------- */}

@@ -27,6 +27,7 @@ export function getStaticPageEntries(): SitemapEntry[] {
     routes.howToCalculateGpa(),
     routes.gpaVsCgpa(),
     routes.cities(),
+    routes.universities(),
     routes.targetPlanner(),
     routes.about(),
     routes.contact(),
