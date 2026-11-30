@@ -45,15 +45,15 @@ export function FocusSections({ sections, idPrefix = "focus" }: { sections: Focu
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-ink-900/8">
-                    {section.table.rows.map((row) => (
-                      <tr key={row[0]}>
+                    {section.table.rows.map((row, r) => (
+                      <tr key={`${r}-${row[0]}`}>
                         {row.map((cell, i) =>
                           i === 0 ? (
-                            <th key={cell} scope="row" className="px-3 py-2 font-semibold text-ink-900 sm:px-4 sm:py-3">
+                            <th key={`${r}-${i}`} scope="row" className="px-3 py-2 font-semibold text-ink-900 sm:px-4 sm:py-3">
                               {cell}
                             </th>
                           ) : (
-                            <td key={cell} className="px-3 py-2 text-right tabular-nums text-ink-700 sm:px-4 sm:py-3">
+                            <td key={`${r}-${i}`} className="px-3 py-2 text-right tabular-nums text-ink-700 sm:px-4 sm:py-3">
                               {cell}
                             </td>
                           ),
