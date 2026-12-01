@@ -31,6 +31,7 @@ export function getStaticPageEntries(): SitemapEntry[] {
     routes.targetPlanner(),
     routes.about(),
     routes.contact(),
+    routes.privacy(),
   ]
     .map((path) => ({ url: absoluteUrl(path), lastModified: CONTENT_UPDATED }))
     .concat(

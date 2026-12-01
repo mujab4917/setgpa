@@ -60,6 +60,11 @@ export function SiteFooter() {
                 All universities
               </Link>
             </li>
+            <li>
+              <Link href={routes.privacy()} className={footerLinkClass}>
+                Privacy policy
+              </Link>
+            </li>
           </ul>
         </div>
 
