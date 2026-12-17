@@ -131,7 +131,9 @@ export const sgpaToCgpa: Article = {
           Once you have your CGPA, convert it once, not semester by semester. The{" "}
           <GuideLink href={routes.cgpaToPercentage()}>CGPA to percentage converter</GuideLink> shows the common rules,
           such as CGPA × 9.5. To learn what SGPA and CGPA stand for, read{" "}
-          <GuideLink href={routes.cgpaFullForm()}>CGPA full form and meaning</GuideLink>.
+          <GuideLink href={routes.cgpaFullForm()}>CGPA full form and meaning</GuideLink>. If you study at NUST, the{" "}
+          <GuideLink href={routes.university("islamabad", "nust")}>NUST CGPA calculator</GuideLink> combines your
+          semesters on the NUST grade table.
         </p>
       ),
     },

@@ -95,7 +95,9 @@ export const cgpaFullForm: Article = {
           <p>
             Want the full method with a table? See{" "}
             <GuideLink href={routes.howToCalculateGpa()}>how to calculate GPA and CGPA</GuideLink>, or add your own
-            semesters in the <GuideLink href={routes.sgpaToCgpa()}>SGPA to CGPA calculator</GuideLink>.
+            semesters in the <GuideLink href={routes.sgpaToCgpa()}>SGPA to CGPA calculator</GuideLink>. NUST students
+            can use the <GuideLink href={routes.university("islamabad", "nust")}>NUST CGPA calculator</GuideLink>, which
+            is built on NUST&apos;s own grade table.
           </p>
         </>
       ),

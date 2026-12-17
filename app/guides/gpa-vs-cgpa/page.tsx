@@ -141,6 +141,8 @@ export default function GpaVsCgpaPage() {
             so far (CGPA). The full forms and the 10-point and 4.0 scales are explained in{" "}
             <GuideLink href={routes.cgpaFullForm()}>CGPA full form and meaning</GuideLink>. To combine your
             semester results, use the <GuideLink href={routes.sgpaToCgpa()}>SGPA to CGPA calculator</GuideLink>.
+            Studying at NUST? Its grade table differs from most others, so use the{" "}
+            <GuideLink href={routes.university("islamabad", "nust")}>NUST GPA and CGPA calculator</GuideLink>.
           </p>
         </GuideSection>
 

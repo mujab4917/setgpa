@@ -124,7 +124,8 @@ export const universityFocus: Record<string, UniversityFocus> = {
       "Free NUST GPA calculator and CGPA calculator on NUST's 0.50-step grade table: A is 4.00, B+ is 3.50, and there are no minus grades.",
     metaTitle: "NUST GPA Calculator & CGPA Calculator",
     metaDescriptions: [
-      "Free NUST GPA calculator and NUST CGPA calculator. Uses the NUST grade table (A = 4.00, B+ = 3.50, no minus grades), with the formulas explained.",
+      "Free NUST GPA & CGPA calculator on the NUST table: B+ is 3.50, not 3.33, and there are no minus grades. Add grades and credit hours for your result.",
+      "Free NUST GPA & CGPA calculator: B+ is 3.50, not 3.33, and there are no minus grades.",
       "Free NUST GPA and CGPA calculator using the NUST grade table: A = 4.00, B+ = 3.50, no minus grades.",
       "Free NUST GPA calculator and CGPA calculator.",
     ],
@@ -136,7 +137,114 @@ export const universityFocus: Record<string, UniversityFocus> = {
       { creditHours: 1, grade: "A" },
     ],
     secondSemester: { gpa: 3.2, creditHours: 16 },
+
+    sections: [
+      {
+        id: "worth-per-course",
+        heading: "What each grade is worth in a NUST course",
+        paragraphs: [
+          "A course's quality points are its grade points multiplied by its credit hours. Your GPA is the total quality points divided by the total credit hours, so a 4-credit course moves your GPA more than a 1-credit lab does.",
+          "Here is the NUST table worked out for the usual course sizes. Read across to see what one course adds to your total.",
+        ],
+        table: {
+          caption: "Quality points for one NUST course",
+          head: ["Grade", "Grade points", "1 credit hour", "3 credit hours", "4 credit hours"],
+          rows: [
+            ["A", "4.00", "4.00", "12.00", "16.00"],
+            ["B+", "3.50", "3.50", "10.50", "14.00"],
+            ["B", "3.00", "3.00", "9.00", "12.00"],
+            ["C+", "2.50", "2.50", "7.50", "10.00"],
+            ["C", "2.00", "2.00", "6.00", "8.00"],
+            ["D+", "1.50", "1.50", "4.50", "6.00"],
+            ["D", "1.00", "1.00", "3.00", "4.00"],
+            ["F", "0.00", "0.00", "0.00", "0.00"],
+          ],
+        },
+        links: [
+          { label: "How to calculate GPA and CGPA", href: routes.howToCalculateGpa() },
+          { label: "SGPA to CGPA calculator", href: routes.sgpaToCgpa() },
+        ],
+      },
+      {
+        id: "nust-vs-other-tables",
+        heading: "Why a NUST result differs from a 3.33 calculator",
+        paragraphs: [
+          "Many universities give a B+ 3.33, a C+ 2.33 and a D+ 1.33, and also have A- and B- grades. NUST's table moves in half-point steps with no minus grades, so the same letters are worth more at NUST. That is why a calculator built for another university can show a different GPA for the same transcript.",
+        ],
+        table: {
+          caption: "The same semester on the NUST table and on a 3.33 table",
+          head: ["Grades in every course", "NUST table", "3.33 table"],
+          rows: [
+            ["All A", "4.00", "4.00"],
+            ["All B+", "3.50", "3.33"],
+            ["All C+", "2.50", "2.33"],
+            ["All D+", "1.50", "1.33"],
+          ],
+        },
+        links: [
+          { label: "GPA vs CGPA: what is the difference?", href: routes.gpaVsCgpa() },
+          { label: "All Islamabad universities", href: routes.city("islamabad") },
+        ],
+      },
+      {
+        id: "move-your-cgpa",
+        heading: "How much can one semester move your NUST CGPA?",
+        paragraphs: [
+          "Suppose you have 30 credit hours behind you with a CGPA of 3.00, and you take 15 more credit hours next semester. Your new CGPA is the average of both periods, weighted by credit hours.",
+        ],
+        table: {
+          caption: "CGPA of 3.00 after 30 credit hours, then a 15-credit semester",
+          head: ["Next semester GPA", "New CGPA"],
+          rows: [
+            ["4.00", "3.33"],
+            ["3.60", "3.20"],
+            ["3.50", "3.17"],
+            ["3.00", "3.00"],
+            ["2.50", "2.83"],
+          ],
+        },
+        links: [
+          { label: "Target GPA calculator for NUST", href: routes.targetPlannerFor({ citySlug: "islamabad", universitySlug: "nust" }) },
+          { label: "CGPA full form and meaning", href: routes.cgpaFullForm() },
+        ],
+      },
+      {
+        id: "retake-arithmetic",
+        heading: "Retaking a course: how the numbers change",
+        paragraphs: [
+          "How a retake counts depends on the rule your department applies, so check it before you plan around the result. The arithmetic for the two common cases is below, so you can see how much is at stake.",
+          "Take a 3-credit course where you got a D (1.00), with 30 credit hours and 84 quality points so far (CGPA 2.80), and you retake it for a B (3.00). If the new grade replaces the old one, you remove 3 quality points and add 9, giving 90 over 30 credit hours: a CGPA of 3.00. If both attempts count, you have 93 quality points over 33 credit hours: a CGPA of 2.82.",
+          "To see the replacement case in the calculator, enter the course once with its new grade.",
+        ],
+      },
+    ],
+
     extraFaq: [
+      {
+        question: "How do I calculate my NUST CGPA from my semester GPAs?",
+        answer:
+          "Multiply each semester's GPA by its credit hours, add those results, and divide by the total credit hours. For example, a 3.20 GPA over 16 credit hours and a 3.60 GPA over 15 credit hours give (51.2 + 54.0) divided by 31, which is 3.39. Averaging 3.20 and 3.60 directly would give 3.40, so the weighting matters. The CGPA tab does this for you.",
+      },
+      {
+        question: "Why is my NUST GPA different on another calculator?",
+        answer:
+          "The other calculator is probably using a different grade table. At NUST a B+ is worth 3.50, but many universities use 3.33 and also have minus grades. This page uses the NUST table shown above, so use it, not a generic 4.0 calculator.",
+      },
+      {
+        question: "Is NUST GPA out of 4.00?",
+        answer:
+          "In the table used here, yes: the highest grade, A, is worth 4.00, so a GPA or CGPA cannot go above 4.00.",
+      },
+      {
+        question: "Is SGPA the same as GPA at NUST?",
+        answer:
+          "SGPA is simply the semester GPA, one term only. The GPA tab on this page gives it, and the CGPA tab combines your semesters into the cumulative figure. See the guide on GPA vs CGPA for the difference.",
+      },
+      {
+        question: "How does a retaken course change my NUST CGPA?",
+        answer:
+          "It depends on the rule your department applies: if the new grade replaces the old one, only the new grade counts; if both attempts count, both are averaged in. Enter the course once with its new grade to see the replacement case, and confirm the rule with your department before relying on the result.",
+      },
       {
         question: "Is there a NUST GPA calculator and CGPA calculator?",
         answer:
@@ -563,6 +671,35 @@ export interface CityFocus {
 }
 
 export const cityFocus: Record<string, CityFocus> = {
+  islamabad: {
+    metaTitle: "GPA Calculator for Islamabad Universities (NUST, IIUI)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Islamabad universities, starting with NUST. Each university uses its own grade table: at NUST a B+ is 3.50 and there are no minus grades.",
+      "GPA and CGPA calculators for Islamabad universities, starting with NUST and its own grade table.",
+      "GPA and CGPA calculators for Islamabad universities, each with its own grade table.",
+    ],
+    intro:
+      "Islamabad students searching for a GPA calculator mostly want NUST, so its calculator comes first below. Every other Islamabad university has its own page, because grade points differ from one university to the next.",
+    featuredUniversitySlug: "nust",
+    featuredLabel: "Open the NUST GPA and CGPA calculator",
+
+    sections: [
+      {
+        id: "islamabad-grade-tables",
+        heading: "Why Islamabad universities need their own calculators",
+        paragraphs: [
+          "Universities in the same city do not share a grade table. At NUST a B+ is worth 3.50 and there are no minus grades. Another Islamabad university can give the same letter 3.33 and also have A- and B- grades. A calculator built for one table gives a different GPA on the other.",
+          "Pick your university below and the calculator loads its own table. If you are at NUST, the NUST page also shows what each grade is worth per course and how a semester moves your CGPA.",
+        ],
+        links: [
+          { label: "NUST GPA and CGPA calculator", href: routes.university("islamabad", "nust") },
+          { label: "Target GPA calculator", href: routes.targetPlanner() },
+          { label: "How to calculate GPA and CGPA", href: routes.howToCalculateGpa() },
+        ],
+      },
+    ],
+  },
+
   gujrat: {
     metaTitle: "GPA Calculator for Gujrat Universities (UOG, UOL)",
     metaDescriptions: [

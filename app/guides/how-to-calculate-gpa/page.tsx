@@ -210,6 +210,8 @@ export default function HowToCalculateGpaPage() {
               A 3.5 is excellent on a 4.0 scale and weak on a 10-point scale. If you need a percentage from a
               10-point CGPA, see <GuideLink href={routes.cgpaToPercentage()}>CGPA to percentage</GuideLink>. To go from
               semester results to a CGPA, use the <GuideLink href={routes.sgpaToCgpa()}>SGPA to CGPA calculator</GuideLink>.
+              At NUST, for example, a B+ is 3.50 rather than 3.33, so use the{" "}
+              <GuideLink href={routes.university("islamabad", "nust")}>NUST GPA calculator</GuideLink>.
             </p>
           </GuideNote>
         </GuideSection>
