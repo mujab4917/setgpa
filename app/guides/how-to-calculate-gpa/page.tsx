@@ -24,9 +24,9 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
  * after, and the mistakes people actually make last.
  */
 
-const TITLE = "How to Calculate GPA and CGPA: Formula and Examples";
+const TITLE = "GPA Calculation Formula: How to Calculate GPA and CGPA";
 const DESCRIPTION =
-  "Learn how to calculate GPA and CGPA step by step: the formula, a worked example and common mistakes. Then use your own university's grade table.";
+  "The GPA calculation formula with step-by-step examples, a quality points table for 3.67, 3.33 and every grade point, and how to work out CGPA and GPA from marks.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -42,6 +42,8 @@ const TOC = [
   { id: "gpa-formula", label: "GPA formula" },
   { id: "gpa-steps", label: "Step by step" },
   { id: "gpa-example", label: "Worked example" },
+  { id: "quality-points", label: "Quality points table" },
+  { id: "from-marks", label: "GPA from marks" },
   { id: "cgpa", label: "How to calculate CGPA" },
   { id: "scales", label: "GPA scales worldwide" },
   { id: "mistakes", label: "Common mistakes" },
@@ -156,6 +158,63 @@ export default function HowToCalculateGpaPage() {
           <p>
             GPA = {gpa.quality.toFixed(2)} &divide; {gpa.credits} ={" "}
             <strong className="text-ink-900">{gpa.gpa.toFixed(2)}</strong>
+          </p>
+        </GuideSection>
+
+        <GuideSection id="quality-points" title="Quality points: grade points × credit hours">
+          <p>
+            Every course adds its credit hours multiplied by its grade points. This table saves the multiplication for
+            the grade points students ask about most, such as 3.67 (an A-) and 3.33 (a B+). For example, 3.67 × 3
+            credit hours = 11.01 quality points.
+          </p>
+          <GuideTable
+            caption="Quality points for common grade points"
+            head={["Grade points", "1 credit", "2 credits", "3 credits", "4 credits", "6 credits"]}
+          >
+            {[4, 3.67, 3.33, 3, 2.67, 2.33, 2, 1.67, 1.33, 1].map((points) => (
+              <tr key={points}>
+                <th scope="row" className="px-4 py-3 font-semibold tabular-nums">
+                  {points.toFixed(2)}
+                </th>
+                {[1, 2, 3, 4, 6].map((credits) => (
+                  <td key={credits} className="px-4 py-3 text-right tabular-nums">
+                    {(points * credits).toFixed(2)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </GuideTable>
+          <p>
+            Add the quality points of all your courses and divide by the total credit hours. If your university uses
+            different grade points, check its table on the{" "}
+            <Link href={routes.universities()} className="font-semibold text-brand-700 underline underline-offset-4">
+              list of university calculators
+            </Link>
+            .
+          </p>
+        </GuideSection>
+
+        <GuideSection id="from-marks" title="How to calculate GPA from marks or percentage">
+          <p>You cannot apply a formula directly to marks. Convert them to grade points first:</p>
+          <ol className="list-decimal space-y-3 pl-6 marker:font-bold marker:text-brand-700">
+            <li>
+              <strong>Find the letter grade</strong> for each course&rsquo;s marks in your university&rsquo;s marks
+              table. Universities set their own ranges, so a mark that is a B at one can be a B+ at another.
+            </li>
+            <li>
+              <strong>Look up the grade points</strong> for that letter in the same table.
+            </li>
+            <li>
+              <strong>Use the GPA formula</strong> above with those grade points and the credit hours.
+            </li>
+          </ol>
+          <p>
+            Many university pages on this site show the marks ranges, and the calculator fills in the grade when you
+            type your marks. Start from the{" "}
+            <Link href={routes.cities()} className="font-semibold text-brand-700 underline underline-offset-4">
+              city list
+            </Link>{" "}
+            and pick your university.
           </p>
         </GuideSection>
 

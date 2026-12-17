@@ -17,9 +17,9 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
  * The one-sentence answer comes first, then a comparison table.
  */
 
-const TITLE = "GPA vs CGPA: What's the Difference? (With Examples)";
+const TITLE = "GPA vs CGPA: Difference, Formula and Examples";
 const DESCRIPTION =
-  "GPA is one semester, CGPA is your whole degree so far. See the difference, both formulas, a worked example and when each one matters.";
+  "GPA is one semester, CGPA is every semester so far. A one-line answer, a comparison table, both formulas, a worked example and how the 4.0 and 10-point scales differ.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -37,6 +37,8 @@ const TOC = [
   { id: "sgpa", label: "Where SGPA fits" },
   { id: "example", label: "Example" },
   { id: "which-matters", label: "Which matters more" },
+  { id: "scales", label: "4.0 vs 10-point" },
+  { id: "good-gpa", label: "Is my GPA good?" },
 ];
 
 export default function GpaVsCgpaPage() {
@@ -77,6 +79,7 @@ export default function GpaVsCgpaPage() {
           "GPA covers one semester. CGPA covers every semester you have completed.",
           "SGPA usually means the same as GPA: a single semester.",
           "CGPA is what graduation, scholarships and applications usually look at.",
+          "A CGPA is only meaningful with its scale: 3.5 out of 4.0 is high, 3.5 out of 10 is very low.",
           "A semester below your CGPA pulls it down; one above it pulls it up.",
         ]}
         toc={TOC}
@@ -193,6 +196,62 @@ export default function GpaVsCgpaPage() {
               target GPA calculator
             </Link>{" "}
             to find the GPA you need next semester to reach a chosen CGPA.
+          </p>
+        </GuideSection>
+        <GuideSection id="scales" title="GPA and CGPA on the 4.0 and 10-point scales">
+          <p>
+            GPA and CGPA use the same scale at any one university. What changes between countries is the scale
+            itself, so the same number can mean very different things.
+          </p>
+          <GuideTable caption="Common scales" head={["Scale", "Top grade", "Used in", "A result of 3.5 is"]}>
+            {[
+              ["4.0", "4.0", "Pakistan (most universities), the US, Canada", "Strong (about a B+ to A-)"],
+              ["5.0", "5.0", "Uganda (for example Makerere)", "About a C+ (at Makerere)"],
+              ["10-point", "10", "Many universities in India", "Very low"],
+            ].map(([scale, top, where, meaning]) => (
+              <tr key={scale}>
+                <th scope="row" className="px-4 py-3 font-semibold">
+                  {scale}
+                </th>
+                <td className="px-4 py-3 text-right tabular-nums">{top}</td>
+                <td className="px-4 py-3">{where}</td>
+                <td className="px-4 py-3">{meaning}</td>
+              </tr>
+            ))}
+          </GuideTable>
+          <p>
+            In Pakistan, grade points for the same letter differ between universities: a B+ is 3.50 at NUST and 3.33
+            at many others. Use your own university&rsquo;s table on its{" "}
+            <GuideLink href={routes.universities()}>GPA calculator page</GuideLink>, and convert a 10-point CGPA with
+            the <GuideLink href={routes.cgpaToPercentage()}>CGPA to percentage guide</GuideLink>.
+          </p>
+        </GuideSection>
+
+        <GuideSection id="good-gpa" title="Is my GPA or CGPA good?">
+          <p>
+            There is no universal cut-off, but on a 4.0 scale these ranges are a useful guide:
+          </p>
+          <GuideTable caption="Rough meaning on a 4.0 scale" head={["GPA or CGPA", "Roughly", "Typically means"]}>
+            {[
+              ["3.67 to 4.00", "A- to A", "Top of the class; honours and scholarships are in reach"],
+              ["3.00 to 3.66", "B to B+", "Strong; meets most scholarship and admission minimums"],
+              ["2.00 to 2.99", "C to B-", "Passing; above the minimum many universities require to graduate"],
+              ["Below 2.00", "Below C", "Often triggers a warning or probation; check your handbook"],
+            ].map(([range, letter, meaning]) => (
+              <tr key={range}>
+                <th scope="row" className="px-4 py-3 font-semibold">
+                  {range}
+                </th>
+                <td className="px-4 py-3">{letter}</td>
+                <td className="px-4 py-3">{meaning}</td>
+              </tr>
+            ))}
+          </GuideTable>
+          <p>
+            These are general bands, not your university&rsquo;s rules. For a specific number, read{" "}
+            <GuideLink href={routes.guide("cgpa-meaning")}>what a 3.0, 3.33 or 3.67 CGPA means</GuideLink>, or see
+            what you need next semester with the{" "}
+            <GuideLink href={routes.targetPlanner()}>target GPA calculator</GuideLink>.
           </p>
         </GuideSection>
       </ArticleLayout>

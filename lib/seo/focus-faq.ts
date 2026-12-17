@@ -83,7 +83,7 @@ export function buildFocusFaq(
 
   items.push({
     question: `Is the ${alias} GPA and CGPA calculator free?`,
-    answer: `Yes. It is free, needs no account, and nothing you enter is saved or shared. It is an independent student project, not a ${name} service.`,
+    answer: `Yes. It is free, needs no account, and nothing you enter is saved or shared. It is an independent project, not a ${name} service.`,
   });
 
   // Questions written for this university in data/focus-pages.ts.

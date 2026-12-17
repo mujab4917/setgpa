@@ -10,7 +10,7 @@ import { universityPageContent } from "@/data/site-content";
 
 /** ISO dates used in Article structured data and the on-page "updated" line. */
 export const GUIDE_PUBLISHED = "2026-10-02";
-export const GUIDE_UPDATED = "2026-11-06";
+export const GUIDE_UPDATED = "2026-12-18";
 
 /** Footer "Guides" column. */
 export const guideLinks = [
@@ -104,11 +104,21 @@ export const homeFaq: GuideFaq[] = [
   {
     question: "Is this calculator official?",
     answer:
-      "No. This is an independent student project, not a university service. Grade tables are entered by hand and each university page says whether its table has been verified. Confirm anything important with your own department.",
+      "No. This is an independent project, not a university service. Grade tables are entered by hand and each university page says whether its table has been verified. Confirm anything important with your own department.",
   },
 ];
 
 export const howToFaq: GuideFaq[] = [
+  {
+    question: "What is the GPA calculation formula?",
+    answer:
+      "GPA = total quality points ÷ total credit hours, where each course's quality points are its credit hours × the grade points of the grade you earned. For example, a 3-credit course with an A- (3.67) adds 3 × 3.67 = 11.01 quality points.",
+  },
+  {
+    question: "How is CGPA calculated in university?",
+    answer:
+      "Multiply each semester's GPA by that semester's credit hours, add the results, and divide by the total credit hours of all semesters. Do not average the semester GPAs directly, because semesters with more credit hours count for more.",
+  },
   {
     question: "How do I calculate GPA from marks or percentage?",
     answer:
@@ -143,6 +153,11 @@ export const howToFaq: GuideFaq[] = [
 
 export const gpaVsCgpaFaq: GuideFaq[] = [
   {
+    question: "Is CGPA the same as GPA?",
+    answer:
+      "No. GPA is your average for one semester (some universities call it SGPA), while CGPA is the cumulative average of every semester you have completed. If you have only finished one semester, the two numbers are equal. After that, CGPA changes more slowly because it carries all your earlier results.",
+  },
+  {
     question: "What does CGPA stand for?",
     answer:
       "CGPA stands for Cumulative Grade Point Average: your grade point average across all the semesters you have completed so far.",
@@ -166,6 +181,26 @@ export const gpaVsCgpaFaq: GuideFaq[] = [
     question: "Can I convert CGPA to percentage?",
     answer:
       "There is no single national formula. Each university publishes its own way to convert grades or CGPA to marks, so use the conversion in your university's regulations or ask your department. For a CGPA out of 10, the CBSE rule multiplies by 9.5.",
+  },
+  {
+    question: "What is the GPA of a 7.5 CGPA?",
+    answer:
+      "A 7.5 CGPA is out of 10, and there is no single official way to turn it into a 4.0 GPA. Under the common CBSE rule (CGPA × 9.5) it is 71.25%. To get a 4.0-scale figure, use the conversion your university or the evaluating institution publishes, and quote the original 7.5 out of 10 alongside it.",
+  },
+  {
+    question: "Is a 2.7 GPA good?",
+    answer:
+      "On a 4.0 scale, 2.7 is roughly a B- average. It is above the 2.0 minimum that many universities require to graduate, but scholarships and graduate programmes often ask for 3.0 or higher. Check your own university's rules, because the requirements differ.",
+  },
+  {
+    question: "What is a 4.0 GPA in CGPA?",
+    answer:
+      "On the same 4.0 scale a 4.0 GPA and a 4.0 CGPA are both the top score. CGPA is only the cumulative version, so it has the same scale as your GPA. A 4.0 CGPA means every grade you have earned so far was worth 4.0, while a 4.0 on a 10-point scale would be a low score. Always say which scale a number is on.",
+  },
+  {
+    question: "Do universities look at GPA or CGPA?",
+    answer:
+      "Admissions, scholarships and employers usually ask for your CGPA, because it covers your whole degree. The semester GPA matters for that term's result, honours lists and warning rules. Your university's regulations set the exact thresholds.",
   },
   {
     question: "Is CGPA out of 10 or out of 4?",

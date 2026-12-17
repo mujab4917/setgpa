@@ -91,7 +91,7 @@ export function buildUniversityFaq(university: UniversityDetail): FaqItem[] {
 
   items.push({
     question: `Is this calculator official for ${label}?`,
-    answer: `No. This is an independent student project, not a ${university.name} service. The grade table used here has been checked, but always confirm anything important with your own department.`,
+    answer: `No. This is an independent project, not a ${university.name} service. The grade table used here has been checked, but always confirm anything important with your own department.`,
   });
 
   return items;

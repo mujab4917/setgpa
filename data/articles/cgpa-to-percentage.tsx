@@ -27,7 +27,7 @@ export const cgpaToPercentage: Article = {
   category: "Conversion",
   readingMinutes: 5,
   published: "2026-11-06",
-  updated: "2026-11-06",
+  updated: "2026-12-18",
   intro:
     "To convert CGPA to percentage, multiply your CGPA by 9.5 if your institution follows the CBSE rule. Other universities use their own rule, so check the one printed on your marksheet or in your regulations.",
   points: ["Free converter, both directions", "Table for 6.0 to 10 CGPA", "Which rule to trust for your marksheet"],
@@ -117,6 +117,54 @@ export const cgpaToPercentage: Article = {
             CGPA. For the VTU rule the reverse is CGPA = (Percentage ÷ 10) + 0.75, which gives{" "}
             {formatNumber(vtu.toCgpa(reverse.pct))} for the same {reverse.pct}%.
           </p>
+        </>
+      ),
+    },
+    {
+      id: "common-values",
+      title: "Common CGPA values in percentage",
+      body: (
+        <>
+          <p>
+            Quick answers for the CGPAs students look up most, under the CBSE rule (CGPA × 9.5). Check that your
+            university uses this rule before you quote the result.
+          </p>
+          <GuideTable caption="Common CGPAs under the CBSE rule" head={["CGPA", "Percentage"]}>
+            {[7.5, 7.58, 7.8, 7.92, 8, 8.17, 8.2, 8.5, 8.8, 9, 9.5].map((c) => (
+              <tr key={c}>
+                <th scope="row" className="px-4 py-3 font-semibold tabular-nums">
+                  {c}
+                </th>
+                <td className="px-4 py-3 text-right tabular-nums">{formatNumber(cbse.toPercentage(c))}%</td>
+              </tr>
+            ))}
+          </GuideTable>
+          <p>
+            For example, a 7.58 CGPA is {formatNumber(cbse.toPercentage(7.58))}% and 8.2 × 9.5 is{" "}
+            {formatNumber(cbse.toPercentage(8.2))}%.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "percentage-to-cgpa-table",
+      title: "Percentage to CGPA table",
+      body: (
+        <>
+          <p>
+            The reverse, again under the CBSE rule (percentage ÷ 9.5). It answers searches like &ldquo;72 percentage in
+            CGPA&rdquo;.
+          </p>
+          <GuideTable caption="Percentage to CGPA under the CBSE rule" head={["Percentage", "CGPA"]}>
+            {[50, 55, 60, 65, 70, 72, 75, 80, 82, 85, 90, 95, 100].map((p) => (
+              <tr key={p}>
+                <th scope="row" className="px-4 py-3 font-semibold tabular-nums">
+                  {p}%
+                </th>
+                <td className="px-4 py-3 text-right tabular-nums">{formatNumber(cbse.toCgpa(p))}</td>
+              </tr>
+            ))}
+          </GuideTable>
         </>
       ),
     },

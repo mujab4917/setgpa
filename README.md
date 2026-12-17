@@ -6,7 +6,7 @@ University-specific GPA and CGPA calculators for Pakistani universities, a
 target GPA planner, and guides on how GPA and CGPA work.
 
 **Journey:** Pakistan → City → Universities → University details → GPA / CGPA calculator.
-Currently covers **24 cities and 121 universities**.
+Currently covers **25 cities and 122 universities**.
 
 > ⚠️ **The grading data shipped in `prisma/seed.ts` is DEMO DATA.** It has not been
 > checked against official university documents. Every seeded university has

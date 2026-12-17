@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
-import { MailIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { LinkedInIcon, MailIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { aboutContent, footerContent } from "@/data/site-content";
 import { getActiveCities } from "@/lib/queries/cities";
 import { getAllUniversitiesForSearch } from "@/lib/queries/universities";
 import { routes } from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { webPageJsonLd } from "@/lib/seo/schema";
-import { siteConfig } from "@/lib/site-config";
+import { FOUNDER, founderJsonLd, webPageJsonLd } from "@/lib/seo/schema";
+import { siteConfig, socialLinks } from "@/lib/site-config";
 import { buildWhatsAppLink, generalFeedbackMessage } from "@/lib/whatsapp";
 
 /**
@@ -40,6 +40,16 @@ export default async function AboutPage() {
   const email = siteConfig.contactEmail.trim();
   const whatsappHref = buildWhatsAppLink(generalFeedbackMessage());
 
+  const linkedIn = socialLinks.find((link) => link.name === "LinkedIn")?.href;
+  const facts: Array<[string, string]> = [
+    ["Website", "setgpa.com"],
+    ["What it is", "Free GPA and CGPA calculators with a target GPA planner"],
+    ["Built by", `${FOUNDER.name}, ${FOUNDER.jobTitle} and software engineer`],
+    ["Covers", `${universities.length} universities in ${cities.length} cities, in Pakistan and Uganda`],
+    ["Launched", "2026"],
+    ["Cost", "Free, no account needed"],
+  ];
+
   const stats = [
     { value: String(cities.length), label: "cities" },
     { value: String(universities.length), label: "universities" },
@@ -56,6 +66,7 @@ export default async function AboutPage() {
           path: routes.about(),
         })}
       />
+      <JsonLd data={founderJsonLd()} />
       <PageHero
         compact
         title={aboutContent.heading}
@@ -78,6 +89,57 @@ export default async function AboutPage() {
             </li>
           ))}
         </ul>
+
+        {/* ---------- Who is behind the site ---------- */}
+        <section
+          id="founder"
+          aria-labelledby="founder-heading"
+          className="mt-8 grid gap-6 rounded-2xl border border-ink-900/10 bg-white p-5 sm:mt-12 sm:rounded-3xl sm:p-9 lg:grid-cols-[1.3fr_1fr] lg:gap-12"
+        >
+          <div>
+            <h2 id="founder-heading" className="text-xl font-extrabold text-ink-900 sm:text-3xl">
+              Who is behind SetGPA
+            </h2>
+            <div className="mt-3 space-y-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+              <p>
+                SetGPA is built and run by <strong className="text-ink-900">{FOUNDER.name}</strong>, a software engineer
+                (BS in Software Engineering) and SEO analyst with three years of experience, currently at{" "}
+                {FOUNDER.employer}. He designed, developed and publishes the whole site on his own: the product, the
+                code, the grade tables and the SEO.
+              </p>
+              <p>
+                The idea is about a year older than the site. Students had to use one tool for a semester GPA, another
+                for a cumulative CGPA, and guess what they needed next. SetGPA puts all three in one place: a GPA
+                calculator, a CGPA calculator and a target GPA planner that shows the grades a goal requires, so a
+                student can see how much effort that goal takes before the semester starts.
+              </p>
+              <p>
+                SetGPA is {FOUNDER.name.split(" ")[0]}&rsquo;s own independent project. It is not affiliated with or
+                endorsed by any university listed on the site.
+              </p>
+            </div>
+            {linkedIn && (
+              <a
+                href={linkedIn}
+                target="_blank"
+                rel="noopener noreferrer me"
+                className="mt-4 inline-flex items-center gap-2 rounded-full border border-ink-900/15 px-5 py-2.5 text-sm font-bold text-ink-900 transition-colors hover:bg-ink-900/5"
+              >
+                <LinkedInIcon className="h-4 w-4" />
+                {FOUNDER.name} on LinkedIn
+              </a>
+            )}
+          </div>
+
+          <dl className="grid content-start gap-3 text-sm">
+            {facts.map(([term, detail]) => (
+              <div key={term} className="border-b border-ink-900/10 pb-3 last:border-0 last:pb-0">
+                <dt className="font-bold text-ink-900">{term}</dt>
+                <dd className="mt-0.5 text-ink-700">{detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         {/* ---------- What the site does + principles ---------- */}
         <section className="mt-8 grid gap-5 sm:mt-12 lg:grid-cols-2 lg:gap-12">

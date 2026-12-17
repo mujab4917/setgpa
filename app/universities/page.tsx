@@ -363,7 +363,7 @@ function buildDirectoryContent(
     },
     {
       question: "Are the grade tables official?",
-      answer: `No. SetGPA is an independent student project. ${stats.verified} tables have been checked against a source the university publishes and say so on their page; the rest follow the closest documented pattern. Always confirm anything important with your department.`,
+      answer: `No. SetGPA is an independent project. ${stats.verified} tables have been checked against a source the university publishes and say so on their page; the rest follow the closest documented pattern. Always confirm anything important with your department.`,
     },
     {
       question: "My university or campus is not listed. What can I do?",

@@ -132,7 +132,17 @@ export const punjabUniversities: SeedUniversity[] = [
     slug: "university-of-agriculture-faisalabad",
     campus: "Main Campus, Jail Road",
     website: "https://web.uaf.edu.pk",
-    scale: "simple",
+    // UAF grades courses A to F with quality points that rise with marks inside each band
+    // (40% = 1.0, 50% = 2.0, 65% = 3.0, 80% = 4.0). The rows below are the band floors; the
+    // university page explains the in-between marks. Source: UAF method as published by UVAS
+    // ("Followed by University of Agriculture, Faisalabad") and UAF calculators; confirm in the prospectus.
+    customGrades: [
+      { grade: "A", gradePoint: 4.0, minPercentage: 80, maxPercentage: 100 },
+      { grade: "B", gradePoint: 3.0, minPercentage: 65, maxPercentage: 80 },
+      { grade: "C", gradePoint: 2.0, minPercentage: 50, maxPercentage: 65 },
+      { grade: "D", gradePoint: 1.0, minPercentage: 40, maxPercentage: 50 },
+      { grade: "F", gradePoint: 0.0, minPercentage: 0, maxPercentage: 40 },
+    ],
     established: 1906,
     sector: "Public",
     type: "Agriculture",

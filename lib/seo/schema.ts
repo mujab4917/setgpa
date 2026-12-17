@@ -18,7 +18,7 @@
  * Every URL is absolute (https://setgpa.com/...).
  */
 
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, socialLinks } from "@/lib/site-config";
 import { absoluteUrl } from "@/lib/seo/metadata";
 
 const CONTEXT = "https://schema.org";
@@ -44,12 +44,47 @@ function organizationNode() {
   };
 }
 
+/** The person who builds and runs SetGPA. Shown on the About page and referenced by the organisation. */
+export const FOUNDER = {
+  name: "Syed Mujab",
+  jobTitle: "SEO Analyst",
+  employer: "dubizzle Labs",
+  degree: "BS Software Engineering",
+} as const;
+
+function profileUrl(name: string): string | undefined {
+  return socialLinks.find((link) => link.name === name)?.href;
+}
+
+/** Facebook is still a placeholder home-page link, so only real profile URLs go into schema. */
+function realProfile(href: string | undefined): string | undefined {
+  return href && !/^https:\/\/www\.(facebook|instagram)\.com\/?$/.test(href) ? href : undefined;
+}
+
+export function founderJsonLd() {
+  const sameAs = [realProfile(profileUrl("LinkedIn"))].filter(Boolean);
+  return {
+    "@context": CONTEXT,
+    "@type": "Person",
+    "@id": absoluteUrl("/about#founder"),
+    name: FOUNDER.name,
+    jobTitle: FOUNDER.jobTitle,
+    url: absoluteUrl("/about"),
+    worksFor: { "@type": "Organization", name: FOUNDER.employer },
+    knowsAbout: ["SEO", "Software engineering", "University GPA and CGPA calculation"],
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+  };
+}
+
 /** Site-wide organisation: who runs SetGPA. Used on the homepage. */
 export function organizationJsonLd() {
+  const sameAs = [realProfile(profileUrl("Instagram")), realProfile(profileUrl("LinkedIn"))].filter(Boolean);
   return {
     "@context": CONTEXT,
     ...organizationNode(),
     description: siteConfig.defaultMetaDescription,
+    founder: { "@type": "Person", "@id": absoluteUrl("/about#founder"), name: FOUNDER.name },
+    ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
 
@@ -104,7 +139,7 @@ export function articleJsonLd(input: {
     inLanguage: "en",
     datePublished: input.datePublished,
     dateModified: input.dateModified,
-    author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    author: { "@type": "Person", "@id": absoluteUrl("/about#founder"), name: FOUNDER.name, url: absoluteUrl("/about") },
     publisher: organizationNode(),
   };
 }

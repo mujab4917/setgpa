@@ -453,12 +453,12 @@ export const aboutContent = {
     { title: "Honest about its data", body: "Every page reminds you to confirm important results with your department." },
   ],
 
-  metaTitle: "About Our GPA Calculator and Grading Data",
+  metaTitle: "About SetGPA: Who Builds It and Where the Data Comes From",
   metaDescription:
-    "Who runs this GPA and CGPA calculator, where each university's grading data comes from, how it is checked, and what the site does not do.",
-  heading: "About this site",
+    "SetGPA is built by Syed Mujab, an SEO analyst and software engineer. See who runs this GPA and CGPA calculator, where each university's grading data comes from and what the site does not do.",
+  heading: "About SetGPA",
   intro:
-    "This is an independent student project. It exists because a generic GPA calculator gives students the wrong number: every university sets its own grade table, so the same letter grade can be worth different grade points depending on where you study.",
+    "SetGPA is an independent project by Syed Mujab, an SEO analyst and software engineer. It exists because a generic GPA calculator gives students the wrong number: every university sets its own grade table, so the same letter grade can be worth different grade points depending on where you study.",
   sections: [
     {
       heading: "What the site does",
@@ -543,7 +543,7 @@ export const footerContent = {
   description:
     "GPA and CGPA calculators built around each university's own grade table.",
   disclaimer:
-    "This is an independent student project. It is not affiliated with any university. Grading data is entered manually and may contain mistakes - always confirm with your own department.",
+    "This is an independent project. It is not affiliated with any university. Grading data is entered manually and may contain mistakes - always confirm with your own department.",
   quickLinksHeading: "Quick links",
   contactHeading: "Contact",
   whatsappLabel: "Message on WhatsApp",
