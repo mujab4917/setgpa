@@ -221,6 +221,21 @@ export const universityFocus: Record<string, UniversityFocus> = {
 
     extraFaq: [
       {
+        question: "Is there a NUST GPA calculator and CGPA calculator?",
+        answer:
+          "Yes. This page is a free NUST GPA calculator and NUST CGPA calculator. Pick the grade for each course and enter its credit hours to get your semester GPA, then use the CGPA tab to combine your semesters. It uses the NUST grade table shown on this page.",
+      },
+      {
+        question: "Does NUST have minus grades like A- or B-?",
+        answer:
+          "Not in the NUST table used here. The grades are A, B+, B, C+, C, D+, D and F, in steps of 0.50 grade points, so a B+ is worth 3.50 and a B is worth 3.00.",
+      },
+      {
+        question: "Can I use another university's GPA calculator for NUST?",
+        answer:
+          "It can give the wrong answer, because universities do not agree on what a letter is worth. A B+ is 3.50 in the NUST table but 3.33 at some other universities. Use the calculator built on your own university's table.",
+      },
+      {
         question: "How do I calculate my NUST CGPA from my semester GPAs?",
         answer:
           "Multiply each semester's GPA by its credit hours, add those results, and divide by the total credit hours. For example, a 3.20 GPA over 16 credit hours and a 3.60 GPA over 15 credit hours give (51.2 + 54.0) divided by 31, which is 3.39. Averaging 3.20 and 3.60 directly would give 3.40, so the weighting matters. The CGPA tab does this for you.",
@@ -244,21 +259,6 @@ export const universityFocus: Record<string, UniversityFocus> = {
         question: "How does a retaken course change my NUST CGPA?",
         answer:
           "It depends on the rule your department applies: if the new grade replaces the old one, only the new grade counts; if both attempts count, both are averaged in. Enter the course once with its new grade to see the replacement case, and confirm the rule with your department before relying on the result.",
-      },
-      {
-        question: "Is there a NUST GPA calculator and CGPA calculator?",
-        answer:
-          "Yes. This page is a free NUST GPA calculator and NUST CGPA calculator. Pick the grade for each course and enter its credit hours to get your semester GPA, then use the CGPA tab to combine your semesters. It uses the NUST grade table shown on this page.",
-      },
-      {
-        question: "Does NUST have minus grades like A- or B-?",
-        answer:
-          "Not in the NUST table used here. The grades are A, B+, B, C+, C, D+, D and F, in steps of 0.50 grade points, so a B+ is worth 3.50 and a B is worth 3.00.",
-      },
-      {
-        question: "Can I use another university's GPA calculator for NUST?",
-        answer:
-          "It can give the wrong answer, because universities do not agree on what a letter is worth. A B+ is 3.50 in the NUST table but 3.33 at some other universities. Use the calculator built on your own university's table.",
       },
     ],
   },
