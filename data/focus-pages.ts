@@ -3368,10 +3368,254 @@ export interface CityFocus {
 }
 
 export const cityFocus: Record<string, CityFocus> = {
+
+
+  lahore: {
+    metaTitle: "GPA Calculator for Lahore Universities (UET, FAST, UCP)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Lahore universities, from UET, FAST and UCP to LUMS and Punjab University. Each university has its own grade table and graduation CGPA.",
+      "GPA and CGPA calculators for Lahore universities, from UET, FAST and UCP to LUMS and Punjab University.",
+      "GPA and CGPA calculators for Lahore universities, each with its own grade table.",
+      "GPA and CGPA calculators for Lahore universities.",
+    ],
+    intro:
+      "Lahore has more universities than any other city in Punjab, and they do not grade alike: the same A- is worth different points at different campuses, and graduation CGPAs run from 2.00 up. Pick your university below to open a calculator built on its own table. UET Lahore comes first because it is the most searched.",
+    featuredUniversitySlug: "uet-lahore",
+    featuredLabel: "Open the UET Lahore GPA and CGPA calculator",
+    sections: [
+      {
+        id: "lahore-hec-list",
+        heading: "How many universities are in Lahore?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 43 institutions tagged to Lahore: 17 public and 26 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 16 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+          "One of the 43, Global Institute, is marked by HEC as having had its admissions stopped from Fall 2016.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "lahore-types",
+        heading: "Lahore universities by type",
+        paragraphs: [
+          "The University of the Punjab says it was established in 1882 and calls itself the oldest and largest seat of higher learning in Pakistan. For engineering and technology, the main names are UET Lahore, Information Technology University, FAST-NUCES, the COMSATS Lahore campus, UCP and UMT. For business, LUMS, Lahore School of Economics, UMT and UCP.",
+          "For medicine, HEC lists King Edward Medical University, Fatima Jinnah Medical University and the University of Child Health Sciences, plus the University of Health Sciences (UHS), which runs Punjab's MDCAT and MBBS/BDS admissions. Fatima Jinnah Medical University describes itself on its history page as the only medical university offering MBBS exclusively to women.",
+          "Women-only options include Lahore College for Women University (it says it began in 1922 as an intermediate college and became a women's university in 2002), Kinnaird College for Women (HEC lists it as public) and Fatima Jinnah Medical University. Specialist universities include the University of Veterinary and Animal Sciences (UVAS, which says it became the country's first veterinary and animal sciences university in 2002), the National College of Arts and the University of Home Economics. The Virtual University of Pakistan has its head office in Lahore.",
+        ],
+      },
+      {
+        id: "lahore-admission",
+        heading: "How admission works in Lahore",
+        paragraphs: [
+          "LUMS admits undergraduates through its own LCAT or the SAT, as its admissions page states. For public medical and dental colleges in Punjab, the MDCAT is run by UHS, which publishes the admission notices at uhs.edu.pk. UET Lahore uses the ECAT for engineering, according to news reports on its 2026 admissions, and its admission site is apply.uet.edu.pk, so check there for the current test and dates. Other universities set their own tests, so read each admissions page before you apply.",
+        ],
+      },
+      {
+        id: "lahore-grading",
+        heading: "How grading differs between Lahore universities",
+        paragraphs: [
+          "Universities in Lahore do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+          "The table shows the minimum CGPA to graduate, as written on each university's page on this site.",
+        ],
+        table: {
+          caption: "Minimum CGPA to graduate at Lahore universities",
+          head: ["University", "Minimum CGPA to graduate"],
+          rows: [
+            ["LUMS", "2.00, with at least 130 credit hours for most degrees."],
+            ["UMT", "2.00."],
+            ["LCWU", "2.30 at the end of the programme."],
+            ["ITU", "2.00 for undergraduates and 2.50 for graduate programmes."],
+            ["BNU", "2.00 for undergraduate degrees."],
+          ],
+        },
+        links: [
+          { label: "UET Lahore GPA calculator", href: routes.university("lahore", "uet-lahore") },
+          { label: "FAST NUCES GPA calculator", href: routes.university("lahore", "fast-nuces") },
+          { label: "UCP GPA calculator", href: routes.university("lahore", "ucp-lahore") },
+          { label: "COMSATS Lahore GPA calculator", href: routes.university("lahore", "comsats-lahore") },
+          { label: "LUMS GPA calculator", href: routes.university("lahore", "lums") },
+          { label: "UMT GPA calculator", href: routes.university("lahore", "umt-lahore") },
+          { label: "LCWU GPA calculator", href: routes.university("lahore", "lcwu") },
+          { label: "ITU GPA calculator", href: routes.university("lahore", "itu-lahore") },
+          { label: "BNU GPA calculator", href: routes.university("lahore", "bnu-lahore") },
+          { label: "GCU Lahore GPA calculator", href: routes.university("lahore", "gcu-lahore") },
+          { label: "University of Lahore (UOL) GPA calculator", href: routes.university("lahore", "university-of-lahore") },
+          { label: "Punjab University (PU) GPA calculator", href: routes.university("lahore", "punjab-university") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Lahore?",
+        answer:
+          "HEC's list shows 43 institutions tagged to Lahore, 17 public and 26 private (checked 19 December 2026), plus campuses of universities based elsewhere.",
+      },
+      {
+        question: "Which is the oldest university in Lahore?",
+        answer:
+          "The University of the Punjab, which says it was established in 1882 and calls itself the oldest and largest seat of higher learning in Pakistan.",
+      },
+      {
+        question: "Which Lahore universities are only for women?",
+        answer:
+          "Lahore College for Women University, Kinnaird College for Women and Fatima Jinnah Medical University (MBBS for women only, per its history page).",
+      },
+      {
+        question: "Is there a medical university in Lahore?",
+        answer:
+          "Yes. HEC lists King Edward Medical University, Fatima Jinnah Medical University and the University of Child Health Sciences, and UHS runs admissions for Punjab's public MBBS and BDS seats.",
+      },
+      {
+        question: "How do I get into LUMS?",
+        answer:
+          "Through the LCAT or the SAT, according to the LUMS undergraduate admissions page.",
+      },
+      {
+        question: "Which is the best university in Lahore?",
+        answer:
+          "It depends on the field, and no single official ranking settles it. For engineering look at UET Lahore, ITU and FAST, for medicine King Edward Medical University, for business LUMS, and for veterinary science UVAS. Compare the graduation CGPA and grade table of each on its page here.",
+      },
+      {
+        question: "Is there a distance learning university in Lahore?",
+        answer:
+          "The Virtual University of Pakistan has its head office in Lahore and is listed by HEC.",
+      },
+      {
+        question: "Which Lahore universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Lahore universities have their own calculator page: UET Lahore, FAST NUCES, UCP, COMSATS Lahore, LUMS, UMT, LCWU, ITU, BNU, GCU Lahore, University of Lahore (UOL), Punjab University (PU). Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Lahore universities use the same grade table?",
+        answer:
+          "No. At LUMS the rule is: 2.00, with at least 130 credit hours for most degrees. At UMT it is: 2.00.",
+      },
+    ],
+  },
+  karachi: {
+    metaTitle: "GPA Calculator for Karachi Universities (KU, NED, IBA)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Karachi universities, including the University of Karachi, NED, IBA and AKU. Each uses its own grade table and graduation CGPA.",
+      "GPA and CGPA calculators for Karachi universities, including the University of Karachi, NED, IBA and AKU.",
+      "GPA and CGPA calculators for Karachi universities, each with its own grade table.",
+      "GPA and CGPA calculators for Karachi universities.",
+    ],
+    intro:
+      "Karachi has more degree-awarding institutions than any other Pakistani city, and the grade tables vary a lot: IBA needs a 2.20 CGPA to graduate, NED needs 2.0, and AKU counts a C- as a fail. Pick your university below to open a calculator built on its own table. The University of Karachi comes first because it is the most searched.",
+    featuredUniversitySlug: "university-of-karachi",
+    featuredLabel: "Open the University of Karachi GPA and CGPA calculator",
+    sections: [
+      {
+        id: "karachi-hec-list",
+        heading: "How many universities are in Karachi?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 56 institutions tagged to Karachi: 12 public and 44 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 12 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+          "The list includes institutes such as the Pakistan Naval Academy and the PAF Air War College Institute alongside universities.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "karachi-types",
+        heading: "Karachi universities by type",
+        paragraphs: [
+          "The University of Karachi says it was established in 1951 and runs on a 1,279-acre campus on University Road. Most of its programmes need the University of Karachi Entry Test. NED University began as a government engineering college in 1921 and became a university in 1977, and admits through merit call lists by board category, not the ECAT, according to its admission page.",
+          "For health sciences, HEC lists Dow University of Health Sciences and Jinnah Sindh Medical University as public, and Aga Khan University, Ziauddin, Baqai and others as private. PMDC's list of 7 November 2025 names 12 private medical colleges in Karachi, including Sir Syed College of Medical Sciences for Girls.",
+          "For business, IBA Karachi has separate on-campus hostels for men and women (per its website) and SZABIST and Habib University offer degrees too. Habib is a liberal arts university with two schools and takes students from national and international boards. For engineering and IT, the main names are NED, Dawood UET, Sir Syed UET, FAST-NUCES, DHA Suffa and UIT.",
+        ],
+      },
+      {
+        id: "karachi-admission",
+        heading: "How admission works in Karachi",
+        paragraphs: [
+          "The University of Karachi uses its own entry test for most programmes, per uok.edu.pk. NED publishes merit call lists by category and does not mention the ECAT on its admission page. For MBBS and BDS the MDCAT is run by the nominated university for your province, and Sukkur IBA ran it for Sindh in 2025. Private universities such as IBA, Habib and AKU set their own tests, so read each admissions page before you apply.",
+        ],
+      },
+      {
+        id: "karachi-grading",
+        heading: "How grading differs between Karachi universities",
+        paragraphs: [
+          "Universities in Karachi do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+          "The table shows the minimum CGPA to graduate, as written on each university's page on this site.",
+        ],
+        table: {
+          caption: "Minimum CGPA to graduate at Karachi universities",
+          head: ["University", "Minimum CGPA to graduate"],
+          rows: [
+            ["NED", "At least 2.0, with all prescribed courses passed."],
+            ["Ziauddin University", "2.00. A GPA below 2.0 in a semester means probation."],
+            ["IBA Karachi", "IBA requires a cumulative CGPA of at least 2.20."],
+            ["SSUET", "At least 2.0 at the end of the 8th semester (10th for B.Arch), with all required courses passed."],
+            ["Habib University", "At least 2.33, which is a C+."],
+            ["Bahria Karachi", "2.00 for undergraduate degrees."],
+            ["SZABIST", "2.00 for undergraduate degrees."],
+            ["Aga Khan University", "2.50. A semester GPA below 2.50 puts you on probation."],
+          ],
+        },
+        links: [
+          { label: "NED GPA calculator", href: routes.university("karachi", "ned-university") },
+          { label: "JSMU GPA calculator", href: routes.university("karachi", "jsmu-karachi") },
+          { label: "FAST NUCES GPA calculator", href: routes.university("karachi", "fast-nuces-karachi") },
+          { label: "Ziauddin University GPA calculator", href: routes.university("karachi", "ziauddin-university") },
+          { label: "IBA Karachi GPA calculator", href: routes.university("karachi", "iba-karachi") },
+          { label: "SSUET GPA calculator", href: routes.university("karachi", "ssuet-karachi") },
+          { label: "Habib University GPA calculator", href: routes.university("karachi", "habib-university") },
+          { label: "Bahria Karachi GPA calculator", href: routes.university("karachi", "bahria-karachi") },
+          { label: "SZABIST GPA calculator", href: routes.university("karachi", "szabist-karachi") },
+          { label: "Aga Khan University GPA calculator", href: routes.university("karachi", "aga-khan-university") },
+          { label: "University of Karachi (KU) GPA calculator", href: routes.university("karachi", "university-of-karachi") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Karachi?",
+        answer:
+          "HEC's list shows 56 institutions tagged to Karachi, 12 public and 44 private (checked 19 December 2026), plus campuses of universities based elsewhere.",
+      },
+      {
+        question: "Which is the biggest public university in Karachi?",
+        answer:
+          "The University of Karachi, on a 1,279-acre campus on University Road, which says it was established in 1951.",
+      },
+      {
+        question: "Which Karachi universities are for health sciences?",
+        answer:
+          "Dow University of Health Sciences and Jinnah Sindh Medical University (public), plus private ones such as Aga Khan University, Ziauddin and Baqai. PMDC's 7 November 2025 list names 12 private medical colleges in Karachi.",
+      },
+      {
+        question: "What entry test does the University of Karachi use?",
+        answer:
+          "Its own University of Karachi Entry Test for most programmes.",
+      },
+      {
+        question: "How does NED admit students?",
+        answer:
+          "Through merit call lists by category, such as Karachi board, other boards, sponsors and self-finance, with special categories. Its admission page does not mention the ECAT.",
+      },
+      {
+        question: "Is there a women-only medical college in Karachi?",
+        answer:
+          "Yes. Sir Syed College of Medical Sciences for Girls is on PMDC's list of private medical colleges (7 November 2025).",
+      },
+      {
+        question: "Which Karachi university has the highest graduation CGPA?",
+        answer:
+          "It varies: IBA requires 2.20, while NED and most others need 2.0. Check each university's page here for its own rule.",
+      },
+      {
+        question: "Which Karachi universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Karachi universities have their own calculator page: NED, JSMU, FAST NUCES, Ziauddin University, IBA Karachi, SSUET, Habib University, Bahria Karachi, SZABIST, Aga Khan University, University of Karachi (KU). Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Karachi universities use the same grade table?",
+        answer:
+          "No. At NED the rule is: At least 2.0, with all prescribed courses passed. At Ziauddin University it is: 2.00. A GPA below 2.0 in a semester means probation.",
+      },
+    ],
+  },
   islamabad: {
     metaTitle: "GPA Calculator for Islamabad Universities (NUST, IIUI)",
     metaDescriptions: [
-      "GPA and CGPA calculators for Islamabad universities, starting with NUST. Each university uses its own grade table: at NUST a B+ is 3.50 and there are no minus grades.",
+      "GPA and CGPA calculators for Islamabad universities, starting with NUST. At NUST a B+ is 3.50 and there are no minus grades.",
       "GPA and CGPA calculators for Islamabad universities, starting with NUST and its own grade table.",
       "GPA and CGPA calculators for Islamabad universities, each with its own grade table.",
     ],
@@ -3379,35 +3623,1855 @@ export const cityFocus: Record<string, CityFocus> = {
       "Islamabad students searching for a GPA calculator mostly want NUST, so its calculator comes first below. Every other Islamabad university has its own page, because grade points differ from one university to the next.",
     featuredUniversitySlug: "nust",
     featuredLabel: "Open the NUST GPA and CGPA calculator",
-
     sections: [
       {
-        id: "islamabad-grade-tables",
-        heading: "Why Islamabad universities need their own calculators",
+        id: "islamabad-hec-list",
+        heading: "How many universities are in Islamabad?",
         paragraphs: [
-          "Universities in the same city do not share a grade table. At NUST a B+ is worth 3.50 and there are no minus grades. Another Islamabad university can give the same letter 3.33 and also have A- and B- grades. A calculator built for one table gives a different GPA on the other.",
-          "Pick your university below and the calculator loads its own table. If you are at NUST, the NUST page also shows what each grade is worth per course and how a semester moves your CGPA.",
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 27 institutions tagged to Islamabad: 17 public and 10 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 12 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+          "Several of these also run campuses in other cities.",
         ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "islamabad-types",
+        heading: "Islamabad universities by type",
+        paragraphs: [
+          "For engineering, science and technology, HEC lists NUST, PIEAS, the Institute of Space Technology, COMSATS, Air University, CUST, Bahria, FAST-NUCES and NUTECH. For health sciences it lists Shaheed Zulfiqar Ali Bhutto Medical University, Shifa Tameer-e-Millat University, the Islamabad University of Health Sciences and the Health Services Academy.",
+          "Allama Iqbal Open University is the distance-learning university, and NUML and Federal Urdu University cover languages and arts. The Pakistan Institute of Development Economics does research and teaching in economics. Defence-linked names on the HEC list include the National Defence University and Air University. HEC's Islamabad list shows no women-only university, although some universities run separate women's campuses.",
+        ],
+      },
+      {
+        id: "islamabad-admission",
+        heading: "How admission works in Islamabad",
+        paragraphs: [
+          "NUST admits undergraduates through its own NUST Entry Test (NET) or an SAT/ACT route, and applications go through ugadmissions.nust.edu.pk. PIEAS runs BS programmes on Lehtrar Road, with postgraduate programmes making up most of its offer. The MDCAT is run by the nominated university for each province, and the PMDC runs the process nationally. Other universities set their own tests, so read each admissions page before you apply.",
+        ],
+      },
+      {
+        id: "islamabad-grading",
+        heading: "How grading differs between Islamabad universities",
+        paragraphs: [
+          "Universities in Islamabad do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+          "The table shows the minimum CGPA to graduate, as written on each university's page on this site.",
+        ],
+        table: {
+          caption: "Minimum CGPA to graduate at Islamabad universities",
+          head: ["University", "Minimum CGPA to graduate"],
+          rows: [
+            ["NUML", "2.00 out of 4.00 for undergraduate programmes. MS and MPhil need 2.50."],
+            ["Bahria Islamabad", "2.00 for undergraduate degrees."],
+            ["PIEAS", "2.33, which is C+."],
+            ["CUST", "2.00 out of 4.00 for undergraduate degrees."],
+          ],
+        },
         links: [
-          { label: "NUST GPA and CGPA calculator", href: routes.university("islamabad", "nust") },
-          { label: "Target GPA calculator", href: routes.targetPlanner() },
-          { label: "How to calculate GPA and CGPA", href: routes.howToCalculateGpa() },
+          { label: "NUST GPA calculator", href: routes.university("islamabad", "nust") },
+          { label: "COMSATS GPA calculator", href: routes.university("islamabad", "comsats-islamabad") },
+          { label: "AIOU GPA calculator", href: routes.university("islamabad", "aiou") },
+          { label: "NUML GPA calculator", href: routes.university("islamabad", "numl-islamabad") },
+          { label: "QAU GPA calculator", href: routes.university("islamabad", "quaid-i-azam-university") },
+          { label: "Air University GPA calculator", href: routes.university("islamabad", "air-university") },
+          { label: "Bahria Islamabad GPA calculator", href: routes.university("islamabad", "bahria-islamabad") },
+          { label: "PIEAS GPA calculator", href: routes.university("islamabad", "pieas") },
+          { label: "CUST GPA calculator", href: routes.university("islamabad", "cust-islamabad") },
+          { label: "IIUI GPA calculator", href: routes.university("islamabad", "iiui") },
         ],
       },
     ],
+    faq: [
+      {
+        question: "How many universities are in Islamabad?",
+        answer:
+          "HEC's list shows 27 institutions tagged to Islamabad, 17 public and 10 private (checked 19 December 2026), plus campuses of universities based elsewhere.",
+      },
+      {
+        question: "Which entry test does NUST use?",
+        answer:
+          "Its own NUST Entry Test (NET), with a separate SAT/ACT route. Applications go through ugadmissions.nust.edu.pk.",
+      },
+      {
+        question: "Is there a distance learning university in Islamabad?",
+        answer:
+          "Yes. Allama Iqbal Open University is on HEC's Islamabad list.",
+      },
+      {
+        question: "Which Islamabad universities are for engineering?",
+        answer:
+          "NUST, PIEAS, the Institute of Space Technology, COMSATS, Air University, CUST, Bahria, FAST-NUCES and NUTECH are all on HEC's list of Islamabad institutions. Check each department's PEC accreditation before applying.",
+      },
+      {
+        question: "Is there a medical university in Islamabad?",
+        answer:
+          "Yes. HEC lists Shaheed Zulfiqar Ali Bhutto Medical University, Shifa Tameer-e-Millat University and the Islamabad University of Health Sciences and Emerging Technologies.",
+      },
+      {
+        question: "Is there a women-only university in Islamabad?",
+        answer:
+          "HEC's Islamabad list shows none. Some universities, such as IIUI, run separate women's campuses.",
+      },
+      {
+        question: "Which Islamabad universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Islamabad universities have their own calculator page: NUST, COMSATS, AIOU, NUML, QAU, Air University, Bahria Islamabad, PIEAS, CUST, IIUI. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Islamabad universities use the same grade table?",
+        answer:
+          "No. At NUML the rule is: 2.00 out of 4.00 for undergraduate programmes. MS and MPhil need 2.50. At Bahria Islamabad it is: 2.00 for undergraduate degrees.",
+      },
+    ],
   },
-
-  gujrat: {
-    metaTitle: "GPA Calculator for Gujrat Universities (UOG, UOL)",
+  rawalpindi: {
+    metaTitle: "GPA Calculator for Rawalpindi Universities (Arid, Riphah)",
     metaDescriptions: [
-      "GPA and CGPA calculators for Gujrat universities: University of Gujrat (UOG), UOL Gujrat Campus and Nawaz Sharif Medical College. Each uses its own grade table.",
-      "GPA and CGPA calculators for University of Gujrat (UOG), UOL Gujrat Campus and NSMC. Each uses its own grade table.",
-      "GPA and CGPA calculators for Gujrat universities, each with its own grade table.",
+      "GPA and CGPA calculators for Rawalpindi universities, including Arid Agriculture, Riphah, Fatima Jinnah Women University and RMU.",
+      "GPA and CGPA calculators for Rawalpindi universities, each with its own grade table.",
+      "GPA and CGPA calculators for Rawalpindi universities.",
     ],
     intro:
-      "Most students in Gujrat are at the University of Gujrat (UOG), so its calculator comes first below. UOL Gujrat Campus and Nawaz Sharif Medical College have their own pages, because their grade points are not the same as UOG's.",
+      "Rawalpindi shares its education sector with Islamabad, and several of its universities sit on the border or in nearby Taxila, Wah and Murree. Each one grades differently, so pick yours below to open a calculator built on its own table.",
+    featuredUniversitySlug: "riphah-rawalpindi",
+    featuredLabel: "Open the Riphah GPA and CGPA calculator",
+    sections: [
+      {
+        id: "rawalpindi-hec-list",
+        heading: "How many universities are in Rawalpindi?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 11 institutions tagged to Rawalpindi: 8 public and 3 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 6 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "rawalpindi-types",
+        heading: "Rawalpindi universities by type",
+        paragraphs: [
+          "HEC's list tags 11 institutions to Rawalpindi. The women's universities are Fatima Jinnah Women University and Rawalpindi Women University. For medicine there are Rawalpindi Medical University and the National University of Medical Sciences, which is run by the Pakistan Army. PMAS Arid Agriculture University covers agriculture, and UET Taxila covers engineering.",
+          "The list also includes HITEC University, the University of Wah, Kohsar University in Murree and the National Excellence Institute. Riphah International University and Foundation University are tagged to Islamabad, but they run Rawalpindi campuses, so check the campus before you rely on a rule.",
+        ],
+      },
+      {
+        id: "rawalpindi-admission",
+        heading: "How admission works in Rawalpindi",
+        paragraphs: [
+          "Admission routes differ by university. Public medical colleges use the MDCAT run by the nominated university for your province, and the PMDC runs the process nationally. Arid Agriculture University, Fatima Jinnah Women University and the private universities set their own tests, so read each admissions page before you apply.",
+        ],
+      },
+      {
+        id: "rawalpindi-grading",
+        heading: "How grading differs between Rawalpindi universities",
+        paragraphs: [
+          "Universities in Rawalpindi do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+        links: [
+          { label: "Riphah GPA calculator", href: routes.university("rawalpindi", "riphah-rawalpindi") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Rawalpindi?",
+        answer:
+          "HEC's list shows 11 institutions tagged to Rawalpindi, 8 public and 3 private (checked 19 December 2026), plus campuses of universities based elsewhere.",
+      },
+      {
+        question: "Is there a women's university in Rawalpindi?",
+        answer:
+          "Yes. HEC lists Fatima Jinnah Women University and Rawalpindi Women University.",
+      },
+      {
+        question: "Which medical universities are in Rawalpindi?",
+        answer:
+          "Rawalpindi Medical University (public) and the National University of Medical Sciences, which is run by the Pakistan Army, are both on HEC's list.",
+      },
+      {
+        question: "Where is the Arid Agriculture University?",
+        answer:
+          "PMAS Arid Agriculture University is on HEC's list as a public university in Rawalpindi.",
+      },
+      {
+        question: "Which engineering university is near Rawalpindi?",
+        answer:
+          "UET Taxila is on HEC's Rawalpindi list, and Riphah and Foundation University also run campuses here.",
+      },
+      {
+        question: "Which Rawalpindi universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Rawalpindi universities have their own calculator page: Riphah. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Rawalpindi universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  peshawar: {
+    metaTitle: "GPA Calculator for Peshawar Universities (UoP, UET)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Peshawar universities, including the University of Peshawar, UET Peshawar, IMSciences and Islamia College. Each has its own grade table.",
+      "GPA and CGPA calculators for Peshawar universities, including the University of Peshawar, UET Peshawar, IMSciences and Islamia College.",
+      "GPA and CGPA calculators for Peshawar universities, each with its own grade table.",
+      "GPA and CGPA calculators for Peshawar universities.",
+    ],
+    intro:
+      "Peshawar has 15 degree-awarding institutions on HEC's list, and they grade very differently: IMSciences needs 60% to pass, Islamia College needs 50, and UET Peshawar grades relatively. Pick your university below to open a calculator built on its own table. The University of Peshawar comes first because it is the most searched.",
+    featuredUniversitySlug: "university-of-peshawar",
+    featuredLabel: "Open the University of Peshawar GPA and CGPA calculator",
+    sections: [
+      {
+        id: "peshawar-hec-list",
+        heading: "How many universities are in Peshawar?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 15 institutions tagged to Peshawar: 7 public and 8 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 8 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "peshawar-types",
+        heading: "Peshawar universities by type",
+        paragraphs: [
+          "The public universities on HEC's list are the University of Peshawar, UET Peshawar, Khyber Medical University, Islamia College Peshawar, the University of Agriculture Peshawar, the Institute of Management Science and Shaheed Benazir Bhutto Women University. The private ones are Abasyn, Brains Institute, CECOS, CUSIT, Gandhara, Iqra National, Qurtaba and Sarhad. Only UET Peshawar is tagged as engineering and technology by HEC. Sarhad University is flagged as offering distance education.",
+          "Islamia College says it was founded in 1913, while HEC shows a 2008 charter as a university. For medicine, PMDC's list of 7 November 2025 names Khyber Medical College, Khyber Girls Medical College and the Khyber College of Dentistry as public, and seven private medical colleges, including Rehman, Jinnah, Kabir and Peshawar Medical College.",
+        ],
+      },
+      {
+        id: "peshawar-admission",
+        heading: "How admission works in Peshawar",
+        paragraphs: [
+          "UET Peshawar admits through an entrance test run by ETEA, the Educational Testing and Evaluation Agency. Its 2026-27 prospectus sets merit at 10% SSC, 40% Part-I Intermediate and 50% test, and states the test is valid for one academic session. It does not use the ECAT. The University of Peshawar says admission is merit-based and gives no entry test or formula on its page.",
+          "For MBBS and BDS, Khyber Medical University and the Khyber Pakhtunkhwa government run the MDCAT. In 2025, 53.26% of candidates reached the 55% MBBS cut-off, according to Dawn.",
+        ],
+      },
+      {
+        id: "peshawar-grading",
+        heading: "How grading differs between Peshawar universities",
+        paragraphs: [
+          "Universities in Peshawar do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+          "The table shows the minimum CGPA to graduate, as written on each university's page on this site.",
+        ],
+        table: {
+          caption: "Minimum CGPA to graduate at Peshawar universities",
+          head: ["University", "Minimum CGPA to graduate"],
+          rows: [
+            ["University of Peshawar", "2.0 for a BA or BS under the 2010 semester regulations, and 2.5 for master's programmes."],
+            ["UET Peshawar", "2.00, plus passing every course and completing the internship."],
+            ["IMSciences", "2.2 for BBA, BS and similar programmes."],
+            ["Islamia College Peshawar", "2.00, with 133 credit hours."],
+          ],
+        },
+        links: [
+          { label: "University of Peshawar GPA calculator", href: routes.university("peshawar", "university-of-peshawar") },
+          { label: "UET Peshawar GPA calculator", href: routes.university("peshawar", "uet-peshawar") },
+          { label: "IMSciences GPA calculator", href: routes.university("peshawar", "imsciences-peshawar") },
+          { label: "AUP GPA calculator", href: routes.university("peshawar", "agriculture-university-peshawar") },
+          { label: "Islamia College Peshawar GPA calculator", href: routes.university("peshawar", "islamia-college-peshawar") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Peshawar?",
+        answer:
+          "HEC's list shows 15 degree-awarding institutions tagged to Peshawar, 7 public and 8 private (checked 19 December 2026). Several more run campuses here.",
+      },
+      {
+        question: "Which entry test does UET Peshawar use?",
+        answer:
+          "An entrance test run by ETEA, with merit 10% SSC, 40% Part-I Intermediate and 50% test. The test is valid for one academic session, and it does not use the ECAT (UET Peshawar prospectus 2026-27).",
+      },
+      {
+        question: "Is there a medical university in Peshawar?",
+        answer:
+          "Yes. Khyber Medical University is a public university on HEC's list, and it runs the Khyber Pakhtunkhwa MDCAT with the provincial government.",
+      },
+      {
+        question: "Is there a women-only university in Peshawar?",
+        answer:
+          "Yes. Shaheed Benazir Bhutto Women University is a public university on HEC's list.",
+      },
+      {
+        question: "Which Peshawar university is for agriculture?",
+        answer:
+          "The University of Agriculture, Peshawar, a public university on HEC's list.",
+      },
+      {
+        question: "What is the pass mark at Peshawar universities?",
+        answer:
+          "It differs: IMSciences needs 60%, while Islamia College needs 50 out of 100. Check each university's page here.",
+      },
+      {
+        question: "Which Peshawar universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Peshawar universities have their own calculator page: University of Peshawar, UET Peshawar, IMSciences, AUP, Islamia College Peshawar. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Peshawar universities use the same grade table?",
+        answer:
+          "No. At University of Peshawar the rule is: 2.0 for a BA or BS under the 2010 semester regulations, and 2.5 for master's programmes. At UET Peshawar it is: 2.00, plus passing every course and completing the internship.",
+      },
+    ],
+  },
+  mardan: {
+    metaTitle: "GPA Calculator for Mardan Universities (AWKUM)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Mardan universities, starting with Abdul Wali Khan University Mardan (AWKUM), with its own grade table.",
+      "GPA and CGPA calculators for Mardan universities, starting with AWKUM.",
+      "GPA and CGPA calculators for Mardan universities.",
+    ],
+    intro:
+      "Mardan has three public universities on HEC's list, and AWKUM is the main one, so its calculator comes first below. Pick your university to open a calculator built on its own grade table.",
+    featuredUniversitySlug: "awkum-mardan",
+    featuredLabel: "Open the AWKUM GPA and CGPA calculator",
+    sections: [
+      {
+        id: "mardan-hec-list",
+        heading: "How many universities are in Mardan?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 3 institutions tagged to Mardan: 3 public and 0 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 3 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "mardan-types",
+        heading: "Mardan universities by type",
+        paragraphs: [
+          "HEC lists three universities in Mardan, all public: Abdul Wali Khan University Mardan (AWKUM), UET Mardan and Women University Mardan. UET Mardan's own site says it was established on 7 March 2018, is recognised by PEC and HEC, and has departments in electrical, software, telecommunication, mechanical and civil engineering plus computer science.",
+          "Bacha Khan Medical College and Bacha Khan Dental College are public colleges on PMDC's list of 7 November 2025. A Sarhad University campus appears on HEC's campus list, but its admissions were discontinued from 1 January 2023.",
+        ],
+      },
+      {
+        id: "mardan-admission",
+        heading: "How admission works in Mardan",
+        paragraphs: [
+          "AWKUM runs its own entry test for most BS programmes and posts the schedule on its news portal. Women University Mardan states on its official pages that its admissions are strictly on merit with no special quota or reserved seats. Medical and dental admissions use the Khyber Pakhtunkhwa MDCAT. Check each university's own page for the current dates.",
+        ],
+      },
+      {
+        id: "mardan-grading",
+        heading: "How grading differs between Mardan universities",
+        paragraphs: [
+          "Universities in Mardan do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+        links: [
+          { label: "AWKUM GPA calculator", href: routes.university("mardan", "awkum-mardan") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Mardan?",
+        answer:
+          "HEC lists 3, all public: AWKUM, UET Mardan and Women University Mardan (checked 19 December 2026).",
+      },
+      {
+        question: "Is there an engineering university in Mardan?",
+        answer:
+          "Yes. UET Mardan says it was established on 7 March 2018 and is recognised by PEC and HEC.",
+      },
+      {
+        question: "Is there a women's university in Mardan?",
+        answer:
+          "Yes. Women University Mardan is on HEC's list.",
+      },
+      {
+        question: "Is there a medical college in Mardan?",
+        answer:
+          "Bacha Khan Medical College and Bacha Khan Dental College are both public colleges on PMDC's list of 7 November 2025.",
+      },
+      {
+        question: "Does AWKUM have an entry test?",
+        answer:
+          "It runs its own test for most BS programmes and posts the schedule on its news portal.",
+      },
+      {
+        question: "Which Mardan universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Mardan universities have their own calculator page: AWKUM. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Mardan universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  swat: {
+    metaTitle: "GPA Calculator for Swat Universities (University of Swat)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Swat universities, starting with the University of Swat. HEC lists four public universities here.",
+      "GPA and CGPA calculators for Swat universities, starting with the University of Swat.",
+      "GPA and CGPA calculators for Swat universities.",
+    ],
+    intro:
+      "Swat has four public universities on HEC's list, and the University of Swat is the main general one, so its calculator comes first below. Pick your university to open a calculator built on its own grade table.",
+    featuredUniversitySlug: "university-of-swat",
+    featuredLabel: "Open the University of Swat GPA and CGPA calculator",
+    sections: [
+      {
+        id: "swat-hec-list",
+        heading: "How many universities are in Swat?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 4 institutions tagged to Swat: 4 public and 0 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 2 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "swat-types",
+        heading: "Swat universities by type",
+        paragraphs: [
+          "HEC lists four public universities in Swat: the University of Swat, the University of Engineering and Applied Sciences (UEAS) Swat, the University of Agriculture Swat and the University of Veterinary and Animal Sciences (UVAS) Swat. HEC lists no private university in Swat, though Iqra National University runs a campus and Sarhad runs support centres. The University of Swat says it was established in 2010 and has five faculties.",
+          "Saidu Medical College and Saidu College of Dentistry are public colleges on PMDC's list of 7 November 2025. The same list notes that the notification for the private Swat Medical College is still awaited.",
+        ],
+      },
+      {
+        id: "swat-admission",
+        heading: "How admission works in Swat",
+        paragraphs: [
+          "The University of Swat's official pages do not publish a BS merit formula that we could verify, and an official notice shows an entry test for MS and MPhil with a passing mark of 60. For MBBS and BDS the Khyber Pakhtunkhwa MDCAT applies. Check each university's own page for current admission dates.",
+        ],
+      },
+      {
+        id: "swat-grading",
+        heading: "How grading differs between Swat universities",
+        paragraphs: [
+          "Universities in Swat do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+        links: [
+          { label: "University of Swat GPA calculator", href: routes.university("swat", "university-of-swat") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Swat?",
+        answer:
+          "HEC lists 4, all public: the University of Swat, UEAS Swat, the University of Agriculture Swat and UVAS Swat (checked 19 December 2026).",
+      },
+      {
+        question: "Is there an engineering university in Swat?",
+        answer:
+          "Yes. The University of Engineering and Applied Sciences Swat is on HEC's list, and HEC shows it was upgraded from the UET Peshawar Swat campus in 2021.",
+      },
+      {
+        question: "Is there an agriculture university in Swat?",
+        answer:
+          "Yes. The University of Agriculture Swat and UVAS Swat are both on HEC's list.",
+      },
+      {
+        question: "Is there a medical college in Swat?",
+        answer:
+          "Saidu Medical College is a public college on PMDC's list of 7 November 2025, and the same list names Saidu College of Dentistry.",
+      },
+      {
+        question: "Which Swat universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Swat universities have their own calculator page: University of Swat. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Swat universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  abbottabad: {
+    metaTitle: "GPA Calculator for Abbottabad Universities (COMSATS, AUST)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Abbottabad universities, including COMSATS, AUST, UET Abbottabad and Ayub Medical College.",
+      "GPA and CGPA calculators for Abbottabad universities, each with its own grade table.",
+      "GPA and CGPA calculators for Abbottabad universities.",
+    ],
+    intro:
+      "Abbottabad has two HEC-listed institutions of its own, plus campuses of COMSATS and UET Peshawar, and the rules differ at each. Pick your university to open a calculator built on its own table. The COMSATS campus comes first because it is the most searched.",
+    featuredUniversitySlug: "comsats-abbottabad",
+    featuredLabel: "Open the COMSATS Abbottabad GPA and CGPA calculator",
+    sections: [
+      {
+        id: "abbottabad-hec-list",
+        heading: "How many universities are in Abbottabad?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 2 institutions tagged to Abbottabad: 2 public and 0 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 4 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+          "HEC also tags two institutions that are not in Abbottabad (a data error on HEC's side), and we left them out.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "abbottabad-types",
+        heading: "Abbottabad universities by type",
+        paragraphs: [
+          "HEC lists two institutions in Abbottabad, both public: Abbottabad University of Science and Technology (AUST), which HEC shows as established on 1 June 2015, and the Pakistan Military Academy at Kakul. HEC also recognises COMSATS and UET Peshawar campuses here. AUST's site lists Pharmacy, Physical Therapy and Medical Lab Technology among its departments.",
+          "PMDC's list of 7 November 2025 names four medical colleges: Ayub Medical College (public) and the private Abbottabad International Medical College, Frontier Medical College and Women Medical College.",
+        ],
+      },
+      {
+        id: "abbottabad-admission",
+        heading: "How admission works in Abbottabad",
+        paragraphs: [
+          "COMSATS campuses admit through the NTS NAT-type tests, but we could not open the official page, so check cuiatd.edu.pk/admissions for the current test and dates. MBBS and BDS admissions use the Khyber Pakhtunkhwa MDCAT, and KMU's 2026-27 notice sets the passing score at 55% for MBBS and 50% for BDS.",
+        ],
+      },
+      {
+        id: "abbottabad-grading",
+        heading: "How grading differs between Abbottabad universities",
+        paragraphs: [
+          "Universities in Abbottabad do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+        links: [
+          { label: "COMSATS Abbottabad GPA calculator", href: routes.university("abbottabad", "comsats-abbottabad") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Which universities are in Abbottabad?",
+        answer:
+          "HEC lists Abbottabad University of Science and Technology and the Pakistan Military Academy as public institutions in Abbottabad, and recognises COMSATS and UET Peshawar campuses here.",
+      },
+      {
+        question: "How many medical colleges are in Abbottabad?",
+        answer:
+          "PMDC's list of 7 November 2025 names four: Ayub Medical College (public) and Abbottabad International, Frontier and Women Medical College (private).",
+      },
+      {
+        question: "What is the MDCAT passing score for KP medical colleges?",
+        answer:
+          "KMU's 2026-27 notice sets it at 55% for MBBS and 50% for BDS.",
+      },
+      {
+        question: "Is there a COMSATS campus in Abbottabad?",
+        answer:
+          "Yes. HEC's campus list shows a public COMSATS campus in Abbottabad.",
+      },
+      {
+        question: "Which Abbottabad universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Abbottabad universities have their own calculator page: COMSATS Abbottabad. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Abbottabad universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  faisalabad: {
+    metaTitle: "GPA Calculator for Faisalabad Universities (UAF, GCUF)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Faisalabad universities, including UAF, GCU Faisalabad, NTU and the University of Faisalabad. Each has its own grade table.",
+      "GPA and CGPA calculators for Faisalabad universities, including UAF, GCU Faisalabad, NTU and the University of Faisalabad.",
+      "GPA and CGPA calculators for Faisalabad universities, each with its own grade table.",
+      "GPA and CGPA calculators for Faisalabad universities.",
+    ],
+    intro:
+      "Faisalabad is best known for agriculture and textiles, and its universities grade differently from one another. Pick yours below to open a calculator built on its own table. UAF comes first because it is the most searched.",
+    featuredUniversitySlug: "university-of-agriculture-faisalabad",
+    featuredLabel: "Open the UAF GPA and CGPA calculator",
+    sections: [
+      {
+        id: "faisalabad-hec-list",
+        heading: "How many universities are in Faisalabad?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 6 institutions tagged to Faisalabad: 5 public and 1 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 7 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "faisalabad-types",
+        heading: "Faisalabad universities by type",
+        paragraphs: [
+          "The University of Agriculture Faisalabad says it was founded in 1906 as the Punjab Agricultural College and Research Institute, Lyallpur, became West Pakistan Agricultural University in 1961 and took its present name in 1973. It lists 9 faculties, 11 institutes and three constituent colleges. National Textile University covers textile and engineering, Faisalabad Medical University covers medicine, and Government College Women University Faisalabad is the women's university. Government College University Faisalabad is the main general public university, and The University of Faisalabad is the private one.",
+          "HEC also recognises campuses in Faisalabad of the Virtual University, NUML, the University of Education and UET Lahore (all public), and of Riphah and Superior University (private).",
+        ],
+      },
+      {
+        id: "faisalabad-admission",
+        heading: "How admission works in Faisalabad",
+        paragraphs: [
+          "UAF runs its own entry tests, according to its site, and has separate routes for Hafiz-e-Quran, sports, co-curricular and a drawing test for BFA. It does not mention the ECAT. Medical admissions use the MDCAT run by UHS for Punjab. Other universities set their own tests, so read each admissions page before you apply.",
+        ],
+      },
+      {
+        id: "faisalabad-grading",
+        heading: "How grading differs between Faisalabad universities",
+        paragraphs: [
+          "Universities in Faisalabad do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+        links: [
+          { label: "GCUF GPA calculator", href: routes.university("faisalabad", "gcu-faisalabad") },
+          { label: "UAF GPA calculator", href: routes.university("faisalabad", "university-of-agriculture-faisalabad") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Faisalabad?",
+        answer:
+          "HEC's list shows 6 institutions tagged to Faisalabad, 5 public and 1 private (checked 19 December 2026), plus campuses of universities based elsewhere.",
+      },
+      {
+        question: "How old is the University of Agriculture Faisalabad?",
+        answer:
+          "It says it was founded in 1906 as an agricultural college and has been a university since 1973.",
+      },
+      {
+        question: "How do I get into UAF?",
+        answer:
+          "Through its own entry tests, plus separate routes for Hafiz-e-Quran, sports, co-curricular activities and a BFA drawing test, according to the UAF site. Check its admissions page for the current dates.",
+      },
+      {
+        question: "Is there a medical university in Faisalabad?",
+        answer:
+          "Yes. Faisalabad Medical University is a public university on HEC's list.",
+      },
+      {
+        question: "Is there a women's university in Faisalabad?",
+        answer:
+          "Yes. Government College Women University Faisalabad is on HEC's list.",
+      },
+      {
+        question: "Where can I study textile engineering in Faisalabad?",
+        answer:
+          "National Textile University is a public university on HEC's list for Faisalabad.",
+      },
+      {
+        question: "Can I study by distance learning in Faisalabad?",
+        answer:
+          "HEC's campus list shows a Virtual University study centre in Faisalabad.",
+      },
+      {
+        question: "Which Faisalabad universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Faisalabad universities have their own calculator page: GCUF, UAF. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Faisalabad universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  multan: {
+    metaTitle: "GPA Calculator for Multan Universities (BZU, Nishtar)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Multan universities, including BZU, Nishtar Medical University, MNS UET and Emerson. Each has its own grade table.",
+      "GPA and CGPA calculators for Multan universities, each with its own grade table.",
+      "GPA and CGPA calculators for Multan universities.",
+    ],
+    intro:
+      "Multan has 11 degree-awarding institutions on HEC's list, from Bahauddin Zakariya University to Nishtar Medical University, and they grade differently. Pick yours below to open a calculator built on its own table. BZU comes first because it is the most searched.",
+    featuredUniversitySlug: "bahauddin-zakariya-university",
+    featuredLabel: "Open the BZU GPA and CGPA calculator",
+    sections: [
+      {
+        id: "multan-hec-list",
+        heading: "How many universities are in Multan?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 11 institutions tagged to Multan: 7 public and 4 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 6 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "multan-types",
+        heading: "Multan universities by type",
+        paragraphs: [
+          "HEC's list shows seven public institutions in Multan: Bahauddin Zakariya University, Emerson University, Nishtar Medical University, MNS University of Agriculture, MNS University of Engineering and Technology, NFC Institute of Engineering and Technology and The Women University. The private ones are Ali Bin Usman Institute, Multan University of Science and Technology, TIMES University and the University of Southern Punjab. NFC-IET's own site says it is in Multan and lists departments from architecture and civil engineering to computer science and petroleum and gas engineering.",
+          "HEC also recognises campuses in Multan of FAST-NUCES (to 30 June 2028), Air University, NUML, the University of Education, the Virtual University and the National College of Business Administration and Economics.",
+        ],
+      },
+      {
+        id: "multan-admission",
+        heading: "How admission works in Multan",
+        paragraphs: [
+          "Public medical admissions use the MDCAT run by UHS for Punjab. NFC-IET has an entry test but does not name it on its site, and the other universities set their own tests, so read each admissions page before you apply.",
+        ],
+      },
+      {
+        id: "multan-grading",
+        heading: "How grading differs between Multan universities",
+        paragraphs: [
+          "Universities in Multan do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+        links: [
+          { label: "BZU GPA calculator", href: routes.university("multan", "bahauddin-zakariya-university") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Multan?",
+        answer:
+          "HEC's list shows 11 institutions tagged to Multan, 7 public and 4 private (checked 19 December 2026).",
+      },
+      {
+        question: "Is there a medical university in Multan?",
+        answer:
+          "Yes. Nishtar Medical University is a public university on HEC's list.",
+      },
+      {
+        question: "Is there an agriculture university in Multan?",
+        answer:
+          "Yes. Muhammad Nawaz Sharif University of Agriculture is on HEC's list.",
+      },
+      {
+        question: "Where can I study engineering in Multan?",
+        answer:
+          "MNS University of Engineering and Technology and NFC-IET are both on HEC's list, and FAST-NUCES and Air University run campuses here.",
+      },
+      {
+        question: "Is there a women's university in Multan?",
+        answer:
+          "Yes. The Women University is a public university on HEC's list.",
+      },
+      {
+        question: "Which Multan universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Multan universities have their own calculator page: BZU. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Multan universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  sahiwal: {
+    metaTitle: "GPA Calculator for Sahiwal Universities (UoS, COMSATS)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Sahiwal universities, including the University of Sahiwal and the COMSATS Sahiwal campus, each with its own grade table.",
+      "GPA and CGPA calculators for Sahiwal universities, each with its own grade table.",
+      "GPA and CGPA calculators for Sahiwal universities.",
+    ],
+    intro:
+      "Sahiwal has one university on HEC's list, the University of Sahiwal, plus campuses of COMSATS, GCU Faisalabad, the Virtual University and Riphah. Pick yours below to open a calculator built on its own grade table.",
+    featuredUniversitySlug: "university-of-sahiwal",
+    featuredLabel: "Open the University of Sahiwal GPA and CGPA calculator",
+    sections: [
+      {
+        id: "sahiwal-hec-list",
+        heading: "How many universities are in Sahiwal?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 1 institution tagged to Sahiwal: a public one, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 3 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "sahiwal-types",
+        heading: "Sahiwal universities by type",
+        paragraphs: [
+          "The University of Sahiwal is a public university on HEC's list, and its own site says it was established in 2016. Its programmes include BS in computer science, IT and software engineering, BBA, commerce, economics, English, mathematics, physics, chemistry and applied psychology, and a five-year LLB.",
+          "The COMSATS Sahiwal campus is a public campus on HEC's list. Its site lists 24 programmes across business, engineering (electrical, computer, mechanical and civil), IT, sciences and health sciences. HEC also lists a GCU Faisalabad campus and a Virtual University study centre (public), and a Riphah campus (private, valid to 31 December 2027).",
+        ],
+      },
+      {
+        id: "sahiwal-admission",
+        heading: "How admission works in Sahiwal",
+        paragraphs: [
+          "We could not find an official entry test for the University of Sahiwal or the COMSATS campus, so check each admissions page for the current test and dates. The University of Sahiwal's site links to its prospectus, online portal and How to Apply page.",
+        ],
+      },
+      {
+        id: "sahiwal-grading",
+        heading: "How grading differs between Sahiwal universities",
+        paragraphs: [
+          "Universities in Sahiwal do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Sahiwal?",
+        answer:
+          "HEC's list shows 1 institution tagged to Sahiwal, 1 public and 0 private (checked 19 December 2026), plus campuses of universities based elsewhere.",
+      },
+      {
+        question: "Is there a public university in Sahiwal?",
+        answer:
+          "Yes. The University of Sahiwal is a public university on HEC's list, and its own site says it was established in 2016.",
+      },
+      {
+        question: "Which degrees can I study at the University of Sahiwal?",
+        answer:
+          "Its site lists BS in computer science, IT and software engineering, BBA, commerce, economics, English, applied psychology, chemistry, physics and mathematics, and a five-year LLB.",
+      },
+      {
+        question: "Can I study engineering in Sahiwal?",
+        answer:
+          "Yes. The COMSATS Sahiwal campus lists electrical, computer, mechanical and civil engineering.",
+      },
+      {
+        question: "Can I study at Riphah or GCUF in Sahiwal?",
+        answer:
+          "HEC's campus list shows a Riphah campus in Sahiwal (valid to 31 December 2027) and a GCU Faisalabad campus.",
+      },
+      {
+        question: "Do all Sahiwal universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  sargodha: {
+    metaTitle: "GPA Calculator for Sargodha Universities (UoS)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Sargodha universities, starting with the University of Sargodha, with its own grade table and graduation CGPA.",
+      "GPA and CGPA calculators for Sargodha universities, starting with the University of Sargodha.",
+      "GPA and CGPA calculators for Sargodha universities.",
+    ],
+    intro:
+      "Sargodha's main degree-awarding institution is the University of Sargodha, and its calculator comes first below. Pick your university to open a calculator built on its own grade table.",
+    featuredUniversitySlug: "university-of-sargodha",
+    featuredLabel: "Open the University of Sargodha GPA and CGPA calculator",
+    sections: [
+      {
+        id: "sargodha-hec-list",
+        heading: "How many universities are in Sargodha?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 2 institutions tagged to Sargodha: 1 public and 1 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 3 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "sargodha-types",
+        heading: "Sargodha universities by type",
+        paragraphs: [
+          "HEC lists two institutions in Sargodha: the University of Sargodha (public) and the Quaid e Azam Institute of Management Sciences (private). HEC's campus list also shows campuses of the University of Lahore and Superior University Lahore, both private, in Sargodha.",
+          "Our directory lists Sargodha Medical College and the University of Lahore's Sargodha campus too. We could not open the University of Sargodha's own site (it returned an error), so check its admissions page for tests and dates.",
+        ],
+      },
+      {
+        id: "sargodha-admission",
+        heading: "How admission works in Sargodha",
+        paragraphs: [
+          "We could not verify an official entry test for the University of Sargodha, so check its admissions page for the current test and dates. Medical admissions use the MDCAT run by UHS for Punjab.",
+        ],
+      },
+      {
+        id: "sargodha-grading",
+        heading: "How grading differs between Sargodha universities",
+        paragraphs: [
+          "Universities in Sargodha do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+        links: [
+          { label: "University of Sargodha (UOS) GPA calculator", href: routes.university("sargodha", "university-of-sargodha") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Which is the main public university in Sargodha?",
+        answer:
+          "The University of Sargodha, a public university on HEC's list.",
+      },
+      {
+        question: "Is there a business school in Sargodha?",
+        answer:
+          "The Quaid e Azam Institute of Management Sciences appears on HEC's list of recognised institutions in Sargodha.",
+      },
+      {
+        question: "Is the University of Lahore in Sargodha recognised?",
+        answer:
+          "HEC's campus list shows a University of Lahore campus in Sargodha (private).",
+      },
+      {
+        question: "How many HEC-recognised universities are in Sargodha?",
+        answer:
+          "HEC's list shows 2 institutions tagged to Sargodha, 1 public and 1 private (checked 19 December 2026), plus campuses of other universities.",
+      },
+      {
+        question: "Which Sargodha universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Sargodha universities have their own calculator page: University of Sargodha (UOS). Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Sargodha universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  gujranwala: {
+    metaTitle: "GPA Calculator for Gujranwala Universities (GIFT, PU)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Gujranwala universities, including GIFT University, the Punjab University campus and UET Lahore's Rachna campus.",
+      "GPA and CGPA calculators for Gujranwala universities, each with its own grade table.",
+      "GPA and CGPA calculators for Gujranwala universities.",
+    ],
+    intro:
+      "Gujranwala's own HEC-listed universities are private, and most public degrees here come through campuses of universities based elsewhere, so the grade table depends on the campus's parent. Pick yours below to open the right calculator.",
+    featuredUniversitySlug: "gift-university",
+    featuredLabel: "Open the GIFT University GPA and CGPA calculator",
+    sections: [
+      {
+        id: "gujranwala-hec-list",
+        heading: "How many universities are in Gujranwala?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 2 institutions tagged to Gujranwala: 0 public and 2 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 4 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "gujranwala-types",
+        heading: "Gujranwala universities by type",
+        paragraphs: [
+          "HEC's list shows two institutions tagged to Gujranwala, both private: GIFT University and the International Institute of Science, Arts and Technology. HEC's campus list adds public campuses of the University of the Punjab and UET Lahore (Rachna College of Engineering and Technology), Virtual University study centres, and a private Riphah campus whose recognition runs to 31 December 2026.",
+          "HEC notes that one other campus in Gujranwala stopped admissions from Fall 2018. Check that the campus you plan to join is still recognised before you apply.",
+        ],
+      },
+      {
+        id: "gujranwala-admission",
+        heading: "How admission works in Gujranwala",
+        paragraphs: [
+          "Admission follows the parent university. UET Lahore's Rachna campus follows UET's engineering admissions, and GIFT sets its own. We could not verify an entry test for any Gujranwala campus, so read each admissions page before you apply.",
+        ],
+      },
+      {
+        id: "gujranwala-grading",
+        heading: "How grading differs between Gujranwala universities",
+        paragraphs: [
+          "Universities in Gujranwala do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Gujranwala?",
+        answer:
+          "HEC's list shows 2 institutions tagged to Gujranwala, both private (checked 19 December 2026), plus campuses of other universities.",
+      },
+      {
+        question: "Is there a public engineering option in Gujranwala?",
+        answer:
+          "HEC's campus list shows Rachna College of Engineering and Technology as a campus of UET Lahore in Gujranwala.",
+      },
+      {
+        question: "Is the Riphah campus in Gujranwala recognised?",
+        answer:
+          "HEC lists the campus with recognition valid up to 31 December 2026, so check again before applying.",
+      },
+      {
+        question: "Is GIFT University HEC-recognised?",
+        answer:
+          "Yes. GIFT University is on HEC's list as a private university in Gujranwala.",
+      },
+      {
+        question: "Can I study by distance learning in Gujranwala?",
+        answer:
+          "HEC's campus list shows Virtual University study centres in Gujranwala.",
+      },
+      {
+        question: "Do all Gujranwala universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  gujrat: {
+    metaTitle: "GPA Calculator for Gujrat Universities (UoG)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Gujrat universities, starting with the University of Gujrat (UoG), with its own grade table and graduation CGPA.",
+      "GPA and CGPA calculators for Gujrat universities, starting with the University of Gujrat.",
+      "GPA and CGPA calculators for Gujrat universities.",
+    ],
+    intro:
+      "The University of Gujrat is the main public university here, so its calculator comes first below. Pick your university to open a calculator built on its own grade table.",
     featuredUniversitySlug: "university-of-gujrat",
-    featuredLabel: "Open the UOG GPA and CGPA calculator",
+    featuredLabel: "Open the University of Gujrat GPA and CGPA calculator",
+    sections: [
+      {
+        id: "gujrat-hec-list",
+        heading: "How many universities are in Gujrat?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 3 institutions tagged to Gujrat: 1 public and 2 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 3 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "gujrat-types",
+        heading: "Gujrat universities by type",
+        paragraphs: [
+          "HEC lists three institutions tagged to Gujrat: the University of Gujrat (public) and two private ones, the University of Chenab and Mukabbir University of Science and Technology. The University of Gujrat's site says its Hafiz Hayat campus is on Jalalpur Road and that it has a sub-campus in Mandi Bahauddin.",
+          "HEC's campus list says the University of Lahore's Gujrat campus stopped taking admissions after Fall 2019 and was upgraded to the University of Chenab on 1 October 2021. If you studied at that campus earlier, your rules may differ, so check with the university.",
+        ],
+      },
+      {
+        id: "gujrat-admission",
+        heading: "How admission works in Gujrat",
+        paragraphs: [
+          "The University of Gujrat has its own entry test and an admission calendar on its site, though we could not retrieve the test format or dates. Check uog.edu.pk for the current notice.",
+        ],
+      },
+      {
+        id: "gujrat-grading",
+        heading: "How grading differs between Gujrat universities",
+        paragraphs: [
+          "Universities in Gujrat do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+        links: [
+          { label: "University of Gujrat (UOG) GPA calculator", href: routes.university("gujrat", "university-of-gujrat") },
+          { label: "UOL Gujrat GPA calculator", href: routes.university("gujrat", "uol-gujrat") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Gujrat?",
+        answer:
+          "HEC's list shows 3 institutions tagged to Gujrat, 1 public and 2 private (checked 19 December 2026), plus campuses of universities based elsewhere.",
+      },
+      {
+        question: "Which is the main public university in Gujrat?",
+        answer:
+          "The University of Gujrat, a public university on HEC's list.",
+      },
+      {
+        question: "Is the University of Lahore Gujrat campus still admitting?",
+        answer:
+          "HEC says admissions stopped after Fall 2019 and that the campus was upgraded to the University of Chenab on 1 October 2021.",
+      },
+      {
+        question: "Does the University of Gujrat have another campus?",
+        answer:
+          "Its site says it has a sub-campus in Mandi Bahauddin, as well as the Hafiz Hayat campus on Jalalpur Road.",
+      },
+      {
+        question: "Does the University of Gujrat have an entry test?",
+        answer:
+          "Its site shows its own entry test, with a sample test and an admission calendar. Check it for the current format and dates.",
+      },
+      {
+        question: "Which Gujrat universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Gujrat universities have their own calculator page: University of Gujrat (UOG), UOL Gujrat. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Gujrat universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  sialkot: {
+    metaTitle: "GPA Calculator for Sialkot Universities (UoS, GCWUS)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Sialkot universities, including the University of Sialkot and GCWU Sialkot, each with its own grade table.",
+      "GPA and CGPA calculators for Sialkot universities, each with its own grade table.",
+      "GPA and CGPA calculators for Sialkot universities.",
+    ],
+    intro:
+      "Sialkot has three HEC-listed institutions, and the University of Sialkot began as a sub-campus of another university, which can confuse which rules apply. Pick yours below to open a calculator built on its own grade table.",
+    featuredUniversitySlug: "university-of-sialkot",
+    featuredLabel: "Open the University of Sialkot GPA and CGPA calculator",
+    sections: [
+      {
+        id: "sialkot-hec-list",
+        heading: "How many universities are in Sialkot?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 3 institutions tagged to Sialkot: 1 public and 2 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 4 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "sialkot-types",
+        heading: "Sialkot universities by type",
+        paragraphs: [
+          "HEC's list shows three institutions in Sialkot: Government College for Women University Sialkot (public), Grand Asian University and the University of Sialkot (both listed as private). HEC's campus list says the University of Gujrat's Sialkot campus was upgraded to the University of Sialkot on 20 March 2018, so they are one institution, not two. HEC also lists campuses of the Islamabad University of Health Sciences and Emerging Technologies (private, recognised 2 February to 31 December 2026) and of the University of Management and Technology Lahore.",
+        ],
+      },
+      {
+        id: "sialkot-admission",
+        heading: "How admission works in Sialkot",
+        paragraphs: [
+          "We could not verify an entry test for any Sialkot university from an official page, so read each admissions page before you apply. Medical admissions use the MDCAT run by UHS for Punjab.",
+        ],
+      },
+      {
+        id: "sialkot-grading",
+        heading: "How grading differs between Sialkot universities",
+        paragraphs: [
+          "Universities in Sialkot do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+        links: [
+          { label: "UOG Sialkot GPA calculator", href: routes.university("sialkot", "uog-sialkot") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Sialkot?",
+        answer:
+          "HEC's list shows 3 institutions tagged to Sialkot, 1 public and 2 private (checked 19 December 2026), plus campuses of universities based elsewhere.",
+      },
+      {
+        question: "Is the University of Sialkot HEC-recognised?",
+        answer:
+          "Yes. It is on HEC's recognised list (checked 19 December 2026).",
+      },
+      {
+        question: "Is the University of Gujrat's Sialkot campus separate from the University of Sialkot?",
+        answer:
+          "No. HEC's campus list says it was upgraded to the University of Sialkot on 20 March 2018.",
+      },
+      {
+        question: "Is there a women's university in Sialkot?",
+        answer:
+          "Yes. Government College for Women University Sialkot is a public university on HEC's list.",
+      },
+      {
+        question: "Is UMT available in Sialkot?",
+        answer:
+          "HEC's campus list shows a University of Management and Technology Lahore campus in Sialkot.",
+      },
+      {
+        question: "Which Sialkot universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Sialkot universities have their own calculator page: UOG Sialkot. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Sialkot universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  bahawalpur: {
+    metaTitle: "GPA Calculator for Bahawalpur Universities (IUB)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Bahawalpur universities, including IUB, Quaid-e-Azam Medical College and Sadiq College Women University.",
+      "GPA and CGPA calculators for Bahawalpur universities, starting with IUB.",
+      "GPA and CGPA calculators for Bahawalpur universities.",
+    ],
+    intro:
+      "Bahawalpur has three public universities on HEC's list, and the Islamia University of Bahawalpur is by far the largest, so its calculator comes first below. Pick your university to open a calculator built on its own grade table.",
+    featuredUniversitySlug: "islamia-university-bahawalpur",
+    featuredLabel: "Open the IUB GPA and CGPA calculator",
+    sections: [
+      {
+        id: "bahawalpur-hec-list",
+        heading: "How many universities are in Bahawalpur?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 3 institutions tagged to Bahawalpur: 3 public and 0 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 4 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "bahawalpur-types",
+        heading: "Bahawalpur universities by type",
+        paragraphs: [
+          "HEC lists three public institutions here: the Islamia University of Bahawalpur (chartered by the Punjab government on 4 March 1975, per HEC), Government Sadiq College Women University and the Cholistan University of Veterinary and Animal Sciences (CUVAS, chartered 4 May 2018). The National College of Business Administration and Economics runs a private campus in the city.",
+          "IUB's own site lists three campuses in Bahawalpur (Abbasia, Baghdad ul Jadeed and Khawaja Fareed) and campuses in Bahawalnagar and Rahim Yar Khan. For Fall 2026 it announced over 140 BS programmes on 10 June 2026. For medicine, Quaid-e-Azam Medical College is the public college on PMDC's list of 7 November 2025, and its own site says it is affiliated to UHS Lahore. CMH Institute of Medical Sciences is the private one.",
+        ],
+      },
+      {
+        id: "bahawalpur-admission",
+        heading: "How admission works in Bahawalpur",
+        paragraphs: [
+          "IUB's Fall 2026 advertisements say the LAT is mandatory for the four-year LLB and a Departmental Aptitude Test is mandatory for the five-year B.Arch. We could not verify the undergraduate merit formula on an official page. MBBS and BDS at Quaid-e-Azam Medical College go through UHS and its MDCAT-based merit.",
+        ],
+      },
+      {
+        id: "bahawalpur-grading",
+        heading: "How grading differs between Bahawalpur universities",
+        paragraphs: [
+          "Universities in Bahawalpur do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+        links: [
+          { label: "IUB GPA calculator", href: routes.university("bahawalpur", "islamia-university-bahawalpur") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Bahawalpur?",
+        answer:
+          "HEC lists 3, all public: the Islamia University of Bahawalpur, Government Sadiq College Women University and CUVAS (checked 19 December 2026).",
+      },
+      {
+        question: "Does IUB have campuses outside Bahawalpur?",
+        answer:
+          "Yes. IUB's site lists campuses in Bahawalnagar and Rahim Yar Khan, as well as three campuses in Bahawalpur.",
+      },
+      {
+        question: "Which medical colleges are in Bahawalpur?",
+        answer:
+          "Quaid-e-Azam Medical College (public) and CMH Institute of Medical Sciences (private) are both on PMDC's list of 7 November 2025.",
+      },
+      {
+        question: "Is there a women's university in Bahawalpur?",
+        answer:
+          "Yes. Government Sadiq College Women University is on HEC's list.",
+      },
+      {
+        question: "Where can I study veterinary science in Bahawalpur?",
+        answer:
+          "The Cholistan University of Veterinary and Animal Sciences is on HEC's list as a public agriculture and veterinary university.",
+      },
+      {
+        question: "Which Bahawalpur universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Bahawalpur universities have their own calculator page: IUB. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Bahawalpur universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  "dera-ghazi-khan": {
+    metaTitle: "GPA Calculator for DG Khan Universities (Ghazi University)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Dera Ghazi Khan universities, starting with Ghazi University, with its own grade table and graduation CGPA.",
+      "GPA and CGPA calculators for DG Khan universities, starting with Ghazi University.",
+      "GPA and CGPA calculators for DG Khan universities.",
+    ],
+    intro:
+      "Dera Ghazi Khan has four institutions on HEC's list, and Ghazi University is the main public one, so its calculator comes first below. Pick your university to open a calculator built on its own grade table.",
+    featuredUniversitySlug: "ghazi-university",
+    featuredLabel: "Open the Ghazi University GPA and CGPA calculator",
+    sections: [
+      {
+        id: "dera-ghazi-khan-hec-list",
+        heading: "How many universities are in Dera Ghazi Khan?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 4 institutions tagged to Dera Ghazi Khan: 2 public and 2 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 3 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "dera-ghazi-khan-types",
+        heading: "DG Khan universities by type",
+        paragraphs: [
+          "HEC lists four institutions in Dera Ghazi Khan: Ghazi University (public, listed as established on 11 February 2012), Mir Chakar Khan Rind University of Technology (public, engineering and technology, established 15 March 2019), and two private institutes, the Ghazi National Institute of Engineering and Sciences and the South Punjab Institute of Science and Technology. HEC's campus list adds a University of Education campus and a Virtual University study centre.",
+          "Dera Ghazi Khan Medical College is a public college on PMDC's list of 7 November 2025.",
+        ],
+      },
+      {
+        id: "dera-ghazi-khan-admission",
+        heading: "How admission works in Dera Ghazi Khan",
+        paragraphs: [
+          "We could not retrieve an official entry test or programme list for Ghazi University or Mir Chakar Khan Rind University of Technology, so check each admissions page. MBBS admission in Punjab goes through the MDCAT and UHS's public-sector application.",
+        ],
+      },
+      {
+        id: "dera-ghazi-khan-grading",
+        heading: "How grading differs between Dera Ghazi Khan universities",
+        paragraphs: [
+          "Universities in Dera Ghazi Khan do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Dera Ghazi Khan?",
+        answer:
+          "HEC's list shows 4 institutions tagged to Dera Ghazi Khan, 2 public and 2 private (checked 19 December 2026), plus campuses of universities based elsewhere.",
+      },
+      {
+        question: "Which universities are in Dera Ghazi Khan?",
+        answer:
+          "HEC lists Ghazi University, Mir Chakar Khan Rind University of Technology, the Ghazi National Institute of Engineering and Sciences and the South Punjab Institute of Science and Technology.",
+      },
+      {
+        question: "Is Ghazi University public?",
+        answer:
+          "Yes. HEC shows it as a public university chartered by the Punjab government and established on 11 February 2012.",
+      },
+      {
+        question: "Is there a technology university in Dera Ghazi Khan?",
+        answer:
+          "Mir Chakar Khan Rind University of Technology is HEC's engineering and technology institution in the city.",
+      },
+      {
+        question: "Is there a medical college in Dera Ghazi Khan?",
+        answer:
+          "Yes. Dera Ghazi Khan Medical College is a public college on PMDC's list.",
+      },
+      {
+        question: "Do all Dera Ghazi Khan universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  "rahim-yar-khan": {
+    metaTitle: "GPA Calculator for Rahim Yar Khan Universities (KFUEIT)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Rahim Yar Khan universities, starting with KFUEIT and including Sheikh Zayed Medical College and the IUB campus.",
+      "GPA and CGPA calculators for Rahim Yar Khan universities, starting with KFUEIT.",
+      "GPA and CGPA calculators for Rahim Yar Khan universities.",
+    ],
+    intro:
+      "Rahim Yar Khan has two institutions on HEC's list plus campuses of IUB and NCBA&E, and KFUEIT is the main one, so its calculator comes first below. Pick your university to open a calculator built on its own grade table.",
+    featuredUniversitySlug: "kfueit",
+    featuredLabel: "Open the KFUEIT GPA and CGPA calculator",
+    sections: [
+      {
+        id: "rahim-yar-khan-hec-list",
+        heading: "How many universities are in Rahim Yar Khan?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 2 institutions tagged to Rahim Yar Khan: 1 public and 1 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 3 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "rahim-yar-khan-types",
+        heading: "Rahim Yar Khan universities by type",
+        paragraphs: [
+          "HEC lists two institutions in Rahim Yar Khan: Khawaja Fareed University of Engineering and IT (public, established 29 May 2014 per HEC and its own history page) and Chenab University of Science and Technology (private, with an HEC date of 14 May 2026, so very new). HEC's campus list adds the IUB campus (public) and a private NCBA&E campus.",
+          "Sheikh Zayed Medical College is a public college on PMDC's list of 7 November 2025, and its own site says it was established in March 2003 and is affiliated to UHS.",
+        ],
+      },
+      {
+        id: "rahim-yar-khan-admission",
+        heading: "How admission works in Rahim Yar Khan",
+        paragraphs: [
+          "KFUEIT runs its own entry test, the KFAT, with a sample paper and syllabus on its site, and it does not mention the ECAT. Check its e-portal for current dates. Chenab University is new, so confirm which of its programmes are recognised before you apply.",
+        ],
+      },
+      {
+        id: "rahim-yar-khan-grading",
+        heading: "How grading differs between Rahim Yar Khan universities",
+        paragraphs: [
+          "Universities in Rahim Yar Khan do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Rahim Yar Khan?",
+        answer:
+          "HEC's list shows 2 institutions tagged to Rahim Yar Khan, 1 public and 1 private (checked 19 December 2026), plus campuses of universities based elsewhere.",
+      },
+      {
+        question: "Which entry test does KFUEIT use?",
+        answer:
+          "Its own KFAT, with a sample paper and syllabus on the KFUEIT site.",
+      },
+      {
+        question: "Is KFUEIT public?",
+        answer:
+          "Yes. HEC shows it as a public university chartered by the Punjab government and established on 29 May 2014.",
+      },
+      {
+        question: "Can I study at IUB without going to Bahawalpur?",
+        answer:
+          "Yes. IUB has a Rahim Yar Khan campus, listed on HEC's campus page.",
+      },
+      {
+        question: "Is there a medical college in Rahim Yar Khan?",
+        answer:
+          "Yes. Sheikh Zayed Medical College is a public college on PMDC's list, and its site says it is affiliated to UHS.",
+      },
+      {
+        question: "Is Chenab University of Science and Technology new?",
+        answer:
+          "HEC shows it as private with a date of 14 May 2026, so it is very new. Check which programmes are recognised.",
+      },
+      {
+        question: "Do all Rahim Yar Khan universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  quetta: {
+    metaTitle: "GPA Calculator for Quetta Universities (UoB, BUITEMS)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Quetta universities, including UoB, BUITEMS, Bolan University and SBK Women's University. Each has its own grade table.",
+      "GPA and CGPA calculators for Quetta universities, each with its own grade table.",
+      "GPA and CGPA calculators for Quetta universities.",
+    ],
+    intro:
+      "Quetta has five institutions on HEC's list, and the University of Balochistan is the main one, so its calculator comes first below. Pick your university to open a calculator built on its own grade table.",
+    featuredUniversitySlug: "university-of-balochistan",
+    featuredLabel: "Open the University of Balochistan GPA and CGPA calculator",
+    sections: [
+      {
+        id: "quetta-hec-list",
+        heading: "How many universities are in Quetta?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 5 institutions tagged to Quetta: 4 public and 1 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 5 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "quetta-types",
+        heading: "Quetta universities by type",
+        paragraphs: [
+          "HEC lists four public institutions in Quetta: the University of Balochistan (which says it was established in October 1970), BUITEMS, Sardar Bahadur Khan Women University and Bolan University of Medical and Health Sciences (BUMHS), plus one private one, Al-Hamd Islamic University. BUITEMS says it has six faculties, including ICT and Engineering and Architecture. BUMHS says it was set up under an Act of 2017 and offers MBBS, BDS, DPT and nursing.",
+          "PMDC's list of 7 November 2025 names Bolan Medical College (public), its dental section and the private Quetta Institute of Medical Sciences. HEC's campus list shows NUST and NUML campuses in Quetta. Our directory also lists BUET Khuzdar here, but HEC places it in Khuzdar, not Quetta.",
+        ],
+      },
+      {
+        id: "quetta-admission",
+        heading: "How admission works in Quetta",
+        paragraphs: [
+          "BUITEMS admits through an admission test conducted by NTS, and also accepts valid NTS or HAT results, with merit made up of Matric, Intermediate and the test. BUMHS admits MBBS and BDS students through the MDCAT, and nursing through NCAT. The University of Balochistan's official page does not state an entry test, so check its admissions page.",
+        ],
+      },
+      {
+        id: "quetta-grading",
+        heading: "How grading differs between Quetta universities",
+        paragraphs: [
+          "Universities in Quetta do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+        links: [
+          { label: "University of Balochistan GPA calculator", href: routes.university("quetta", "university-of-balochistan") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Quetta?",
+        answer:
+          "HEC's list shows 5 institutions tagged to Quetta, 4 public and 1 private (checked 19 December 2026).",
+      },
+      {
+        question: "How does BUITEMS decide merit?",
+        answer:
+          "Merit combines Matric, Intermediate and the admission test marks. The test is conducted by NTS, and valid NTS or HAT results are also accepted.",
+      },
+      {
+        question: "Where do I study medicine in Quetta?",
+        answer:
+          "Bolan Medical College (public) under BUMHS, and the private Quetta Institute of Medical Sciences, are both on PMDC's list of 7 November 2025.",
+      },
+      {
+        question: "Is there a women's university in Quetta?",
+        answer:
+          "Yes. Sardar Bahadur Khan Women University is on HEC's list as a public university.",
+      },
+      {
+        question: "Is there a private university in Quetta?",
+        answer:
+          "Al-Hamd Islamic University is the one private institution HEC lists in Quetta.",
+      },
+      {
+        question: "Which Quetta universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Quetta universities have their own calculator page: University of Balochistan. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Quetta universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  hyderabad: {
+    metaTitle: "GPA Calculator for Hyderabad Universities (SAU, Isra)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Hyderabad (Sindh) universities, including Sindh Agriculture University Tandojam, GCU Hyderabad and Isra University.",
+      "GPA and CGPA calculators for Hyderabad universities, each with its own grade table.",
+      "GPA and CGPA calculators for Hyderabad universities.",
+    ],
+    intro:
+      "Hyderabad has four institutions on HEC's list, and the big public universities of nearby Jamshoro have their own page. Pick your university below to open a calculator built on its own grade table. Sindh Agriculture University comes first because it is the most searched here.",
+    featuredUniversitySlug: "sindh-agriculture-university",
+    featuredLabel: "Open the Sindh Agriculture University GPA and CGPA calculator",
+    sections: [
+      {
+        id: "hyderabad-hec-list",
+        heading: "How many universities are in Hyderabad?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 4 institutions tagged to Hyderabad: 3 public and 1 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 3 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "hyderabad-types",
+        heading: "Hyderabad universities by type",
+        paragraphs: [
+          "HEC lists three public institutions tagged to Hyderabad: Government College University Hyderabad, the Hyderabad Institute for Technology and Management Sciences and Sindh Agriculture University (at Tandojam, in Hyderabad district), plus the private Isra University. The HEC date for GCU Hyderabad is 2019, which is its charter as a university, not its founding.",
+          "Sindh Agriculture University says it was established in 1977 and has five faculties and campuses at Tandojam, Umerkot and Khairpur. Isra University's medical and dental faculties are on PMDC's list of 7 November 2025. HEC's campus list shows NUML, SZABIST, Iqra (limited to BBA, BSCS and BSSE, subject to council permission) and Virtual University campuses in Hyderabad.",
+        ],
+      },
+      {
+        id: "hyderabad-admission",
+        heading: "How admission works in Hyderabad",
+        paragraphs: [
+          "Sindh Agriculture University reports that its undergraduate entry tests are held at centres in Hyderabad and Sukkur. For MBBS and BDS, the MDCAT for Sindh in 2025 was run by Sukkur IBA University, according to Dawn. Check each university's own page for the current process.",
+        ],
+      },
+      {
+        id: "hyderabad-grading",
+        heading: "How grading differs between Hyderabad universities",
+        paragraphs: [
+          "Universities in Hyderabad do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+        links: [
+          { label: "SAU Tandojam GPA calculator", href: routes.university("hyderabad", "sindh-agriculture-university") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Hyderabad?",
+        answer:
+          "HEC's list shows 4 institutions tagged to Hyderabad, 3 public and 1 private (checked 19 December 2026). The big universities of Jamshoro, about 15 to 20 km away, are counted separately.",
+      },
+      {
+        question: "Where is the agriculture university in Hyderabad?",
+        answer:
+          "Sindh Agriculture University is at Tandojam in Hyderabad district, and says it was established in 1977.",
+      },
+      {
+        question: "Is there a private medical option in Hyderabad?",
+        answer:
+          "Isra University's medical and dental faculties are on PMDC's list of 7 November 2025.",
+      },
+      {
+        question: "Can I study at SZABIST or Iqra in Hyderabad?",
+        answer:
+          "HEC's campus list shows campuses of both. Iqra's is limited to BBA, BSCS and BSSE, subject to council permission.",
+      },
+      {
+        question: "Which Hyderabad universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Hyderabad universities have their own calculator page: SAU Tandojam. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Hyderabad universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  jamshoro: {
+    metaTitle: "GPA Calculator for Jamshoro Universities (Sindh, Mehran)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Jamshoro universities, including the University of Sindh, Mehran UET and LUMHS, each with its own grade table.",
+      "GPA and CGPA calculators for Jamshoro universities, each with its own grade table.",
+      "GPA and CGPA calculators for Jamshoro universities.",
+    ],
+    intro:
+      "Jamshoro is home to the University of Sindh, Mehran UET and LUMHS, three of Sindh's biggest public universities, and each grades differently. Pick yours below to open a calculator built on its own table. The University of Sindh comes first because it is the most searched.",
+    featuredUniversitySlug: "university-of-sindh",
+    featuredLabel: "Open the University of Sindh GPA and CGPA calculator",
+    sections: [
+      {
+        id: "jamshoro-hec-list",
+        heading: "How many universities are in Jamshoro?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 5 institutions tagged to Jamshoro: 4 public and 1 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 3 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+          "This counts by address: HEC's own city tag for Jamshoro shows only three, because it tags the University of Sindh and Mehran to other cities.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "jamshoro-types",
+        heading: "Jamshoro universities by type",
+        paragraphs: [
+          "By address, five HEC-listed institutions are in Jamshoro: the University of Sindh, Mehran University of Engineering and Technology, the Liaquat University of Medical and Health Sciences (LUMHS), Shaheed Allah Buksh Soomro University of Art, Design and Heritages and the private University of Art and Culture. HEC's own city tag for Jamshoro shows only three, because it tags the University of Sindh and Mehran to other cities.",
+          "The University of Sindh was constituted under an Act of 1947, has nine faculties and campuses at Naushahro Feroze, Thatta, Badin and Dadu. LUMHS lists MBBS, BDS, DPT and several BS programmes, with Bilawal Medical College among its constituents.",
+        ],
+      },
+      {
+        id: "jamshoro-admission",
+        heading: "How admission works in Jamshoro",
+        paragraphs: [
+          "Mehran UET uses a computer-based pre-admission entry test, according to its admission advertisement. For MBBS and BDS, the MDCAT for Sindh in 2025 was run by Sukkur IBA University, according to Dawn. Check each university's own page for the current process.",
+        ],
+      },
+      {
+        id: "jamshoro-grading",
+        heading: "How grading differs between Jamshoro universities",
+        paragraphs: [
+          "Universities in Jamshoro do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+          "The table shows the minimum CGPA to graduate, as written on each university's page on this site.",
+        ],
+        table: {
+          caption: "Minimum CGPA to graduate at Jamshoro universities",
+          head: ["University", "Minimum CGPA to graduate"],
+          rows: [
+            ["MUET", "2.00 for BE and BS degrees."],
+            ["University of Sindh", "2.00 for BA and BS, and 2.50 for MS, MPhil and PhD."],
+          ],
+        },
+        links: [
+          { label: "MUET GPA calculator", href: routes.university("jamshoro", "mehran-university") },
+          { label: "University of Sindh GPA calculator", href: routes.university("jamshoro", "university-of-sindh") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Jamshoro?",
+        answer:
+          "HEC's list shows 5 institutions tagged to Jamshoro, 4 public and 1 private (checked 19 December 2026), plus campuses of universities based elsewhere.",
+      },
+      {
+        question: "What is the minimum CGPA for a BS at the University of Sindh?",
+        answer:
+          "2.00 for BA and BS, and 2.50 for MS, MPhil and PhD, according to its grading policy page.",
+      },
+      {
+        question: "Which is the oldest university in Jamshoro?",
+        answer:
+          "The University of Sindh, which was constituted under an Act of 1947.",
+      },
+      {
+        question: "Where do I study engineering in Jamshoro?",
+        answer:
+          "Mehran University of Engineering and Technology, and the University of Sindh's Faculty of Engineering and Technology.",
+      },
+      {
+        question: "Where do I study medicine in Jamshoro?",
+        answer:
+          "LUMHS offers MBBS, BDS and DPT, and Bilawal Medical College is on PMDC's list.",
+      },
+      {
+        question: "Why does HEC's city filter show only three universities for Jamshoro?",
+        answer:
+          "HEC tags the University of Sindh and Mehran to other cities, even though both addresses are in Jamshoro.",
+      },
+      {
+        question: "Which Jamshoro universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Jamshoro universities have their own calculator page: MUET, University of Sindh. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Jamshoro universities use the same grade table?",
+        answer:
+          "No. At MUET the rule is: 2.00 for BE and BS degrees. At University of Sindh it is: 2.00 for BA and BS, and 2.50 for MS, MPhil and PhD.",
+      },
+    ],
+  },
+  sukkur: {
+    metaTitle: "GPA Calculator for Sukkur Universities (Sukkur IBA)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Sukkur universities, starting with Sukkur IBA University, with its own grade table and graduation CGPA.",
+      "GPA and CGPA calculators for Sukkur universities, starting with Sukkur IBA.",
+      "GPA and CGPA calculators for Sukkur universities.",
+    ],
+    intro:
+      "Sukkur has three public universities on HEC's list, and Sukkur IBA University is the best known, so its calculator comes first below. Pick your university to open a calculator built on its own grade table.",
+    featuredUniversitySlug: "sukkur-iba",
+    featuredLabel: "Open the Sukkur IBA GPA and CGPA calculator",
+    sections: [
+      {
+        id: "sukkur-hec-list",
+        heading: "How many universities are in Sukkur?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 3 institutions tagged to Sukkur: 3 public and 0 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 3 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "sukkur-types",
+        heading: "Sukkur universities by type",
+        paragraphs: [
+          "HEC lists three public institutions in Sukkur: Sukkur IBA University (which HEC says became a university from 29 May 2017), Begum Nusrat Bhutto Women University and Aror University for art, architecture and design. Ghulam Muhammad Mahar Medical College is a public medical college on PMDC's list of 7 November 2025, and HEC's campus list shows a Ziauddin University campus in Sukkur.",
+        ],
+      },
+      {
+        id: "sukkur-admission",
+        heading: "How admission works in Sukkur",
+        paragraphs: [
+          "Sukkur IBA University ran the MDCAT for Sindh-domicile candidates in 2025, according to Dawn. Sindh Agriculture University holds an entry-test centre in Sukkur. Check each university's own admissions page for the current process.",
+        ],
+      },
+      {
+        id: "sukkur-grading",
+        heading: "How grading differs between Sukkur universities",
+        paragraphs: [
+          "Universities in Sukkur do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+        links: [
+          { label: "Sukkur IBA GPA calculator", href: routes.university("sukkur", "sukkur-iba") },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Sukkur?",
+        answer:
+          "HEC lists 3, all public: Sukkur IBA University, Begum Nusrat Bhutto Women University and Aror University (checked 19 December 2026).",
+      },
+      {
+        question: "What is the pass mark at Sukkur IBA?",
+        answer:
+          "60%, which is a C- worth 1.67 under its Examinations Regulations 2024.",
+      },
+      {
+        question: "Who runs the MDCAT in Sindh?",
+        answer:
+          "In 2025 Sukkur IBA University conducted it for Sindh-domicile candidates, according to Dawn.",
+      },
+      {
+        question: "Is there a women's university in Sukkur?",
+        answer:
+          "Yes. Begum Nusrat Bhutto Women University is on HEC's list.",
+      },
+      {
+        question: "Is there a medical college in Sukkur?",
+        answer:
+          "Ghulam Muhammad Mahar Medical College is a public college on PMDC's list of 7 November 2025.",
+      },
+      {
+        question: "Which Sukkur universities have a GPA calculator on SetGPA?",
+        answer:
+          "These Sukkur universities have their own calculator page: Sukkur IBA. Pick yours to open the calculator.",
+      },
+      {
+        question: "Do all Sukkur universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  larkana: {
+    metaTitle: "GPA Calculator for Larkana Universities (SMBBMU, SZABIST)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Larkana universities, including Shaheed Mohtarma Benazir Bhutto Medical University and the SZABIST Larkana campus.",
+      "GPA and CGPA calculators for Larkana universities, each with its own grade table.",
+      "GPA and CGPA calculators for Larkana universities.",
+    ],
+    intro:
+      "Larkana has two public universities on HEC's list plus campuses of SZABIST and QUEST, and the rules differ at each. Pick yours below to open a calculator built on its own grade table.",
+    featuredUniversitySlug: "smbbmu-larkana",
+    featuredLabel: "Open the SMBBMU GPA and CGPA calculator",
+    sections: [
+      {
+        id: "larkana-hec-list",
+        heading: "How many universities are in Larkana?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 2 institutions tagged to Larkana: 2 public and 0 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 2 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "larkana-types",
+        heading: "Larkana universities by type",
+        paragraphs: [
+          "HEC lists two public institutions in Larkana: Shaheed Mohtarma Benazir Bhutto Medical University (SMBBMU) and The University of Larkano, which HEC shows as chartered on 4 September 2023. SZABIST's Larkana campus says it is chartered under the Sindh Act XI of 1995 and lists BBA, BS in accounting and finance, computer science and social sciences, among others. HEC's campus list also shows a QUEST campus in Larkana.",
+          "PMDC's list of 7 November 2025 names Chandka Medical College and Bibi Assefa Dental College as public colleges in Larkana.",
+        ],
+      },
+      {
+        id: "larkana-admission",
+        heading: "How admission works in Larkana",
+        paragraphs: [
+          "MBBS and BDS use the MDCAT, and Sukkur IBA ran it for Sindh in 2025, according to Dawn. We could not find an official programme list or entry test for The University of Larkano, so check its admissions page.",
+        ],
+      },
+      {
+        id: "larkana-grading",
+        heading: "How grading differs between Larkana universities",
+        paragraphs: [
+          "Universities in Larkana do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Larkana?",
+        answer:
+          "HEC lists 2, both public: SMBBMU and The University of Larkano (checked 19 December 2026), plus a SZABIST campus and a QUEST campus on its campus list.",
+      },
+      {
+        question: "Where do I study medicine in Larkana?",
+        answer:
+          "Chandka Medical College under SMBBMU, and Bibi Assefa Dental College, both public colleges on PMDC's list of 7 November 2025.",
+      },
+      {
+        question: "Is SZABIST available in Larkana?",
+        answer:
+          "Yes. SZABIST's Larkana campus says it is chartered under the Sindh Act XI of 1995 and lists BBA, BS in accounting and finance, computer science and social sciences.",
+      },
+      {
+        question: "Is there a QUEST campus in Larkana?",
+        answer:
+          "HEC's campus list shows a QUEST campus in Larkana.",
+      },
+      {
+        question: "Is there a general public university in Larkana?",
+        answer:
+          "The University of Larkano, which HEC shows as chartered in 2023.",
+      },
+      {
+        question: "Do all Larkana universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
+  },
+  muzaffarabad: {
+    metaTitle: "GPA Calculator for Muzaffarabad Universities (UAJK)",
+    metaDescriptions: [
+      "GPA and CGPA calculators for Muzaffarabad universities, starting with the University of Azad Jammu and Kashmir (UAJK) and AJK Medical College.",
+      "GPA and CGPA calculators for Muzaffarabad universities, starting with UAJK.",
+      "GPA and CGPA calculators for Muzaffarabad universities.",
+    ],
+    intro:
+      "The University of Azad Jammu and Kashmir is the one HEC-listed university in Muzaffarabad, so its calculator comes first below. Pick your university to open a calculator built on its own grade table.",
+    featuredUniversitySlug: "uajk-muzaffarabad",
+    featuredLabel: "Open the UAJK GPA and CGPA calculator",
+    sections: [
+      {
+        id: "muzaffarabad-hec-list",
+        heading: "How many universities are in Muzaffarabad?",
+        paragraphs: [
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 1 institution tagged to Muzaffarabad: a public one, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 2 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+        ],
+        source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
+      },
+      {
+        id: "muzaffarabad-types",
+        heading: "Muzaffarabad universities by type",
+        paragraphs: [
+          "HEC lists one institution in Muzaffarabad: the University of Azad Jammu and Kashmir, chartered by the AJK government and listed as established on 8 December 1985. HEC's campus list also shows its Athmuqam campus in the Neelum Valley. Azad Jammu and Kashmir Medical College is a public college on PMDC's list of 7 November 2025.",
+          "Other AJK universities on HEC's list are in other towns, such as Poonch (Rawalakot), Mirpur, Kotli, Bhimber and the Women University of AJK at Bagh.",
+        ],
+      },
+      {
+        id: "muzaffarabad-admission",
+        heading: "How admission works in Muzaffarabad",
+        paragraphs: [
+          "We could not open UAJK's official admission pages, so check its site for the current entry test or accepted test scores. MBBS and BDS admissions need the MDCAT, and PMDC set up a special MDCAT centre in Islamabad for AJK students, according to Dawn.",
+        ],
+      },
+      {
+        id: "muzaffarabad-grading",
+        heading: "How grading differs between Muzaffarabad universities",
+        paragraphs: [
+          "Universities in Muzaffarabad do not share one grade table. Each page here is built on that university's own grade table, so a GPA worked out on a generic calculator can come out wrong.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How many universities are in Muzaffarabad?",
+        answer:
+          "HEC's list shows 1 institution tagged to Muzaffarabad, 1 public and 0 private (checked 19 December 2026), plus campuses of universities based elsewhere.",
+      },
+      {
+        question: "Which university is in Muzaffarabad?",
+        answer:
+          "The University of Azad Jammu and Kashmir, which HEC lists as the one recognised institution in the city.",
+      },
+      {
+        question: "Where can I study MBBS in Muzaffarabad?",
+        answer:
+          "Azad Jammu and Kashmir Medical College, a public college on PMDC's list of 7 November 2025.",
+      },
+      {
+        question: "Does UAJK have a campus outside Muzaffarabad?",
+        answer:
+          "HEC's campus list shows its Athmuqam campus in Neelum.",
+      },
+      {
+        question: "Which other AJK universities exist?",
+        answer:
+          "HEC lists universities in Poonch (Rawalakot), Mirpur, Kotli, Bhimber and the Women University of AJK at Bagh, all separate from Muzaffarabad.",
+      },
+      {
+        question: "Do all Muzaffarabad universities use the same grade table?",
+        answer:
+          "No. Each university sets its own scale, pass mark and graduation CGPA, so use the calculator for your own university.",
+      },
+    ],
   },
 
   kampala: {
