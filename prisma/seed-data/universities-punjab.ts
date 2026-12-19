@@ -293,10 +293,10 @@ export const punjabUniversities: SeedUniversity[] = [
       "Government College Women University Faisalabad was established in 2012 from a long-standing women's college. It teaches natural sciences, social sciences, computing, education and management on a semester system with a four point scale.",
   },
   {
-    citySlug: "faisalabad",
+    citySlug: "multan",
     name: "NFC Institute of Engineering and Technology",
     shortName: "NFC IET",
-    slug: "nfc-iet-faisalabad",
+    slug: "nfc-iet-multan",
     campus: "Khanewal Road Campus",
     website: null,
     scale: "halves",
@@ -515,9 +515,9 @@ export const punjabUniversities: SeedUniversity[] = [
     established: 2010,
     sector: "Private",
     type: "General",
-    notableFor: "Private campus serving the Gujrat district.",
+    notableFor: "Private campus serving the Gujrat district, since upgraded to the University of Chenab.",
     summary:
-      "Private university campus with business, computing and allied health programmes.",
+      "University of Lahore campus in Gujrat. HEC says it stopped admitting after Fall 2019 and became the University of Chenab on 1 October 2021.",
     detail:
       "The University of Lahore's Gujrat campus brings the university's business, computing, allied health and social sciences programmes to the Gujrat district, following the grading policy in the University of Lahore Student Handbook.",
   },
@@ -650,9 +650,9 @@ export const punjabUniversities: SeedUniversity[] = [
     established: 2013,
     sector: "Private",
     type: "General",
-    notableFor: "A University of Gujrat sub-campus in Sialkot that later became the University of Sialkot.",
+    notableFor: "A University of Gujrat sub-campus in Sialkot that became the University of Sialkot in 2018.",
     summary:
-      "Sub-campus of the University of Gujrat with business, computing and sciences programmes.",
+      "Former University of Gujrat sub-campus, upgraded to the University of Sialkot on 20 March 2018 (HEC). Kept here for students who studied under the sub-campus rules.",
     detail:
       "The University of Gujrat opened its Sialkot sub-campus in 2013 under a public-private partnership, and the Higher Education Commission approved UOG's Sialkot and Lahore sub-campuses in 2016 for computing, management and social sciences. In 2018 the Sialkot operation was chartered as the University of Sialkot.",
   },

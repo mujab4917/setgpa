@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
       },
       { source: "/how-to-calculate-gpa", destination: "/guides/how-to-calculate-gpa", permanent: true },
       { source: "/gpa-vs-cgpa", destination: "/guides/gpa-vs-cgpa", permanent: true },
+      // NFC-IET is in Multan, not Faisalabad, so its page moved cities.
+      { source: "/universities/faisalabad/nfc-iet-faisalabad", destination: "/universities/multan/nfc-iet-multan", permanent: true },
     ];
   },
   // Security headers on EVERY response, including server-rendered pages and

@@ -4172,7 +4172,7 @@ export const cityFocus: Record<string, CityFocus> = {
         id: "faisalabad-hec-list",
         heading: "How many universities are in Faisalabad?",
         paragraphs: [
-          "HEC's recognised-universities list, checked on 19 December 2026, shows 6 institutions tagged to Faisalabad: 5 public and 1 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 7 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 6 institutions tagged to Faisalabad: 5 public and 1 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 6 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
         ],
         source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
       },
@@ -4267,7 +4267,7 @@ export const cityFocus: Record<string, CityFocus> = {
         id: "multan-hec-list",
         heading: "How many universities are in Multan?",
         paragraphs: [
-          "HEC's recognised-universities list, checked on 19 December 2026, shows 11 institutions tagged to Multan: 7 public and 4 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 6 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 11 institutions tagged to Multan: 7 public and 4 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 7 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
         ],
         source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
       },

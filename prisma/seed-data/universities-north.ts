@@ -296,7 +296,7 @@ export const northUniversities: SeedUniversity[] = [
     sourceNote:
       "Bahria University Student Handbook (Spring 2026), clause 5.3.1, which covers all campuses.",
     established: 2000,
-    sector: "Private",
+    sector: "Public",
     type: "General",
     notableFor: "Multi-campus university with engineering, business and health sciences.",
     summary:
@@ -490,7 +490,7 @@ export const northUniversities: SeedUniversity[] = [
   },
   {
     citySlug: "peshawar",
-    name: "Islamia College University Peshawar",
+    name: "Islamia College Peshawar",
     shortName: "Islamia College",
     slug: "islamia-college-peshawar",
     campus: "Jamrud Road, Peshawar",
@@ -858,7 +858,7 @@ export const northUniversities: SeedUniversity[] = [
     type: "Engineering",
     notableFor: "Balochistan's dedicated engineering university.",
     summary:
-      "Public engineering university with civil, electrical, mechanical and mining programmes.",
+      "Public engineering university in Khuzdar, with civil, electrical, mechanical and mining programmes.",
     detail:
       "The Balochistan University of Engineering and Technology at Khuzdar was established in 1988 and is the province's dedicated engineering university, covering civil, electrical, mechanical, computer systems and mining engineering. It is listed here under Quetta as the nearest major city.",
   },

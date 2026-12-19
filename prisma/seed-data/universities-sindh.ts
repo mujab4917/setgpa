@@ -317,7 +317,7 @@ export const sindhUniversities: SeedUniversity[] = [
     sourceNote:
       "Bahria University Student Handbook (Spring 2026), clause 5.3.1, which covers all campuses.",
     established: 2000,
-    sector: "Private",
+    sector: "Public",
     type: "General",
     notableFor: "Multi-campus university with maritime, engineering and business programmes.",
     summary:
