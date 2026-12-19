@@ -2689,6 +2689,59 @@ export const universityFocus: Record<string, UniversityFocus> = {
     ],
   },
 
+  // Islamia College Peshawar BS Regulations 2019 and Fall 2021 amendments; per-mark scale.
+  "peshawar/islamia-college-peshawar": {
+    h1: "Islamia College Peshawar GPA Calculator & CGPA Calculator (ICP)",
+    heroDescription:
+      "Free Islamia College University Peshawar GPA calculator and CGPA calculator using ICP's per-mark scale: 85+ is 4.0, 80 is 3.5, 70 is 2.8, 60 is 2.3, 50 is 1.7. Pass mark 50.",
+    metaTitle: "Islamia College Peshawar GPA & CGPA Calculator",
+    metaDescriptions: [
+      "Free Islamia College Peshawar GPA and CGPA calculator with ICP's per-mark scale: 85+ = 4.0, 80 = 3.5, 70 = 2.8, 50 = 1.7. Pass mark 50, minimum CGPA 2.00, probation rules.",
+      "Free Islamia College Peshawar GPA and CGPA calculator with ICP's per-mark scale (85+ = 4.0, 50 = 1.7).",
+      "Free Islamia College Peshawar GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 3, grade: "C+" },
+      { creditHours: 2, grade: "A" },
+    ],
+    secondSemester: { gpa: 2.9, creditHours: 17 },
+    sections: [
+      {
+        id: "icp-scale",
+        heading: "Islamia College Peshawar marks to GPA",
+        paragraphs: [
+          "ICP's BS Regulations (2019, amended from Fall 2021) use absolute marking with a pass mark of 50 out of 100, and each mark has its own course GPA to one decimal. 85 and above is 4.0, 84 is 3.9, 80 is 3.5, 78 is 3.3, 75 is 3.0, 72 to 74 is 2.9, 70 to 71 is 2.8, 65 is 2.5, 62 to 64 is 2.4, 60 to 61 is 2.3, 55 is 2.0, 53 to 54 is 1.9 and 50 is 1.7. Below 50 is a fail. The regulations also list nine letter bands, but the letter column is illegible in the scan, so the calculator uses its own labels for the point bands.",
+          "SGPA and CGPA are shown to two decimals without rounding up, and a subject GPA to one decimal. The regulations give a credit-weighted average only by implication, so the calculator uses the standard credit-weighted formula. The calculator uses the lowest point of each band, so for an exact result use the grade point from the table.",
+        ],
+        table: {
+          caption: "Islamia College Peshawar marks and course GPA",
+          head: ["Marks", "Course GPA"],
+          rows: [["85 and above", "4.0"], ["80", "3.5"], ["75", "3.0"], ["72 to 74", "2.9"], ["70 to 71", "2.8"], ["65", "2.5"], ["60 to 61", "2.3"], ["55", "2.0"], ["50", "1.7"], ["Below 50", "0 (fail)"]],
+        },
+        source: { label: "Islamia College Peshawar Admission, Registration & Examination Regulations for BS & Equivalent Programs 2019, section 6.5.2 (scanned PDF read visually), checked December 2026", href: "https://icp.edu.pk/exams/upload/1762749914692794518CamScanner%2009-28-2021%2009.57.pdf" },
+      },
+      {
+        id: "icp-rules",
+        heading: "ICP minimum CGPA, probation and repeat rules",
+        paragraphs: [
+          "You need a CGPA of at least 2.00 and 133 credit hours for a BS. From Fall 2021 you are promoted if your CGPA is 1.00 or above, and dropped if it falls below 1.00. A CGPA from 1.00 to below 2.00 is first probation, and a second time without reaching 2.00 is a second probation warning. A BS allows 3 probations, and the fourth means you are dropped. A dropped student with a CGPA of 2.00 and 60 credit hours passed up to semester 4 can get an Associate Degree. You need 75% attendance to sit exams.",
+          "A repeated course's new grade replaces the old one. You can improve only courses with a GPA below 3.0, and not if your CGPA is already 3.00 or above. You can improve any 4 subjects up to 2 years after finishing the degree. More than 6 repeat courses means you are dropped. Summer semester is only for failed papers, up to 3 courses. Medals go on CGPA and need first-attempt passes in every course with no repeat or improvement.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "Islamia College Peshawar BS Regulations 2019 (sections 6.4, 6.8, 6.10) and the Amendments applying from Fall 2021, checked December 2026", href: "https://icp.edu.pk/exams/upload/1762750274724390182ammendment_semester_regualitons2019.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "What is the pass mark at Islamia College Peshawar?", answer: "50 out of 100 per course. Below 50 is a fail." },
+      { question: "What GPA is 80 or 70 marks at Islamia College Peshawar?", answer: "80 marks is 3.5 and 70 marks is 2.8. 85 and above is 4.0, 60 is 2.3 and 50 is 1.7." },
+      { question: "What is the minimum CGPA for a BS at Islamia College Peshawar?", answer: "2.00, with 133 credit hours." },
+      { question: "Can you improve a grade at Islamia College Peshawar?", answer: "Yes, only for courses with a GPA below 3.0 and not if your CGPA is 3.00 or more. The new grade replaces the old one, and you can improve 4 subjects up to 2 years after the degree." },
+    ],
+  },
+
   // "uaf gpa calculator" 4,400/mo (Semrush, KD 6), site not ranking before this page.
   "faisalabad/university-of-agriculture-faisalabad": {
     h1: "UAF GPA Calculator & CGPA Calculator (University of Agriculture Faisalabad)",
