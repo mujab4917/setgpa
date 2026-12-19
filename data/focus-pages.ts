@@ -485,6 +485,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "UCP CGPA Calculator & GPA Calculator (Lahore)",
     metaDescriptions: [
       "Free UCP CGPA and GPA calculator for the University of Central Punjab: A- is 3.67, B+ is 3.33. Repeat, warning and probation rules from the UCP regulations.",
+      "Free UCP CGPA and GPA calculator for the University of Central Punjab: A- is 3.67, B+ is 3.33. Repeat, warning and probation rules from the UCP.",
       "Free UCP CGPA calculator and GPA calculator: A- = 3.67, B+ = 3.33, with the UCP repeat rules.",
       "Free UCP CGPA calculator and GPA calculator.",
     ],
@@ -820,6 +821,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "UOL Gujrat GPA Calculator & CGPA Calculator (Marks Table)",
     metaDescriptions: [
       "Free UOL Gujrat GPA and CGPA calculator using the University of Lahore policy: 85%+ is A (4.0), 80 to 84 is A- (3.75), 50 is D (1.0). Repeat and probation rules.",
+      "Free UOL Gujrat GPA and CGPA calculator using the University of Lahore policy: 85%+ is A (4.0), 80 to 84 is A- (3.75), 50 is D (1.0).",
       "Free UOL Gujrat GPA and CGPA calculator with the University of Lahore marks table (85%+ = 4.0, 50% = 1.0).",
       "Free UOL Gujrat GPA calculator and CGPA calculator.",
     ],
@@ -924,6 +926,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "AWKUM GPA Calculator & CGPA Calculator (Marks Table)",
     metaDescriptions: [
       "Free AWKUM GPA and CGPA calculator with the official marks table: 50 marks = 2.00, 60 = 2.50, 70 = 3.00, 80 = 3.50, 90+ = 4.00. Pass mark and probation rules.",
+      "Free AWKUM GPA and CGPA calculator with the official marks table: 50 marks = 2.00, 60 = 2.50, 70 = 3.00, 80 = 3.50, 90+ = 4.00.",
       "Free AWKUM GPA and CGPA calculator with the official marks table (50 = 2.00, 70 = 3.00, 90+ = 4.00).",
       "Free AWKUM GPA calculator and CGPA calculator.",
     ],
@@ -977,6 +980,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "JSMU GPA Calculator & CGPA Calculator (MBBS Rules)",
     metaDescriptions: [
       "Free JSMU GPA and CGPA calculator. JSMU MBBS is pass/fail at 50% in theory and practical with no GPA scale; see the pass mark, attempts and promotion rules.",
+      "Free JSMU GPA and CGPA calculator. JSMU MBBS is pass/fail at 50% in theory and practical with no GPA scale; see the pass mark, attempts and.",
       "Free JSMU GPA and CGPA calculator with the MBBS pass mark (50% theory and 50% practical) and attempt rules.",
       "Free JSMU GPA calculator and CGPA calculator.",
     ],
@@ -1016,6 +1020,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "UOG Sialkot GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free UOG Sialkot GPA and CGPA calculator. See how the University of Gujrat Sialkot sub-campus relates to the University of Sialkot and which grading rules to check.",
+      "Free UOG Sialkot GPA and CGPA calculator. See how the University of Gujrat Sialkot sub-campus relates to the University of Sialkot and which.",
       "Free UOG Sialkot GPA and CGPA calculator with notes on the sub-campus and its rules.",
       "Free UOG Sialkot GPA calculator and CGPA calculator.",
     ],
@@ -1162,6 +1167,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "Ziauddin University GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free Ziauddin University GPA and CGPA calculator with the official marks table: 85+ = A 4.00, 80-84 = A- 3.66, 50-53 = D 1.00. Probation, repeat and Dean's List rules.",
+      "Free Ziauddin University GPA and CGPA calculator with the official marks table: 85+ = A 4.00, 80-84 = A- 3.66, 50-53 = D 1.00.",
       "Free Ziauddin University GPA and CGPA calculator with the official marks table (85+ = 4.00, 50 = 1.00).",
       "Free Ziauddin University GPA calculator and CGPA calculator.",
     ],
@@ -1215,6 +1221,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "SAU Tandojam GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free SAU Tandojam GPA and CGPA calculator with the official marks table: 80+ = A 4.00, 73-79 = A- 3.67, 40-42 = D 1.00. Pass mark, repeat and CGPA rules.",
+      "Free SAU Tandojam GPA and CGPA calculator with the official marks table: 80+ = A 4.00, 73-79 = A- 3.67, 40-42 = D 1.00.",
       "Free SAU Tandojam GPA and CGPA calculator with the official marks table (80+ = 4.00, 40 = 1.00).",
       "Free SAU Tandojam GPA calculator and CGPA calculator.",
     ],
@@ -1320,6 +1327,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "SSUET GPA Calculator & CGPA Calculator (Marks Table)",
     metaDescriptions: [
       "Free SSUET GPA and CGPA calculator with the official marks table: 86-100 = A 4.00, 80-85 = A- 3.66, 50-53 = D 1.00. Pass mark, probation and gold medal rules.",
+      "Free SSUET GPA and CGPA calculator with the official marks table: 86-100 = A 4.00, 80-85 = A- 3.66, 50-53 = D 1.00.",
       "Free SSUET GPA and CGPA calculator with the official marks table (86+ = 4.00, 50 = 1.00).",
       "Free SSUET GPA calculator and CGPA calculator.",
     ],
@@ -1372,6 +1380,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "NUML GPA Calculator & CGPA Calculator (Marks Table)",
     metaDescriptions: [
       "Free NUML GPA and CGPA calculator with the official marks table: A+ 90+ and A 80-89 are 4.00, no minus grades. Pass mark 50, minimum CGPA 2.00, gold medal rules.",
+      "Free NUML GPA and CGPA calculator with the official marks table: A+ 90+ and A 80-89 are 4.00, no minus grades.",
       "Free NUML GPA and CGPA calculator with the official marks table (A+ 90+, A 80-89 = 4.00).",
       "Free NUML GPA calculator and CGPA calculator.",
     ],
@@ -1531,6 +1540,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "Habib University GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free Habib University GPA and CGPA calculator: A+/A = 4.00, B+ 3.33, C- 1.67, no D grades. Minimum CGPA 2.33 to graduate, retake rules and probation levels.",
+      "Free Habib University GPA and CGPA calculator: A+/A = 4.00, B+ 3.33, C- 1.67, no D grades. Minimum CGPA 2.33 to graduate, retake rules and.",
       "Free Habib University GPA and CGPA calculator: A = 4.00, C- = 1.67, no D grades, graduate at 2.33.",
       "Free Habib University GPA calculator and CGPA calculator.",
     ],
@@ -1584,6 +1594,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "University of Peshawar GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free University of Peshawar GPA and CGPA calculator using UoP's per-mark scale: 85+ = 4.0, 80 = 3.5, 70 = 2.8, 60 = 2.0, 50 = 1.0. Probation, repeat and improvement rules.",
+      "Free University of Peshawar GPA and CGPA calculator using UoP's per-mark scale: 85+ = 4.0, 80 = 3.5, 70 = 2.8, 60 = 2.0, 50 = 1.0.",
       "Free University of Peshawar GPA and CGPA calculator with UoP's per-mark scale (85+ = 4.0, 50 = 1.0).",
       "Free University of Peshawar GPA calculator and CGPA calculator.",
     ],
@@ -1690,6 +1701,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "IUB GPA Calculator & CGPA Calculator (Bahawalpur)",
     metaDescriptions: [
       "Free IUB Bahawalpur GPA and CGPA calculator with the BS marks table: 85+ = 4.0, 70 = 3.0, 60 = 2.0, 50 = 1.0. Minimum CGPA 2.00, dropout and improvement rules.",
+      "Free IUB Bahawalpur GPA and CGPA calculator with the BS marks table: 85+ = 4.0, 70 = 3.0, 60 = 2.0, 50 = 1.0.",
       "Free IUB Bahawalpur GPA and CGPA calculator with the BS marks table (85+ = 4.0, 50 = 1.0).",
       "Free IUB GPA calculator and CGPA calculator.",
     ],
@@ -1743,6 +1755,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "Riphah GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free Riphah GPA and CGPA calculator using the official marks table: A+/A 4.0, B+ 3.4-3.7, C 2.0-2.3, D 1.0-1.3. Pass mark 50, probation and Dean's List rules.",
+      "Free Riphah GPA and CGPA calculator using the official marks table: A+/A 4.0, B+ 3.4-3.7, C 2.0-2.3, D 1.0-1.3.",
       "Free Riphah GPA and CGPA calculator with the official marks table (80+ = 4.0, 50 = 1.0).",
       "Free Riphah GPA calculator and CGPA calculator.",
     ],
@@ -1796,6 +1809,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "LUMS GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free LUMS GPA and CGPA calculator: A+/A 4.0, A- 3.7, B+ 3.3, D 1.0. Relative grading, probation below 2.00, Dean's Honour List 3.60 and graduation honours.",
+      "Free LUMS GPA and CGPA calculator: A+/A 4.0, A- 3.7, B+ 3.3, D 1.0. Relative grading, probation below 2.00, Dean's Honour List 3.60 and.",
       "Free LUMS GPA and CGPA calculator: A = 4.0, A- = 3.7, D = 1.0.",
       "Free LUMS GPA calculator and CGPA calculator.",
     ],
@@ -1902,6 +1916,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "LCWU GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free LCWU GPA and CGPA calculator with the official marks table: 85+ = A+ 4.0, 80-84 = A 3.7, 50 = D 1.0. Minimum CGPA 2.30, probation and medal rules.",
+      "Free LCWU GPA and CGPA calculator with the official marks table: 85+ = A+ 4.0, 80-84 = A 3.7, 50 = D 1.0.",
       "Free LCWU GPA and CGPA calculator with the official marks table (85+ = 4.0, 50 = 1.0).",
       "Free LCWU GPA calculator and CGPA calculator.",
     ],
@@ -1955,6 +1970,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "Bahria Islamabad GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free Bahria Islamabad GPA and CGPA calculator with the official marks table: 85+ = A 4.00, 80-84 = A- 3.67, 50-52 = D 1.00. Probation, repeat and Honours rules.",
+      "Free Bahria Islamabad GPA and CGPA calculator with the official marks table: 85+ = A 4.00, 80-84 = A- 3.67, 50-52 = D 1.00.",
       "Free Bahria Islamabad GPA and CGPA calculator with the official marks table (85+ = 4.00, 50 = 1.00).",
       "Free Bahria Islamabad GPA calculator and CGPA calculator.",
     ],
@@ -2008,6 +2024,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "Bahria Karachi GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free Bahria Karachi GPA and CGPA calculator with the official marks table: 85+ = A 4.00, 80-84 = A- 3.67, 50-52 = D 1.00. Probation, repeat and Honours rules.",
+      "Free Bahria Karachi GPA and CGPA calculator with the official marks table: 85+ = A 4.00, 80-84 = A- 3.67, 50-52 = D 1.00.",
       "Free Bahria Karachi GPA and CGPA calculator with the official marks table (85+ = 4.00, 50 = 1.00).",
       "Free Bahria Karachi GPA calculator and CGPA calculator.",
     ],
@@ -2061,6 +2078,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "SZABIST GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free SZABIST Karachi GPA and CGPA calculator with the official marks table: 90+ = A+ 4.00, 85-89 = A 3.75, 55-59 = C- 1.50. Probation below 1.75, gold medal 3.20.",
+      "Free SZABIST Karachi GPA and CGPA calculator with the official marks table: 90+ = A+ 4.00, 85-89 = A 3.75, 55-59 = C- 1.50.",
       "Free SZABIST Karachi GPA and CGPA calculator with the official marks table (90+ = 4.00).",
       "Free SZABIST GPA calculator and CGPA calculator.",
     ],
@@ -2114,6 +2132,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "MUET GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free MUET Mehran GPA and CGPA calculator with the official scale: A+ 4.0, A 3.5, B+ 3.0, B 2.5, C+ 2.0, C 1.0, F below 50. Minimum CGPA 2.00, repeat and probation rules.",
+      "Free MUET Mehran GPA and CGPA calculator with the official scale: A+ 4.0, A 3.5, B+ 3.0, B 2.5, C+ 2.0, C 1.0, F below 50.",
       "Free MUET Mehran GPA and CGPA calculator: A+ = 4.0, A = 3.5, C = 1.0, F below 50.",
       "Free MUET GPA calculator and CGPA calculator.",
     ],
@@ -2167,6 +2186,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "University of Sindh GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free University of Sindh GPA and CGPA calculator with the official table (2K21 onward): 85-100 = 4.0, 80-84 = 3.6, 50-54 = 1.0. Minimum CGPA 2.00, probation and improvement rules.",
+      "Free University of Sindh GPA and CGPA calculator with the official table (2K21 onward): 85-100 = 4.0, 80-84 = 3.6, 50-54 = 1.0.",
       "Free University of Sindh GPA and CGPA calculator with the official 2K21 table (85+ = 4.0, 50 = 1.0).",
       "Free University of Sindh GPA calculator and CGPA calculator.",
     ],
@@ -2220,6 +2240,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "Aga Khan University GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free AKU GPA and CGPA calculator with the official marks table: A+/A 4.0, A- 3.7, B+ 3.3, C 2.0, C- 1.7 (not a pass). Minimum CGPA 2.50, probation and repeat rules.",
+      "Free AKU GPA and CGPA calculator with the official marks table: A+/A 4.0, A- 3.7, B+ 3.3, C 2.0, C- 1.7 (not a pass).",
       "Free AKU GPA and CGPA calculator with the official marks table (A = 4.0, C = 2.0, C- not a pass).",
       "Free Aga Khan University GPA calculator and CGPA calculator.",
     ],
@@ -2273,6 +2294,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "PIEAS GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free PIEAS GPA and CGPA calculator with the BS marks table: 80+ = 4.00, 75-79 = A- 3.67, 50-54 = C 2.00. Minimum CGPA 2.33, probation and gold medal rules.",
+      "Free PIEAS GPA and CGPA calculator with the BS marks table: 80+ = 4.00, 75-79 = A- 3.67, 50-54 = C 2.00.",
       "Free PIEAS GPA and CGPA calculator with the BS marks table (80+ = 4.00, 50 = 2.00).",
       "Free PIEAS GPA calculator and CGPA calculator.",
     ],
@@ -2326,6 +2348,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "IMSciences GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free IMSciences Peshawar GPA and CGPA calculator with the official table: A+/A 4.0, B+ 3.5, B 3.0, C 2.0. Pass mark 60%, minimum CGPA 2.2, probation and gold medal rules.",
+      "Free IMSciences Peshawar GPA and CGPA calculator with the official table: A+/A 4.0, B+ 3.5, B 3.0, C 2.0.",
       "Free IMSciences Peshawar GPA and CGPA calculator: A = 4.0, C = 2.0, pass mark 60%.",
       "Free IMSciences GPA calculator and CGPA calculator.",
     ],
@@ -2379,6 +2402,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "University of Balochistan GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free University of Balochistan GPA and CGPA calculator with UoB's per-mark scale: 80+ = 4.0, 70 = 3.0, 60 = 2.0, 50 = 1.0. Pass mark 50%, minimum CGPA 2.0, repeat rules.",
+      "Free University of Balochistan GPA and CGPA calculator with UoB's per-mark scale: 80+ = 4.0, 70 = 3.0, 60 = 2.0, 50 = 1.0.",
       "Free University of Balochistan GPA and CGPA calculator with UoB's per-mark scale (80+ = 4.0, 50 = 1.0).",
       "Free University of Balochistan GPA calculator and CGPA calculator.",
     ],
@@ -2432,6 +2456,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "Sukkur IBA GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free Sukkur IBA GPA and CGPA calculator with the official marks table: 93+ = A 4.00, 87-92 = A- 3.67, 60-63 = C- 1.67. Pass mark 60%, minimum CGPA 2.2, probation and medals.",
+      "Free Sukkur IBA GPA and CGPA calculator with the official marks table: 93+ = A 4.00, 87-92 = A- 3.67, 60-63 = C- 1.67.",
       "Free Sukkur IBA GPA and CGPA calculator with the official marks table (93+ = 4.00, 60 = 1.67).",
       "Free Sukkur IBA GPA calculator and CGPA calculator.",
     ],
@@ -2485,6 +2510,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "ITU Lahore GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free ITU Lahore GPA and CGPA calculator with the official marks table: A+/A 4.00, A- 3.67, D 1.00. Minimum CGPA 2.00, probation, Honor List 3.5 and gold medal rules.",
+      "Free ITU Lahore GPA and CGPA calculator with the official marks table: A+/A 4.00, A- 3.67, D 1.00. Minimum CGPA 2.00, probation, Honor List 3.5.",
       "Free ITU Lahore GPA and CGPA calculator with the official marks table (85+ = 4.00).",
       "Free ITU GPA calculator and CGPA calculator.",
     ],
@@ -2538,6 +2564,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "BNU GPA Calculator & CGPA Calculator",
     metaDescriptions: [
       "Free BNU Lahore GPA and CGPA calculator: A 4.00, A- 3.67, B+ 3.33, D 1.00. Relative grading, minimum CGPA 2.00, Dean's Honor List 3.50 and gold medal rules.",
+      "Free BNU Lahore GPA and CGPA calculator: A 4.00, A- 3.67, B+ 3.33, D 1.00. Relative grading, minimum CGPA 2.00, Dean's Honor List 3.50 and gold.",
       "Free BNU Lahore GPA and CGPA calculator: A = 4.00, A- = 3.67, D = 1.00.",
       "Free BNU GPA calculator and CGPA calculator.",
     ],
@@ -2591,6 +2618,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "AUP GPA Calculator & CGPA Calculator (Peshawar)",
     metaDescriptions: [
       "Free AUP Peshawar GPA and CGPA calculator with the official marks table: 90+ = A+ 4.00, 80-89 = A 3.67, 50-55 = C 2.00. Pass mark 50%, promotion and gold medal rules.",
+      "Free AUP Peshawar GPA and CGPA calculator with the official marks table: 90+ = A+ 4.00, 80-89 = A 3.67, 50-55 = C 2.00.",
       "Free AUP Peshawar GPA and CGPA calculator with the official marks table (90+ = 4.00).",
       "Free AUP GPA calculator and CGPA calculator.",
     ],
@@ -2644,6 +2672,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "CUST GPA Calculator & CGPA Calculator (Islamabad)",
     metaDescriptions: [
       "Free CUST Islamabad GPA and CGPA calculator: A 4.00, A- 3.67, B+ 3.33, D 1.00. Relative grading, warning below 2.00, 6-course improvement limit and medal rules.",
+      "Free CUST Islamabad GPA and CGPA calculator: A 4.00, A- 3.67, B+ 3.33, D 1.00. Relative grading, warning below 2.00, 6-course improvement limit.",
       "Free CUST Islamabad GPA and CGPA calculator: A = 4.00, D = 1.00, relative grading.",
       "Free CUST GPA calculator and CGPA calculator.",
     ],
@@ -2697,6 +2726,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
     metaTitle: "Islamia College Peshawar GPA & CGPA Calculator",
     metaDescriptions: [
       "Free Islamia College Peshawar GPA and CGPA calculator with ICP's per-mark scale: 85+ = 4.0, 80 = 3.5, 70 = 2.8, 50 = 1.7. Pass mark 50, minimum CGPA 2.00, probation rules.",
+      "Free Islamia College Peshawar GPA and CGPA calculator with ICP's per-mark scale: 85+ = 4.0, 80 = 3.5, 70 = 2.8, 50 = 1.7.",
       "Free Islamia College Peshawar GPA and CGPA calculator with ICP's per-mark scale (85+ = 4.0, 50 = 1.7).",
       "Free Islamia College Peshawar GPA calculator and CGPA calculator.",
     ],
