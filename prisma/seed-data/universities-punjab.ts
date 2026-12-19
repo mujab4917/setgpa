@@ -159,7 +159,18 @@ export const punjabUniversities: SeedUniversity[] = [
     slug: "gcu-faisalabad",
     campus: "Allama Iqbal Road Campus",
     website: "https://gcuf.edu.pk",
-    scale: "simple",
+    // GCUF Semester Rules for Undergraduate Programs 2025, section 17.5: bands with points that rise with marks
+    // (A 4, B 3-3.99, C 2-2.99, D 1-1.99 for BS and Master). Rows below are the band floors.
+    customGrades: [
+      { grade: "A", gradePoint: 4.0, minPercentage: 80, maxPercentage: 100 },
+      { grade: "B", gradePoint: 3.0, minPercentage: 65, maxPercentage: 80 },
+      { grade: "C", gradePoint: 2.0, minPercentage: 50, maxPercentage: 65 },
+      { grade: "D", gradePoint: 1.0, minPercentage: 40, maxPercentage: 50 },
+      { grade: "F", gradePoint: 0.0, minPercentage: 0, maxPercentage: 40 },
+    ],
+    verified: true,
+    sourceNote:
+      "GCUF Semester Rules for Undergraduate Programs 2025 (Directorate of Undergraduate Studies), section 17.5. The handbook gives marks bands; the calculator uses each band's lowest point value.",
     established: 1897,
     sector: "Public",
     type: "General",
@@ -289,7 +300,17 @@ export const punjabUniversities: SeedUniversity[] = [
     slug: "bahauddin-zakariya-university",
     campus: "Bosan Road Campus",
     website: "https://www.bzu.edu.pk",
-    scale: "simple",
+    // BZU Ready Reckoner (IMS Students Handbook 2023-24, section 6): A 80+ = 4.0, B 65-79 = 3.0 to 3.9, C 50-64 = 2.0 to 2.9.
+    // Rows below are band floors; pass mark is 50%. Other departments may differ.
+    customGrades: [
+      { grade: "A", gradePoint: 4.0, minPercentage: 80, maxPercentage: 100 },
+      { grade: "B", gradePoint: 3.0, minPercentage: 65, maxPercentage: 80 },
+      { grade: "C", gradePoint: 2.0, minPercentage: 50, maxPercentage: 65 },
+      { grade: "F", gradePoint: 0.0, minPercentage: 0, maxPercentage: 50 },
+    ],
+    verified: true,
+    sourceNote:
+      "The BZU Ready Reckoner in the BZU Institute of Management Sciences Students Handbook 2023-24 (section 6). Other BZU departments may apply their own scheme, and the calculator uses each band's lowest point value.",
     established: 1975,
     sector: "Public",
     type: "General",
@@ -459,7 +480,21 @@ export const punjabUniversities: SeedUniversity[] = [
     slug: "uol-gujrat",
     campus: "Gujrat Campus",
     website: null,
-    scale: "thirds",
+    // Follows the UOL Student Handbook grading policy (virtual.uol.edu.pk, Feb 2026). No separate Gujrat table is published.
+    customGrades: [
+      { grade: "A", gradePoint: 4.0, minPercentage: 85, maxPercentage: 100 },
+      { grade: "A-", gradePoint: 3.75, minPercentage: 80, maxPercentage: 85 },
+      { grade: "B+", gradePoint: 3.5, minPercentage: 75, maxPercentage: 80 },
+      { grade: "B", gradePoint: 3.0, minPercentage: 70, maxPercentage: 75 },
+      { grade: "C+", gradePoint: 2.5, minPercentage: 65, maxPercentage: 70 },
+      { grade: "C", gradePoint: 2.0, minPercentage: 60, maxPercentage: 65 },
+      { grade: "D+", gradePoint: 1.5, minPercentage: 55, maxPercentage: 60 },
+      { grade: "D", gradePoint: 1.0, minPercentage: 50, maxPercentage: 55 },
+      { grade: "F", gradePoint: 0.0, minPercentage: 0, maxPercentage: 50 },
+    ],
+    verified: true,
+    sourceNote:
+      "The University of Lahore Student Handbook (Semester Rules and Regulations, Feb 2026). The handbook does not publish a separate Gujrat table, so this applies the university-wide table to the Gujrat campus.",
     established: 2010,
     sector: "Private",
     type: "General",
@@ -467,7 +502,7 @@ export const punjabUniversities: SeedUniversity[] = [
     summary:
       "Private university campus with business, computing and allied health programmes.",
     detail:
-      "The University of Lahore's Gujrat campus brings the university's business, computing, allied health and social sciences programmes to the Gujrat district, following the same central grading rules as the main Lahore campus.",
+      "The University of Lahore's Gujrat campus brings the university's business, computing, allied health and social sciences programmes to the Gujrat district, following the grading policy in the University of Lahore Student Handbook.",
   },
 
   // ------------------------------ GUJRANWALA -----------------------------
@@ -595,14 +630,14 @@ export const punjabUniversities: SeedUniversity[] = [
     campus: "Sialkot Sub-Campus",
     website: null,
     scale: "simple",
-    established: 2008,
-    sector: "Public",
+    established: 2013,
+    sector: "Private",
     type: "General",
-    notableFor: "Public higher education for the Sialkot district.",
+    notableFor: "A University of Gujrat sub-campus in Sialkot that later became the University of Sialkot.",
     summary:
       "Sub-campus of the University of Gujrat with business, computing and sciences programmes.",
     detail:
-      "The University of Gujrat's Sialkot sub-campus brings public sector higher education to the Sialkot district, with programmes in business, computing, sciences and social sciences under the parent university's rules.",
+      "The University of Gujrat opened its Sialkot sub-campus in 2013 under a public-private partnership, and the Higher Education Commission approved UOG's Sialkot and Lahore sub-campuses in 2016 for computing, management and social sciences. In 2018 the Sialkot operation was chartered as the University of Sialkot.",
   },
   {
     citySlug: "sialkot",

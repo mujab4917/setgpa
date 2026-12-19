@@ -54,7 +54,7 @@ describe("priority page wording (data/focus-pages.ts)", () => {
   it("only uses example grades that the university's table can contain", () => {
     for (const focus of Object.values(universityFocus)) {
       for (const course of focus.exampleCourses) {
-        expect(course.grade).toMatch(/^[A-F][+-]?$/);
+        expect(course.grade).toMatch(/^([A-F][+-]?|\d{2}\+|\d{2}-\d{2})$/);
         expect(course.creditHours).toBeGreaterThan(0);
       }
     }

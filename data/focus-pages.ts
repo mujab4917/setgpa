@@ -654,6 +654,1005 @@ export const universityFocus: Record<string, UniversityFocus> = {
     ],
   },
 
+  // GCUF: official "Semester Rules for Undergraduate Programs" (Fall 2025-26), read December 2026.
+  "faisalabad/gcu-faisalabad": {
+    h1: "GCUF GPA Calculator & CGPA Calculator (GC University Faisalabad)",
+    heroDescription:
+      "Free GCUF GPA calculator and CGPA calculator. GCUF grades A to F by marks band, so see the marks table, pass mark, repeat and probation rules below.",
+    metaTitle: "GCUF GPA Calculator & CGPA Calculator (Marks Table)",
+    metaDescriptions: [
+      "Free GCUF GPA and CGPA calculator. GCUF grades: A is 80% and above (4.0), B 65 to 79, C 50 to 64, D 40 to 49. Pass mark, repeat and probation rules.",
+      "Free GCUF GPA and CGPA calculator with the GCUF marks bands (A 80%+, B 65 to 79, C 50 to 64, D 40 to 49) and pass mark.",
+      "Free GCUF GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 2, grade: "A" },
+      { creditHours: 1, grade: "C" },
+    ],
+    secondSemester: { gpa: 3.1, creditHours: 16 },
+    sections: [
+      {
+        id: "gcuf-grade-bands",
+        heading: "GCUF grades and marks",
+        paragraphs: [
+          "GCUF's undergraduate semester rules grade each course in bands rather than with plus and minus letters: A is 80% and above, B is 65 to 79.99, C is 50 to 64.99, D is 40 to 49.99 and F is below 40. Grade points run from 4.0 for an A down through each band: B is 3 to 3.99, C is 2 to 2.99 and D is 1 to 1.99.",
+          "The calculator above works from the lowest point value of each band (A 4.0, B 3.0, C 2.0, D 1.0), so a result with marks above the band floor can be slightly higher on your result card. Marks are rounded up to the next whole number, so 52.1 counts as 53. A D grade is a pass only in BS and Master programmes.",
+        ],
+        table: {
+          caption: "GCUF marks bands and grade points",
+          head: ["Marks", "Grade", "Grade points"],
+          rows: [["80% and above", "A", "4.0"], ["65% to 79.99%", "B", "3.0 to 3.99"], ["50% to 64.99%", "C", "2.0 to 2.99"], ["40% to 49.99%", "D (BS and Master only)", "1.0 to 1.99"], ["Below 40%", "F", "0"]],
+        },
+        source: { label: "GCUF Semester Rules for Undergraduate Programs 2025 (Directorate of Undergraduate Studies), section 17.5, checked December 2026", href: "https://gcuf23f96798a0.blob.core.windows.net/blobgcuf23f96798a0/2026/06/final-semester-rules.pdf" },
+      },
+      {
+        id: "gcuf-rules",
+        heading: "GCUF pass mark, repeat and probation rules",
+        paragraphs: [
+          "The pass mark is 40% in each course, and theory and practical parts must each be passed. Engineering and Pharmacy programmes need 50%. A failed course must be repeated, and a course graded below C may be repeated to improve the grade. Both grades stay on the transcript, but only the better grade counts in the CGPA. You can take a course at most three times.",
+          "After the first academic year your CGPA must be at least 1.70. A CGPA from 1.70 to under 2.00 means you are promoted on probation, and below 1.70 means you are dropped. You need a CGPA of at least 2.00 to complete the programme. A CGPA of 4.0 places you on the Honors List, and merit positions are decided by CGPA to four decimals.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "GCUF Semester Rules for Undergraduate Programs 2025, sections 14, 16 and 17, checked December 2026", href: "https://gcuf23f96798a0.blob.core.windows.net/blobgcuf23f96798a0/2026/06/final-semester-rules.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "What is the pass mark at GCUF?", answer: "40% in each course for most programmes, and 50% for Engineering and Pharmacy. A D grade (40 to 49.99%) is a pass in BS and Master programmes." },
+      { question: "What is the minimum CGPA at GCUF?", answer: "You need a CGPA of at least 1.70 after the first academic year (1.70 to under 2.00 means probation) and at least 2.00 to complete the programme." },
+      { question: "Does GCUF count the better grade when you repeat a course?", answer: "Yes. Both grades stay on the transcript but only the better one counts in the CGPA. A course can be taken at most three times." },
+      { question: "Does GCUF have plus and minus grades?", answer: "The undergraduate rules use bands A, B, C, D and F with grade points that rise with your marks inside each band, not A- or B+." },
+    ],
+  },
+
+  // AIOU: official BS (ODL) prospectuses Autumn 2026 and Autumn 2023, read December 2026.
+  "islamabad/aiou": {
+    h1: "AIOU GPA Calculator & CGPA Calculator (Allama Iqbal Open University)",
+    heroDescription:
+      "Free AIOU GPA calculator and CGPA calculator. AIOU grades A, B, C and F by marks, with assignments 20%, quiz 30% and the final exam 50% for BS programmes.",
+    metaTitle: "AIOU GPA Calculator & CGPA Calculator (BS Grading)",
+    metaDescriptions: [
+      "Free AIOU GPA and CGPA calculator. BS (ODL) grading: A is 80% and above (4.0), B 65 to 79 (3.0), C 50 to 64 (2.0). Pass mark and weightage explained.",
+      "Free AIOU GPA and CGPA calculator with the BS (ODL) marks scale (A 80%+, B 65 to 79, C 50 to 64) and pass marks.",
+      "Free AIOU GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 3, grade: "C" },
+    ],
+    secondSemester: { gpa: 3.0, creditHours: 15 },
+    sections: [
+      {
+        id: "aiou-grade-scale",
+        heading: "AIOU GPA scale for BS (ODL) programmes",
+        paragraphs: [
+          "For students enrolled under the GPA and CGPA scheme, the AIOU BS prospectus grades 80% to 100% as A (4), 65% to 79% as B (3), 50% to 64% as C (2) and below 50% as F (0). There are no plus or minus grades.",
+          "Between 50% and 79% the prospectus converts each mark to a point value, rising about 0.067 per mark. The calculator above uses the band values (A 4.0, B 3.0, C 2.0), so use the table below if you want the exact figure for your marks. Students enrolled under the older grading scheme see letters only (A+ 80%+, A 70 to 79, B 60 to 69, C 50 to 59, D 40 to 49) with no grade points.",
+        ],
+        table: {
+          caption: "AIOU BS (ODL) marks and GPA points",
+          head: ["Marks", "GPA points"],
+          rows: [["50", "2.00"], ["55", "2.34"], ["60", "2.67"], ["65", "3.01"], ["70", "3.34"], ["75", "3.68"], ["80 to 100", "4.00"]],
+        },
+        source: { label: "AIOU BS (ODL) Prospectus, Autumn 2026, pages vi to vii and x to xi (online.aiou.edu.pk), checked December 2026", href: "https://online.aiou.edu.pk/live_site/admission/Prospectus/Autumn_2026/BS%20ODL%20Final%20Prospectus%20(20082026).pdf" },
+      },
+      {
+        id: "aiou-pass-marks",
+        heading: "AIOU weightage, pass mark and re-sit rules",
+        paragraphs: [
+          "For BS, B.Ed and PGD courses from Spring 2023 onwards, assignments count for 20%, the quiz for 30% and the final exam for 50%. You pass with 50% overall, and the final exam needs at least 40%. For Autumn 2021 and 2022 the final-exam minimum was 50%. Teaching practice, research or capstone and long-term internship courses use their own formulas.",
+          "Reappearing is offered only if you scored under 40 marks in the final exam, in the following consecutive semesters, and you must re-register for the failed course. If you scored 40 in the final exam but are below 50% overall, you fail and must re-register or re-admit. A BS runs a minimum of 8 semesters and a maximum of 8 years.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "AIOU BS (ODL) Prospectus, Autumn 2026 and Autumn 2023 (aiou.edu.pk), checked December 2026. Postgraduate programmes may differ.", href: "https://www.aiou.edu.pk/sites/default/files/2023-09/BS_ODL_Autumn23.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "What is the pass mark at AIOU?", answer: "For BS programmes from Spring 2023, you need 50% overall and at least 40% in the final exam. Check your own prospectus for diploma, certificate and postgraduate programmes, which can differ." },
+      { question: "How is the AIOU assignment and exam weightage split?", answer: "20% assignments, 30% quiz and 50% final exam for BS, B.Ed and PGD courses from Spring 2023." },
+      { question: "How many grade points is 70% at AIOU?", answer: "About 3.34 on the BS (ODL) conversion, where 50 marks is 2.00 and 80 marks and above is 4.00." },
+      { question: "Does AIOU have A- or B+ grades?", answer: "No. The BS (ODL) GPA scheme uses A, B, C and F only. Older students may be on a letter grading scheme with A+, A, B, C and D and no grade points." },
+    ],
+  },
+
+  // Swat: Semester Regulations for Undergraduate Degree Programs (Fall 2024 onwards), notified 19 March 2025.
+  "swat/university-of-swat": {
+    h1: "University of Swat GPA Calculator & CGPA Calculator",
+    heroDescription:
+      "Free University of Swat GPA calculator and CGPA calculator. Swat converts each mark to a grade point on a scale of 1 to 4, so see the marks table and rules below.",
+    metaTitle: "University of Swat GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free University of Swat GPA and CGPA calculator. 85+ is 4.0, 72 is 3.0, 60 is 2.0, 50 is 1.0. Marks table, pass mark, repeat and probation rules.",
+      "Free University of Swat GPA and CGPA calculator with the official marks table (85+ = 4.0, 72 = 3.0, 60 = 2.0, 50 = 1.0).",
+      "Free University of Swat GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 2, grade: "C" },
+      { creditHours: 1, grade: "A" },
+    ],
+    secondSemester: { gpa: 3.2, creditHours: 16 },
+    sections: [
+      {
+        id: "swat-marks-table",
+        heading: "University of Swat marks to grade points",
+        paragraphs: [
+          "The University of Swat does not use plus and minus letters. Section 27 of its undergraduate semester regulations gives a grade point for each whole mark on a scale of 1 to 4: 85 and above is 4.0 (A), 72 to 84 is B (Very Good, 3.0 to 3.9), 60 to 71 is C (Good, 2.0 to 2.9), 50 to 59 is D (Fair, 1.0 to 1.9) and below 50 is F. Fractions are rounded to the nearest whole mark, so 49.5 counts as 50.",
+          "The calculator above works from letter bands, so it uses the lowest point value of each band (A 4.0, B 3.0, C 2.0, D 1.0). If your marks are higher inside a band, use the table below for the exact figure.",
+        ],
+        table: {
+          caption: "University of Swat marks and grade points",
+          head: ["Marks", "Grade points"],
+          rows: [["85 and above", "4.0"], ["84", "3.9"], ["82", "3.7"], ["80", "3.5"], ["78 to 79", "3.4"], ["76 to 77", "3.3"], ["74 to 75", "3.2"], ["73", "3.1"], ["72", "3.0"], ["71", "2.9"], ["60", "2.0"], ["59", "1.9"], ["50", "1.0"], ["Below 50", "0"]],
+        },
+        source: { label: "University of Swat Semester Regulations for Undergraduate Degree Programs (Fall 2024 onwards), section 27, approved by the 61st Syndicate on 28 Feb 2025, checked December 2026", href: "https://uswat.edu.pk/wp-content/uploads/2024/12/Semester-System-Regulations-for-Undergraduate-Degree-Program-Fall-2024-Onwards-Final-Version-1.pdf" },
+      },
+      {
+        id: "swat-rules",
+        heading: "University of Swat GPA formula, repeat and probation rules",
+        paragraphs: [
+          "GPA is the total of grade point times credit hours divided by the total credit hours, rounded to two decimals, and CGPA is the same average over all courses of all semesters (one decimal for the final semester). Withdrawn courses are not counted. Below 50% in a course is a fail.",
+          "A failed course must be re-registered, and the new grade replaces the old one. You can also improve a grade in at most 6 courses of a four-year degree, with one attempt per course, and an improvement attempt makes you ineligible for a gold medal or merit certificate. If your CGPA falls below 2.0 you go on probation, and you need a CGPA of at least 2.0 to graduate. The gold medal needs the programme's highest CGPA with at least 3.0 in the first attempt.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "University of Swat Semester Regulations for Undergraduate Degree Programs (Fall 2024 onwards), sections 13, 14, 17, 19 and 29, checked December 2026", href: "https://uswat.edu.pk/wp-content/uploads/2025/03/University-of-Swat-Semester-Regulations-For-Undergraduate.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "How many grade points is 80 marks at the University of Swat?", answer: "80 marks is 3.5 grade points. 85 and above is 4.0, 72 is 3.0, 60 is 2.0 and 50 is 1.0." },
+      { question: "What is the pass mark at the University of Swat?", answer: "50%. Below 50% in a course is an F." },
+      { question: "What CGPA do you need to graduate from the University of Swat?", answer: "A CGPA of at least 2.0 out of 4.0. Below 2.0 puts you on probation." },
+      { question: "What happens when you repeat a course at the University of Swat?", answer: "A repeated failed course gets a new grade that replaces the old one. Improvement attempts are limited to 6 courses in a four-year degree and the old grade stays if you do not improve." },
+    ],
+  },
+
+  // UOL Gujrat: follows the UOL Student Handbook policy (no separate Gujrat table published).
+  "gujrat/uol-gujrat": {
+    h1: "UOL Gujrat GPA Calculator & CGPA Calculator (University of Lahore Gujrat Campus)",
+    heroDescription:
+      "Free UOL Gujrat GPA calculator and CGPA calculator using the University of Lahore grading policy, with the marks table, repeat and probation rules below.",
+    metaTitle: "UOL Gujrat GPA Calculator & CGPA Calculator (Marks Table)",
+    metaDescriptions: [
+      "Free UOL Gujrat GPA and CGPA calculator using the University of Lahore policy: 85%+ is A (4.0), 80 to 84 is A- (3.75), 50 is D (1.0). Repeat and probation rules.",
+      "Free UOL Gujrat GPA and CGPA calculator with the University of Lahore marks table (85%+ = 4.0, 50% = 1.0).",
+      "Free UOL Gujrat GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 2, grade: "A-" },
+      { creditHours: 1, grade: "C+" },
+    ],
+    secondSemester: { gpa: 3.2, creditHours: 16 },
+    sections: [
+      {
+        id: "uol-gujrat-marks-table",
+        heading: "University of Lahore marks and grade points",
+        paragraphs: [
+          "The University of Lahore publishes one grading policy for its semester system in the UOL Student Handbook: 85% and above is an A worth 4.00 and 50% is a D worth 1.00, with plus and minus grades in between. The Gujrat campus is part of the University of Lahore and this page uses that table. The handbook does not publish a separate Gujrat table, so confirm with your department if your result card differs.",
+        ],
+        table: {
+          caption: "University of Lahore marks and grade points",
+          head: ["Marks", "Grade", "Grade points"],
+          rows: [["85 and above", "A", "4.00"], ["80 to 84", "A-", "3.75"], ["75 to 79", "B+", "3.50"], ["70 to 74", "B", "3.00"], ["65 to 69", "C+", "2.50"], ["60 to 64", "C", "2.00"], ["55 to 59", "D+", "1.50"], ["50 to 54", "D", "1.00"], ["Below 50", "F", "0.00"]],
+        },
+        source: { label: "University of Lahore Student Handbook, Semester Rules and Regulations, pages 9 to 12 (virtual.uol.edu.pk, Feb 2026), checked December 2026", href: "https://virtual.uol.edu.pk/sites/default/files/2026-02/Student_Handbook.pdf" },
+      },
+      {
+        id: "uol-gujrat-rules",
+        heading: "UOL repeat, probation and graduation rules",
+        paragraphs: [
+          "SGPA is the sum of credit hours times grade points divided by the semester's credit hours, and CGPA applies the same formula across all semesters. An F must be repeated and stays on the transcript. An undergraduate may repeat a course graded below C and only the better grade counts in the CGPA, with fewer than 6 repeats in an eight-semester degree.",
+          "Undergraduates are on probation when their CGPA is below 2.0, and a BS needs a CGPA of at least 2.00 to graduate. There are no supplementary exams in the semester system, an incomplete (I) lasts one semester and becomes an F if unresolved, and medals and positions go to students who passed courses on the first attempt.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "University of Lahore Student Handbook, sections 8, 10, 12, 13 and 17, checked December 2026", href: "https://virtual.uol.edu.pk/sites/default/files/2026-02/Student_Handbook.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "Does UOL Gujrat use the same grading as the University of Lahore?", answer: "This page uses the University of Lahore grading policy from the UOL Student Handbook. The handbook does not publish a separate Gujrat table, so check with your department if your result differs." },
+      { question: "What is the pass mark at UOL Gujrat?", answer: "50%. Marks from 50 to 54 earn a D (1.00) and below 50 is an F." },
+      { question: "What CGPA do you need to graduate from UOL?", answer: "At least 2.00 for BS programmes. An undergraduate CGPA below 2.0 means probation." },
+    ],
+  },
+
+  // Riphah: rules below come from a secondary summary of Riphah's rules; no official document was readable.
+  "rawalpindi/riphah-rawalpindi": {
+    h1: "Riphah GPA Calculator & CGPA Calculator (Riphah International University)",
+    heroDescription:
+      "Free Riphah GPA calculator and CGPA calculator for the Rawalpindi campuses. Check the grade table, repeat and probation rules reported for Riphah below.",
+    metaTitle: "Riphah GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free Riphah GPA and CGPA calculator for Riphah International University Rawalpindi. Reported rules: repeat, probation below 2.0 CGPA and graduation at 2.0.",
+      "Free Riphah GPA and CGPA calculator with reported repeat, probation and graduation rules.",
+      "Free Riphah GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 2, grade: "A-" },
+      { creditHours: 1, grade: "C+" },
+    ],
+    secondSemester: { gpa: 3.2, creditHours: 16 },
+    sections: [
+      {
+        id: "riphah-rules",
+        heading: "Riphah rules reported for undergraduates",
+        paragraphs: [
+          "Riphah's published rules are hard to find online, so treat this section as a guide and confirm it against your current prospectus or student handbook. A summary of Riphah's rules and policies describes undergraduate grades in marks bands without plus and minus letters: 80% and above is 4.0, 70 to 79 is B, 60 to 69 is C, 50 to 59 is D and below 50 is F, with points rising by 0.1 for each extra mark inside the B, C and D bands. The calculator above uses a standard plus and minus table and has not been checked against Riphah's handbook, so your result card may differ.",
+          "The same summary says courses graded F or D must be repeated, the new grade counts in the SGPA and CGPA, and if the repeat grade is lower the old grade stands. Undergraduate probation applies when the CGPA is below 2.0, and the minimum CGPA to graduate is 2.0 (2.5 for graduate programmes). Medical and DPT programmes follow their own professional-exam rules.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "Summary of Riphah Rules & Policies (IIMCT, undated; not an official Riphah document). Confirm with your campus.", href: "https://www.iimct.org/?p=7532" },
+      },
+    ],
+    extraFaq: [
+      { question: "What CGPA do you need to graduate from Riphah?", answer: "Reported as 2.0 for undergraduate programmes. Confirm with your campus, since Riphah's own rules pages are not easy to find online." },
+      { question: "What happens if you get an F at Riphah?", answer: "Reported rules say failed courses must be repeated and the new grade counts in the CGPA. Confirm with your department." },
+      { question: "Is the Riphah GPA table on this page official?", answer: "No. It has not been checked against a Riphah handbook, and the page says so. Always confirm anything important with your department." },
+    ],
+  },
+
+  // NED: Revised Notification No. Acad/34(88)/4155 dated 13 Jan 2025 (Semester System Regulations, Programmes-2024).
+  "karachi/ned-university": {
+    h1: "NED GPA Calculator & CGPA Calculator (NED University Karachi)",
+    heroDescription:
+      "Free NED GPA calculator and CGPA calculator using the official NED marks table: A+ is 94 to 100, A is 85 to 93 and both are 4.0. Repeat, probation and merit rules are below.",
+    metaTitle: "NED GPA Calculator & CGPA Calculator (Marks Table)",
+    metaDescriptions: [
+      "Free NED GPA and CGPA calculator with the official NED marks table: A+ 94-100 and A 85-93 are 4.0, A- is 3.7. Repeat, probation and merit rules.",
+      "Free NED GPA and CGPA calculator with the official marks table (A+ 94-100, A 85-93, A- 80-84 = 3.7).",
+      "Free NED GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "A-" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 1, grade: "A+" },
+    ],
+    secondSemester: { gpa: 3.3, creditHours: 17 },
+    sections: [
+      {
+        id: "ned-marks-table",
+        heading: "NED marks and grade points",
+        paragraphs: [
+          "NED's semester regulations give a marks range for every grade. A+ (94 to 100) and A (85 to 93) are both worth 4.0, so there is no extra reward for an A+ in the GPA. D (50 to 53) is the lowest passing grade and anything below 50 is an F. GPA and CGPA are the sum of credit hours times grade points divided by the total credit hours. F courses stay in the total until they are replaced.",
+        ],
+        table: {
+          caption: "NED marks, grades and grade points",
+          head: ["Marks", "Grade", "Grade points"],
+          rows: [["94 to 100", "A+", "4.0"], ["85 to 93", "A", "4.0"], ["80 to 84", "A-", "3.7"], ["75 to 79", "B+", "3.4"], ["70 to 74", "B", "3.0"], ["67 to 69", "B-", "2.7"], ["64 to 66", "C+", "2.4"], ["60 to 63", "C", "2.0"], ["57 to 59", "C-", "1.7"], ["54 to 56", "D+", "1.4"], ["50 to 53", "D", "1.0"], ["Below 50", "F", "0.0"]],
+        },
+        source: { label: "NED Regulations for the Semester System (BE/BS/B.Arch), Revised Notification No. Acad/34(88)/4155, 13 Jan 2025, section 7.10, checked December 2026", href: "https://reg.neduet.edu.pk/sites/default/files/Registrar/Regulations/Revised_Notification-4155.pdf" },
+      },
+      {
+        id: "ned-rules",
+        heading: "NED repeat, probation and merit rules",
+        paragraphs: [
+          "You can repeat a failed course, or any course to improve your CGPA, and the better grade is the one considered. Improvement is allowed only until a provisional certificate or degree is issued, within two weeks of the result and within the seven-year limit. W and WU grades are not counted in the GPA.",
+          "If your CGPA is below 2.00 after the first-year fall semester you are on probation in the spring. If it is still below 2.00 afterwards you cannot register for the next semester until it reaches 2.00. To graduate you must pass all courses with a CGPA of at least 2.0.",
+          "Each discipline gives three merit positions by overall CGPA to three decimals, but only to students who passed every exam in one attempt and graduated with their batch. Ties are broken by the number of A+ grades. The Gold Medal goes to first position only.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "NED semester regulations, sections 6.3, 8.4, 11 and 12, and the NED Students' Hand Book 2026 (merit and gold medal), checked December 2026", href: "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "What marks is an A at NED?", answer: "85 to 93 is an A and 94 to 100 is an A+. Both are worth 4.0 grade points." },
+      { question: "What CGPA do you need to graduate from NED?", answer: "At least 2.0, with all prescribed courses passed." },
+      { question: "If you repeat a course at NED, which grade counts?", answer: "The better grade is considered for the GPA and CGPA. A failed course stays in the total until it is replaced." },
+      { question: "What is the lowest passing grade at NED?", answer: "D, which is 50 to 53 marks and 1.0 grade points. Below 50 marks is an F." },
+    ],
+  },
+
+  // AWKUM: Semester Rules and Regulations for Undergraduate Programs (students admitted Fall 2016 onwards).
+  "mardan/awkum-mardan": {
+    h1: "AWKUM GPA Calculator & CGPA Calculator (Abdul Wali Khan University Mardan)",
+    heroDescription:
+      "Free AWKUM GPA calculator and CGPA calculator. AWKUM converts every mark to a grade point: 50 marks is 2.00, 70 is 3.00 and 90 or more is 4.00.",
+    metaTitle: "AWKUM GPA Calculator & CGPA Calculator (Marks Table)",
+    metaDescriptions: [
+      "Free AWKUM GPA and CGPA calculator with the official marks table: 50 marks = 2.00, 60 = 2.50, 70 = 3.00, 80 = 3.50, 90+ = 4.00. Pass mark and probation rules.",
+      "Free AWKUM GPA and CGPA calculator with the official marks table (50 = 2.00, 70 = 3.00, 90+ = 4.00).",
+      "Free AWKUM GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "80-89" },
+      { creditHours: 3, grade: "70-79" },
+      { creditHours: 3, grade: "70-79" },
+      { creditHours: 2, grade: "60-69" },
+      { creditHours: 1, grade: "90+" },
+    ],
+    secondSemester: { gpa: 3.0, creditHours: 16 },
+    sections: [
+      {
+        id: "awkum-marks-table",
+        heading: "AWKUM marks to grade points",
+        paragraphs: [
+          "AWKUM does not use a letter table for grade points. Its undergraduate rules give a point value for every whole mark: below 50 is 0 (F), 50 is 2.00, and each mark above 50 adds 0.05 up to 89, with 90 to 100 worth 4.00. GPA is the sum of credit hours times grade points divided by the semester's credit hours, and CGPA uses the same formula across all semesters.",
+          "The calculator above uses mark bands (90+, 80-89, 70-79, 60-69, 50-59) at the lowest point value of each band, so your exact figure is slightly higher if your mark is above the band floor. Use the table below for exact points.",
+        ],
+        table: {
+          caption: "AWKUM marks and grade points",
+          head: ["Marks", "Grade points"],
+          rows: [["Below 50", "0 (F)"], ["50", "2.00"], ["55", "2.25"], ["60", "2.50"], ["65", "2.75"], ["70", "3.00"], ["75", "3.25"], ["80", "3.50"], ["85", "3.75"], ["89", "3.95"], ["90 to 100", "4.00"]],
+        },
+        source: { label: "AWKUM Semester Rules and Regulations for Undergraduate Programs, section 12 (students admitted Fall 2016 onwards), checked December 2026", href: "https://www.awkum.edu.pk/Downloads/Academics/UnderGrade-Semester-Rules.pdf" },
+      },
+      {
+        id: "awkum-rules",
+        heading: "AWKUM pass mark, repeat and probation rules",
+        paragraphs: [
+          "The pass mark is 50% in aggregate. Marks are split 20% for quizzes, attendance and assignments, 30% for the midterm and 50% for the final, and practicals must be passed separately. A course below 50% is repeated when it is next offered, and the new grade replaces the old one. You can also repeat a course to improve it if your marks were under 60%.",
+          "A Bachelor's degree needs a CGPA of at least 2.00. Probation I applies when your GPA or CGPA falls below 2.00 (GPA only in the first two semesters), probation II after two consecutive semesters below 2.00, and you are dropped after three. Gold, silver and bronze medals go to the top three by CGPA in a discipline, but only to students who never failed or repeated a course.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "AWKUM Semester Rules and Regulations for Undergraduate Programs, sections 11 to 16 and 22, checked December 2026", href: "https://www.awkum.edu.pk/Downloads/Academics/UnderGrade-Semester-Rules.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "How many grade points is 70 marks at AWKUM?", answer: "70 marks is 3.00 grade points. 50 is 2.00, 60 is 2.50, 80 is 3.50 and 90 or more is 4.00." },
+      { question: "What is the pass mark at AWKUM?", answer: "50% in aggregate. Below 50% you must repeat the course." },
+      { question: "What CGPA do you need to graduate from AWKUM?", answer: "At least 2.00. Below 2.00 means probation, and three consecutive semesters below 2.00 means being dropped." },
+      { question: "Does AWKUM use letter grades like A and B+?", answer: "The undergraduate rules give grade points per mark, not per letter band, so this calculator uses mark bands instead of letters." },
+    ],
+  },
+
+  // JSMU: MBBS Semester Rules 2018 (jsmu.edu.pk). No GPA scale published in the document.
+  "karachi/jsmu-karachi": {
+    h1: "JSMU GPA Calculator & CGPA Calculator (Jinnah Sindh Medical University)",
+    heroDescription:
+      "Free JSMU GPA calculator and CGPA calculator. JSMU has not published an official GPA scale, so check the MBBS pass-mark and attempt rules below before relying on a GPA.",
+    metaTitle: "JSMU GPA Calculator & CGPA Calculator (MBBS Rules)",
+    metaDescriptions: [
+      "Free JSMU GPA and CGPA calculator. JSMU MBBS is pass/fail at 50% in theory and practical with no GPA scale; see the pass mark, attempts and promotion rules.",
+      "Free JSMU GPA and CGPA calculator with the MBBS pass mark (50% theory and 50% practical) and attempt rules.",
+      "Free JSMU GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 2, grade: "A" },
+      { creditHours: 1, grade: "C" },
+    ],
+    secondSemester: { gpa: 3.2, creditHours: 16 },
+    sections: [
+      {
+        id: "jsmu-mbbs-rules",
+        heading: "JSMU MBBS pass marks, attempts and promotion",
+        paragraphs: [
+          "JSMU's MBBS semester rules (adopted 19 March 2018) describe a modular curriculum assessed by theory papers and practical OSPE or OSCE exams, with internal assessment worth 20% and the final university exam worth 80%. The document does not define a GPA or grade-point table, so the calculator on this page is a general tool and has not been checked against a JSMU GPA scale.",
+          "You need 50% in theory and 50% in practical, separately, in each subject, and no grace marks are allowed. You cannot be promoted until all modules of the earlier semesters are passed, and you need 75% attendance to sit an exam. A student who fails the first four semester exams in three chances, or does not use them, may not continue medical education in Pakistan.",
+          "Grading for nursing, physiotherapy, DPT, BDS and other allied health programmes is not covered by that document. Check the programme's own prospectus or your department.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "JSMU MBBS Semester Rules and Regulations 2018, adopted 19 March 2018 (jsmu.edu.pk), checked December 2026", href: "https://jsmu.edu.pk/assets/docs/MBBS%20Semester%20Rules%202018.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "What is the pass mark at JSMU?", answer: "For MBBS, 50% in theory and 50% in practical, separately, in each subject. No grace marks are allowed." },
+      { question: "Does JSMU use GPA?", answer: "The MBBS semester rules read for this page do not define a GPA scale. This calculator is a general tool and has not been checked against an official JSMU GPA table." },
+      { question: "How many chances do you get in the JSMU MBBS first professional?", answer: "Three chances for the first four semester exams. A student who fails them or does not use the chances may not continue medical education in Pakistan, according to the 2018 MBBS Semester Rules." },
+    ],
+  },
+
+  // UOG Sialkot: sourced facts about the sub-campus; no separate grading table is published.
+  "sialkot/uog-sialkot": {
+    h1: "UOG Sialkot GPA Calculator & CGPA Calculator (University of Gujrat Sialkot Campus)",
+    heroDescription:
+      "Free UOG Sialkot GPA calculator and CGPA calculator. The page explains what is known about the Sialkot sub-campus and where its rules come from.",
+    metaTitle: "UOG Sialkot GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free UOG Sialkot GPA and CGPA calculator. See how the University of Gujrat Sialkot sub-campus relates to the University of Sialkot and which grading rules to check.",
+      "Free UOG Sialkot GPA and CGPA calculator with notes on the sub-campus and its rules.",
+      "Free UOG Sialkot GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 2, grade: "A" },
+      { creditHours: 1, grade: "C" },
+    ],
+    secondSemester: { gpa: 3.2, creditHours: 16 },
+    sections: [
+      {
+        id: "uog-sialkot-background",
+        heading: "About the UOG Sialkot sub-campus",
+        paragraphs: [
+          "The University of Gujrat opened a Sialkot sub-campus in 2013 under a public-private partnership, and the Higher Education Commission issued a no-objection certificate for UOG's Sialkot and Lahore sub-campuses in 2016 covering computing, management and social sciences. In 2018 the Sialkot operation was chartered as the private University of Sialkot (University of Sialkot Act IX of 2018).",
+          "No separate grading table has been published for the sub-campus, so the table in the calculator above is a general four-point scale and has not been checked against a handbook. If you studied under the University of Gujrat, check the University of Gujrat semester rules and your own result card. If you study at the University of Sialkot, use its own page.",
+        ],
+        links: [
+          { label: "University of Sialkot page", href: "/universities/sialkot/university-of-sialkot" },
+          { label: "University of Gujrat page", href: "/universities/gujrat/university-of-gujrat" },
+        ],
+        source: { label: "Dawn, 19 Aug 2016: HEC approves UOG's Lahore and Sialkot campuses; University of Sialkot Act IX of 2018, checked December 2026", href: "https://www.dawn.com/news/1278553/hec-approves-uogs-lahore-sialkot-campuses" },
+      },
+    ],
+    extraFaq: [
+      { question: "Is UOG Sialkot the same as the University of Sialkot?", answer: "The University of Gujrat ran a Sialkot sub-campus from 2013 under a public-private partnership, and the University of Sialkot was chartered as a separate private university in 2018. Check which one issues your degree." },
+      { question: "Which grading rules does UOG Sialkot use?", answer: "No separate table has been published for the sub-campus. Check the University of Gujrat semester rules and your own result card." },
+    ],
+  },
+
+  // FAST Karachi: same central FAST-NUCES handbook as Lahore (no campus-specific grading tables in the handbook).
+  "karachi/fast-nuces-karachi": {
+    h1: "FAST NUCES GPA Calculator & CGPA Calculator (Karachi)",
+    heroDescription:
+      "Free FAST GPA calculator and CGPA calculator for FAST-NUCES Karachi. A+ and A are both 4.00, A- is 3.67 and a repeated course counts with its latest grade.",
+    metaTitle: "FAST Karachi GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free FAST NUCES Karachi GPA and CGPA calculator: A+ and A are 4.00, A- is 3.67. Includes the official repeat, warning and Dean's List rules.",
+      "Free FAST Karachi GPA and CGPA calculator: A+ and A = 4.00, A- = 3.67.",
+      "Free FAST Karachi GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "A-" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 1, grade: "A+" },
+    ],
+    secondSemester: { gpa: 3.4, creditHours: 17 },
+    sections: [
+      {
+        id: "fast-khi-grade-rules",
+        heading: "FAST grade points and rules from the 2026 handbook",
+        paragraphs: [
+          "FAST-NUCES publishes one undergraduate rulebook, issued centrally, and it has no separate grading table for the Karachi campus. The grade points below come from that handbook. FAST publishes grade points, not marks ranges, so this calculator takes your letter grade. SGPA is the sum of grade points times credit hours divided by the credits attempted in the semester, and CGPA is the same average across every course taken so far.",
+          "Only the most recent grade of a repeated course counts in the CGPA, even if it is lower than the earlier attempt. A student may repeat any course to improve the CGPA. If you take a different course in place of a failed one, both grades count.",
+        ],
+        table: {
+          caption: "FAST-NUCES grade points",
+          head: ["Grade", "Points"],
+          rows: [["A+ / A","4.00"],["A-","3.67"],["B+","3.33"],["B","3.00"],["B-","2.67"],["C+","2.33"],["C","2.00"],["C-","1.67"],["D+","1.33"],["D","1.00"],["F / FA","0.00"]],
+        },
+        source: { label: "FAST-NUCES Undergraduate Academic Rules and Regulations 2026 (nu.edu.pk), read December 2026", href: "https://nu.edu.pk/public/downloads/Academic_Rules_Handbook_2026.pdf" },
+      },
+      {
+        id: "fast-khi-cgpa-limits",
+        heading: "FAST CGPA limits and lists",
+        paragraphs: [
+          "A CGPA below 2.00 at the end of a semester gives an academic warning, and three consecutive semesters below 2.00 close the admission. The minimum CGPA to graduate is 2.00.",
+          "The Dean's List needs a semester GPA of 3.50 to 3.99 on the regular course load. The Rector's List needs a 4.00 SGPA with at least 30 credit hours. Graduation honours are by CGPA: 3.90 or more is Summa cum laude, 3.75 to 3.89 Magna cum laude and 3.60 to 3.74 Cum laude.",
+        ],
+        links: [
+          { label: "Check what GPA you need", href: "/target-gpa-calculator" },
+          { label: "FAST Lahore page", href: "/universities/lahore/fast-nuces" },
+        ],
+        source: { label: "FAST-NUCES Undergraduate Academic Rules and Regulations 2026 (nu.edu.pk), read December 2026", href: "https://nu.edu.pk/public/downloads/Academic_Rules_Handbook_2026.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "Does FAST Karachi use the same grading as FAST Lahore?", answer: "Yes. FAST-NUCES issues one undergraduate academic rules handbook centrally, and it does not list different grade points for different campuses." },
+      { question: "Is A+ worth more than A at FAST?", answer: "No. A+ and A are both 4.00. A- is 3.67 and B+ is 3.33." },
+      { question: "If I repeat a course at FAST, which grade counts in my CGPA?", answer: "Only the most recent grade, even if it is lower than your earlier attempt." },
+    ],
+  },
+
+  // BZU: per-mark lookup labelled "Bahauddin Zakariya University Multan - Ready Reckoner" in the IMS Students Handbook 2023-24.
+  "multan/bahauddin-zakariya-university": {
+    h1: "BZU GPA Calculator & CGPA Calculator (Bahauddin Zakariya University Multan)",
+    heroDescription:
+      "Free BZU GPA calculator and CGPA calculator. BZU's ready reckoner converts marks to grade points: 50 marks is 2.0, 65 is 3.0 and 80 or more is 4.0.",
+    metaTitle: "BZU GPA Calculator & CGPA Calculator (Marks Table)",
+    metaDescriptions: [
+      "Free BZU GPA and CGPA calculator with the BZU marks table: 50 marks = 2.0, 65 = 3.0, 80+ = 4.0. Pass mark 50%, with CGPA rules for graduation.",
+      "Free BZU GPA and CGPA calculator with the marks table (50 = 2.0, 65 = 3.0, 80+ = 4.0).",
+      "Free BZU GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 2, grade: "C" },
+      { creditHours: 1, grade: "A" },
+    ],
+    secondSemester: { gpa: 3.1, creditHours: 16 },
+    sections: [
+      {
+        id: "bzu-marks-table",
+        heading: "BZU marks to grade points",
+        paragraphs: [
+          "The BZU ready reckoner has three letters: A for 80 and above (4.0), B for 65 to 79 and C for 50 to 64. Grade points are not flat inside a band. They rise with your marks: 50 is 2.0, 65 is 3.0 and 80 or more is 4.0, with a near-straight line in between. The passing mark for each undergraduate course is 50%.",
+          "The calculator above works from the band floors (A 4.0, B 3.0, C 2.0), so use the table below for exact points. The table was found in the BZU Institute of Management Sciences students handbook, headed Bahauddin Zakariya University Multan, and other departments may apply their own scheme, so check your result card.",
+        ],
+        table: {
+          caption: "BZU marks and grade points",
+          head: ["Marks", "Grade points"],
+          rows: [["50", "2.0"], ["55", "2.3"], ["60", "2.7"], ["65", "3.0"], ["70", "3.3"], ["75", "3.7"], ["79", "3.9"], ["80 and above", "4.0"], ["Below 50", "Fail"]],
+        },
+        source: { label: "BZU Institute of Management Sciences Students Handbook 2023-24, section 6 Grading Scheme (BZU Ready Reckoner), checked December 2026", href: "https://bzu.edu.pk/assets/imsdocs/IMS-Students-Handbook-2023-2024.pdf" },
+      },
+      {
+        id: "bzu-cgpa-rules",
+        heading: "BZU CGPA requirement for graduation",
+        paragraphs: [
+          "The BZU Prospectus 2025 states a minimum CGPA of 2.20 out of 4.0 at the end of the final semester for programmes such as BBA, BS FinTech and Supply Chain Management, along with at least 2.0 in each semester. Requirements differ by programme, and one departmental scheme of study lists 2.0, so confirm with your department.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "BZU Prospectus 2025 (programme entries), checked December 2026", href: "https://bzu.edu.pk/assets/pdf/prospectus_2025.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "How many grade points is 70 marks at BZU?", answer: "About 3.3 on the BZU ready reckoner. 50 marks is 2.0, 65 is 3.0 and 80 or more is 4.0." },
+      { question: "What is the pass mark at BZU?", answer: "50% for each undergraduate course." },
+      { question: "What CGPA do you need to graduate from BZU?", answer: "Several programmes in the BZU Prospectus 2025 require a CGPA of at least 2.20 at the end of the final semester. It differs by programme, so confirm with your department." },
+    ],
+  },
+
+  // Ziauddin: Undergraduate Semester System Policy 2025 (ZU/SSP/005 Rev 5). Excludes MBBS and BDS.
+  "karachi/ziauddin-university": {
+    h1: "Ziauddin University GPA Calculator & CGPA Calculator",
+    heroDescription:
+      "Free Ziauddin University GPA calculator and CGPA calculator using the official marks table: 85+ is A (4.00), 50 to 53 is D (1.00). MBBS and BDS are not graded this way.",
+    metaTitle: "Ziauddin University GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free Ziauddin University GPA and CGPA calculator with the official marks table: 85+ = A 4.00, 80-84 = A- 3.66, 50-53 = D 1.00. Probation, repeat and Dean's List rules.",
+      "Free Ziauddin University GPA and CGPA calculator with the official marks table (85+ = 4.00, 50 = 1.00).",
+      "Free Ziauddin University GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "A-" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 1, grade: "A" },
+    ],
+    secondSemester: { gpa: 3.3, creditHours: 16 },
+    sections: [
+      {
+        id: "ziauddin-marks-table",
+        heading: "Ziauddin University grading system",
+        paragraphs: [
+          "Ziauddin's Undergraduate Semester System Policy 2025 gives a marks range for every grade. 85 and above is an A (4.00) and 50 to 53 is a D (1.00), the lowest pass. Below 50 is an F. Marks are rounded to the nearest whole number, so 60.5 counts as 61, and the GPA is rounded to two decimals.",
+          "GPA is the sum of grade point times credit hours divided by the semester's credit hours, and CGPA is the quality points of all courses divided by all credit hours. Grades I, W, X and S/US are not counted. This policy covers all undergraduate programmes except MBBS and BDS, so do not use this table for those degrees.",
+        ],
+        table: {
+          caption: "Ziauddin University marks, grades and grade points",
+          head: ["Marks", "Grade", "Grade points"],
+          rows: [["85 and above", "A", "4.00"], ["80 to 84", "A-", "3.66"], ["75 to 79", "B+", "3.33"], ["71 to 74", "B", "3.00"], ["68 to 70", "B-", "2.66"], ["64 to 67", "C+", "2.33"], ["61 to 63", "C", "2.00"], ["58 to 60", "C-", "1.66"], ["54 to 57", "D+", "1.30"], ["50 to 53", "D", "1.00"], ["Below 50", "F", "0"]],
+        },
+        source: { label: "Ziauddin University Undergraduate Semester System Policy 2025 (ZU/SSP/005, Revision 5), Table 7, checked December 2026", href: "https://zu.edu.pk/wp-content/uploads/2026/03/ZU_Undergraduate-Semester-System-Policy-2025.pdf" },
+      },
+      {
+        id: "ziauddin-rules",
+        heading: "Ziauddin probation, repeat and Dean's List rules",
+        paragraphs: [
+          "You can repeat a course graded C or below, and only the better grade counts in your CGPA. An F must be repeated. A semester GPA below 2.0 puts you on first probation, a second consecutive one on second probation, and another below 2.0 while on second probation means dismissal. You need a CGPA of at least 2.00 to graduate.",
+          "The Dean's Honor List needs a semester GPA of 3.75 or more on a full load, with every course taken for the first time and no F, W, I or X. The gold medal needs the batch's highest CGPA, at least 3.5, with no F or W ever and no improvement attempts. During summer or winter you can take up to 2 courses and 8 credit hours.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "Ziauddin University Undergraduate Semester System Policy 2025, sections 9, 12, 13, 19 and 28, checked December 2026", href: "https://zu.edu.pk/wp-content/uploads/2026/03/ZU_Undergraduate-Semester-System-Policy-2025.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "What is the grading system at Ziauddin University?", answer: "A is 85 and above (4.00), A- is 80 to 84 (3.66), B+ 75 to 79 (3.33), B 71 to 74 (3.00), B- 68 to 70 (2.66), C+ 64 to 67 (2.33), C 61 to 63 (2.00), C- 58 to 60 (1.66), D+ 54 to 57 (1.30), D 50 to 53 (1.00) and F below 50." },
+      { question: "What is the minimum CGPA to graduate from Ziauddin University?", answer: "2.00. A GPA below 2.0 in a semester means probation." },
+      { question: "Does the Ziauddin GPA table apply to MBBS and BDS?", answer: "No. The Undergraduate Semester System Policy 2025 excludes MBBS and BDS. Check your own programme's examination rules." },
+      { question: "What is the Dean's List GPA at Ziauddin University?", answer: "A semester GPA of 3.75 or higher on a full course load, with all courses taken for the first time and no F, W, I or X grades." },
+    ],
+  },
+
+  // SAU Tandojam: Rules and Regulations Governing Graduate Program Under Semester System (2018-19 onwards).
+  "hyderabad/sindh-agriculture-university": {
+    h1: "SAU Tandojam GPA Calculator & CGPA Calculator (Sindh Agriculture University)",
+    heroDescription:
+      "Free SAU GPA calculator and CGPA calculator using the official marks table: 80 and above is A (4.00), 40 to 42 is D (1.00). Pass mark, repeat and CGPA rules below.",
+    metaTitle: "SAU Tandojam GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free SAU Tandojam GPA and CGPA calculator with the official marks table: 80+ = A 4.00, 73-79 = A- 3.67, 40-42 = D 1.00. Pass mark, repeat and CGPA rules.",
+      "Free SAU Tandojam GPA and CGPA calculator with the official marks table (80+ = 4.00, 40 = 1.00).",
+      "Free SAU Tandojam GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "A-" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 2, grade: "B" },
+      { creditHours: 1, grade: "C" },
+    ],
+    secondSemester: { gpa: 3.2, creditHours: 17 },
+    sections: [
+      {
+        id: "sau-marks-table",
+        heading: "SAU Tandojam marks and grade points",
+        paragraphs: [
+          "SAU's semester regulations grade each course on a 4.00 scale with 11 grades, from A (80 marks and above) to D (40 to 42). There is no A+. Below 40 is an F. GPA is the sum of quality points divided by the sum of credit hours, and CGPA is the total quality points of the programme divided by its total credit hours.",
+        ],
+        table: {
+          caption: "SAU Tandojam marks, grades and grade points",
+          head: ["Marks", "Grade", "Grade points"],
+          rows: [["80 and above", "A", "4.00"], ["73 to 79", "A-", "3.67"], ["66 to 72", "B+", "3.33"], ["60 to 65", "B", "3.00"], ["56 to 59", "B-", "2.67"], ["53 to 55", "C+", "2.33"], ["50 to 52", "C", "2.00"], ["46 to 49", "C-", "1.67"], ["43 to 45", "D+", "1.33"], ["40 to 42", "D", "1.00"], ["Below 40", "F", "0.00"]],
+        },
+        source: { label: "SAU Rules and Regulations Governing Graduate Program Under Semester System (2018-19 onwards), checked December 2026", href: "https://sau.edu.pk/rules-and-regulations-governing-graduate-program-under-semester-system.php" },
+      },
+      {
+        id: "sau-rules",
+        heading: "SAU pass mark, repeat and promotion rules",
+        paragraphs: [
+          "The pass mark is 40 (grade D). A student who fails or gets a C or lower can repeat or improve the course in the next relevant session, and if the new grade is lower the previous grade is counted. Once you have passed and obtained the degree you cannot improve a course. You need a minimum CGPA of 2.00 with all courses passed to graduate.",
+          "Promotion needs a GPA of at least 1.75 in two consecutive semesters. Marks are split into attendance 10%, assignments 10%, mid-semester test 20% and the final exam 60%, and you need 75% average attendance to sit the final. An 8-semester programme runs 136 to 140 credit hours.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "SAU Rules and Regulations Governing Graduate Program Under Semester System, checked December 2026. The page covers graduate degree regulations; check your programme's prospectus for medals.", href: "https://sau.edu.pk/rules-and-regulations-governing-graduate-program-under-semester-system.php" },
+      },
+    ],
+    extraFaq: [
+      { question: "What is the pass mark at SAU Tandojam?", answer: "40 marks, which is a D worth 1.00. Below 40 is an F." },
+      { question: "What is the minimum CGPA to graduate from SAU Tandojam?", answer: "2.00 with all programme courses passed." },
+      { question: "How many grade points is 80 marks at SAU Tandojam?", answer: "80 and above is an A, worth 4.00 grade points. 73 to 79 is A- (3.67) and 66 to 72 is B+ (3.33)." },
+      { question: "Can you improve a grade at SAU Tandojam?", answer: "Yes, if you failed or got a C or lower, in the next relevant session. If the new grade is lower, the previous grade is counted." },
+    ],
+  },
+
+  // IBA Karachi: Grading Plan (effective Spring 2010), Examination Dept pages and Academic Policy Manual 2014-15.
+  "karachi/iba-karachi": {
+    h1: "IBA Karachi GPA Calculator & CGPA Calculator",
+    heroDescription:
+      "Free IBA Karachi GPA calculator and CGPA calculator using IBA's marks table: 93 to 100 is A (4.00), 60 to 63 is C- (1.67). Minimum CGPA, Dean's List and repeat rules below.",
+    metaTitle: "IBA Karachi GPA Calculator & CGPA Calculator (Marks Table)",
+    metaDescriptions: [
+      "Free IBA Karachi GPA and CGPA calculator with the IBA grading plan: 93+ = A 4.00, 87-92 = A- 3.67, below 60 = F. Minimum CGPA 2.20, Dean's List 3.5.",
+      "Free IBA Karachi GPA and CGPA calculator with the IBA marks table (93+ = 4.00, 87-92 = 3.67).",
+      "Free IBA Karachi GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "A-" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 3, grade: "B-" },
+    ],
+    secondSemester: { gpa: 3.3, creditHours: 18 },
+    sections: [
+      {
+        id: "iba-grading-plan",
+        heading: "IBA Karachi grading plan: marks to grade points",
+        paragraphs: [
+          "IBA's grading plan, in effect since Spring 2010, gives a marks range for each grade: A is 93 to 100 (4.00) and C- is 60 to 63 (1.67). Anything from 0 to 59 is an F, so the lowest passing grade is C- at 60. CGPA is the sum of credit hours times grade points divided by the sum of credit hours. F grades are counted, while W (withdrawn) and Incomplete are not.",
+        ],
+        table: {
+          caption: "IBA Karachi marks, grades and grade points",
+          head: ["Marks", "Grade", "Grade points"],
+          rows: [["93 to 100", "A", "4.00"], ["87 to 92", "A-", "3.67"], ["82 to 86", "B+", "3.33"], ["77 to 81", "B", "3.00"], ["72 to 76", "B-", "2.67"], ["68 to 71", "C+", "2.33"], ["64 to 67", "C", "2.00"], ["60 to 63", "C-", "1.67"], ["0 to 59", "F", "0.00"]],
+        },
+        source: { label: "IBA Karachi Grading Plan (effective Spring 2010), iba.edu.pk, checked December 2026", href: "https://iba.edu.pk/gradingplan.php" },
+      },
+      {
+        id: "iba-cgpa-rules",
+        heading: "IBA minimum CGPA, Dean's List and repeat rules",
+        paragraphs: [
+          "IBA's Examination Department states that a student must maintain a cumulative CGPA of at least 2.20. Under the Academic Policy Manual 2014-15, a CGPA from 2.0 to 2.2 brings a warning or probation letter, and a CGPA below 2.0 can lead to dismissal. These details are from the older manual, so confirm the current standing rules with IBA.",
+          "The Dean's List needs a CGPA of 3.5 or higher with at least four courses of three or more credit hours, no failures and no disciplinary action. Medals go to the highest CGPA of 3.5 or more with no failures, from a batch of at least 20 students.",
+          "If you repeat a course, the better of the two grades counts and the grades are not averaged. A repeat disqualifies you from the Dean's List and gold medal nominations, and repeats carry an extra course fee.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "IBA Examination Department pages (Minimum GPA Requirements, Dean's List) and IBA Academic Policy Manual 2014-15 v0006, checked December 2026", href: "https://examination.iba.edu.pk/MinimumGPARequirements.php" },
+      },
+    ],
+    extraFaq: [
+      { question: "What is the IBA Karachi grading scale?", answer: "A is 93 to 100 (4.00), A- 87 to 92 (3.67), B+ 82 to 86 (3.33), B 77 to 81 (3.00), B- 72 to 76 (2.67), C+ 68 to 71 (2.33), C 64 to 67 (2.00), C- 60 to 63 (1.67) and F is below 60." },
+      { question: "What is the minimum CGPA at IBA Karachi?", answer: "IBA requires a cumulative CGPA of at least 2.20." },
+      { question: "What CGPA is needed for the IBA Dean's List?", answer: "3.5 or higher, with at least four courses of three or more credit hours, no failures and no disciplinary action." },
+      { question: "Can you repeat a course at IBA to improve your CGPA?", answer: "Yes. The better grade counts and the two attempts are not averaged. A repeat makes you ineligible for the Dean's List and gold medal." },
+    ],
+  },
+
+  // SSUET: Student Handbook 2022-2023 (grade table for batches 2020S onwards) and Semester Rules (from 2018).
+  "karachi/ssuet-karachi": {
+    h1: "SSUET GPA Calculator & CGPA Calculator (Sir Syed University Karachi)",
+    heroDescription:
+      "Free SSUET GPA calculator and CGPA calculator using the official marks table: 86 to 100 is A (4.00), 50 to 53 is D (1.00). Pass mark and probation rules below.",
+    metaTitle: "SSUET GPA Calculator & CGPA Calculator (Marks Table)",
+    metaDescriptions: [
+      "Free SSUET GPA and CGPA calculator with the official marks table: 86-100 = A 4.00, 80-85 = A- 3.66, 50-53 = D 1.00. Pass mark, probation and gold medal rules.",
+      "Free SSUET GPA and CGPA calculator with the official marks table (86+ = 4.00, 50 = 1.00).",
+      "Free SSUET GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "A-" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 1, grade: "A" },
+    ],
+    secondSemester: { gpa: 3.3, creditHours: 16 },
+    sections: [
+      {
+        id: "ssuet-marks-table",
+        heading: "SSUET marks, grades and grade points",
+        paragraphs: [
+          "The SSUET Student Handbook gives a marks range for each grade for batches from 2020S onwards. 86 to 100 is an A (4.00), and 50 to 53 is a D (1.00). Below 50 is an F. GPA is the sum of credit hours times grade points divided by the semester's credit hours, and CGPA is the same across all courses taken. Fractions of marks are rounded up, so 60.3 counts as 61.",
+        ],
+        table: {
+          caption: "SSUET marks, grades and grade points",
+          head: ["Marks", "Grade", "Grade points"],
+          rows: [["86 to 100", "A", "4.00"], ["80 to 85", "A-", "3.66"], ["75 to 79", "B+", "3.33"], ["70 to 74", "B", "3.00"], ["67 to 69", "B-", "2.66"], ["63 to 66", "C+", "2.33"], ["60 to 62", "C", "2.00"], ["57 to 59", "C-", "1.66"], ["54 to 56", "D+", "1.30"], ["50 to 53", "D", "1.00"], ["Below 50", "F", "0"]],
+        },
+        source: { label: "SSUET Student Handbook 2022-2023, grading system (page 29), checked December 2026", href: "https://www.ssuet.edu.pk/wp-content/uploads/Student-Hand-Book.pdf" },
+      },
+      {
+        id: "ssuet-rules",
+        heading: "SSUET pass mark, probation and gold medal rules",
+        paragraphs: [
+          "The pass mark is 50% in aggregate, and labs must be passed separately. B.Arch needs 60%. A failed course must be repeated in full, and improvement is allowed only for grades of C and below when your semester GPA is under 2.5, up to 2 courses per semester.",
+          "A CGPA below 2.0 puts you on first probation and then second probation under the 2018 semester rules. You need a CGPA of at least 2.0 at the end of the 8th semester to graduate, within a maximum of 7 years. Gold medals and merit positions need a first-attempt pass in every exam with no improvement attempts and no disciplinary action, and the medallist's CGPA must be at least 3.5.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "SSUET Semester Rules (applicable from Academic Year 2018) and Student Handbook 2022-2023, checked December 2026", href: "https://www.ssuet.edu.pk/wp-content/uploads/semester-rules.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "What is the SSUET grading system?", answer: "A is 86 to 100 (4.00), A- 80 to 85 (3.66), B+ 75 to 79 (3.33), B 70 to 74 (3.00), B- 67 to 69 (2.66), C+ 63 to 66 (2.33), C 60 to 62 (2.00), C- 57 to 59 (1.66), D+ 54 to 56 (1.30), D 50 to 53 (1.00) and F below 50." },
+      { question: "What is the pass mark at SSUET?", answer: "50% in aggregate, with labs passed separately. B.Arch needs 60%." },
+      { question: "What CGPA do you need to graduate from SSUET?", answer: "At least 2.0 at the end of the 8th semester (10th for B.Arch), with all required courses passed." },
+      { question: "What CGPA is needed for the SSUET gold medal?", answer: "At least 3.5, with every exam passed at the first attempt and no improvement attempts." },
+    ],
+  },
+
+  // NUML: Rules, Regulations & Guidelines for Examinations, Version 7.0 (Academic Council 2026, effective August 2026).
+  "islamabad/numl-islamabad": {
+    h1: "NUML GPA Calculator & CGPA Calculator (National University of Modern Languages)",
+    heroDescription:
+      "Free NUML GPA calculator and CGPA calculator using the official marks table: A+ is 90 and above, A is 80 to 89 and both are 4.00. There are no minus grades at NUML.",
+    metaTitle: "NUML GPA Calculator & CGPA Calculator (Marks Table)",
+    metaDescriptions: [
+      "Free NUML GPA and CGPA calculator with the official marks table: A+ 90+ and A 80-89 are 4.00, no minus grades. Pass mark 50, minimum CGPA 2.00, gold medal rules.",
+      "Free NUML GPA and CGPA calculator with the official marks table (A+ 90+, A 80-89 = 4.00).",
+      "Free NUML GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A+" },
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 2, grade: "C+" },
+    ],
+    secondSemester: { gpa: 3.2, creditHours: 17 },
+    sections: [
+      {
+        id: "numl-marks-table",
+        heading: "NUML marks and grade points",
+        paragraphs: [
+          "NUML's examination rules give marks bands for undergraduate grades and no minus grades exist. A+ (90 and above) and A (80 to 89.99) are both worth 4.00. The lower grades are bands: B+ is 3.50 to 3.99, B is 3.00 to 3.49, C+ is 2.50 to 2.99, C is 2.00 to 2.49, D+ is 1.50 to 1.99 and D is 1.00 to 1.49, depending on your marks inside the band. Below 50 is an F.",
+          "The calculator above uses the lowest value of each band (B+ 3.50, B 3.00, C+ 2.50, C 2.00, D+ 1.50, D 1.00), so a mark higher inside the band gives slightly more on your result card. SGPA is the sum of credit hours times grade points divided by the semester's credit hours, and CGPA is the same across all semesters.",
+        ],
+        table: {
+          caption: "NUML undergraduate marks and grade points",
+          head: ["Marks", "Grade", "Grade points"],
+          rows: [["90 and above", "A+", "4.00"], ["80 to 89.99", "A", "4.00"], ["75 to 79.99", "B+", "3.50 to 3.99"], ["70 to 74.99", "B", "3.00 to 3.49"], ["65 to 69.99", "C+", "2.50 to 2.99"], ["60 to 64.99", "C", "2.00 to 2.49"], ["55 to 59.99", "D+", "1.50 to 1.99"], ["50 to 54.99", "D", "1.00 to 1.49"], ["Below 50", "F", "0.00"]],
+        },
+        source: { label: "NUML Rules, Regulations & Guidelines for Examinations, Version 7.0 (29th Academic Council 2026), section 3.7, checked December 2026", href: "https://numl.edu.pk/offices/policies/1792739039EXAM%20RULES%20&%20REGULATIONS%20(%202026,%20VERSION%207).pdf" },
+      },
+      {
+        id: "numl-rules",
+        heading: "NUML pass mark, probation and gold medal rules",
+        paragraphs: [
+          "The pass mark is 50 in aggregate, and at least 25% of the end-term marks is needed for the aggregate to count. You need 75% attendance to sit the final, and a missed final means the course is not passed. An F must be repeated, a D or D+ can be improved, and the better grade is used for the CGPA. You can improve up to 6 courses in a 4-year BS.",
+          "First probation applies when your semester CGPA is from 1.50 to below 2.00, and second probation if it happens again in the next semester. You need a CGPA of 2.00 to graduate. A normal load is 15 to 18 credit hours, up to 21 with approval.",
+          "The gold medal goes to the top CGPA in a discipline or batch, with a minimum CGPA of 3.50 for a batch of 10 or more, 3.75 for 5 to 9 students and 4.00 for 1 to 4 students. An F, an improved course or a written discipline warning disqualifies a student.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "NUML Rules, Regulations & Guidelines for Examinations, Version 7.0, chapter 3 (undergraduate), checked December 2026. Students admitted earlier may follow an older version.", href: "https://numl.edu.pk/offices/policies/1792739039EXAM%20RULES%20&%20REGULATIONS%20(%202026,%20VERSION%207).pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "What is the NUML grading system?", answer: "A+ is 90 and above and A is 80 to 89.99, both 4.00. B+ is 75 to 79.99, B 70 to 74.99, C+ 65 to 69.99, C 60 to 64.99, D+ 55 to 59.99 and D 50 to 54.99. Below 50 is an F. NUML has no minus grades." },
+      { question: "What is the minimum CGPA to graduate from NUML?", answer: "2.00 out of 4.00 for undergraduate programmes. MS and MPhil need 2.50." },
+      { question: "What is the pass mark at NUML?", answer: "50 in aggregate, with at least 25% of the end-term marks." },
+      { question: "What CGPA is needed for the NUML gold medal?", answer: "At least 3.50 for a batch of 10 or more, 3.75 for 5 to 9 students and 4.00 for 1 to 4, with no F, no improved course and no written discipline warning." },
+    ],
+  },
+
+  // QAU: Regulations Relating to BS Programmes (QAU Calendar 2012, approved 25 June 2011).
+  "islamabad/quaid-i-azam-university": {
+    h1: "QAU GPA Calculator & CGPA Calculator (Quaid-i-Azam University)",
+    heroDescription:
+      "Free QAU GPA calculator and CGPA calculator using the BS marks table: 80 and above is A (4.00), 50 to 54 is D (1.00). Probation, repeat and Honor Board rules below.",
+    metaTitle: "QAU GPA Calculator & CGPA Calculator (BS Marks Table)",
+    metaDescriptions: [
+      "Free QAU GPA and CGPA calculator with the BS marks table: 80+ = A 4.00, 76-79 = A- 3.8, 50-54 = D 1.0. Probation, repeat and Honor Board 3.8 rules.",
+      "Free QAU GPA and CGPA calculator with the BS marks table (80+ = 4.00, 50 = 1.0).",
+      "Free QAU GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "A-" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 1, grade: "C" },
+    ],
+    secondSemester: { gpa: 3.3, creditHours: 16 },
+    sections: [
+      {
+        id: "qau-marks-table",
+        heading: "QAU BS marks and grade points",
+        paragraphs: [
+          "QAU's regulations for BS programmes give a marks range and grade point for each grade: 80 and above is an A (4.00) and 50 to 54 is a D (1.00). Below 50 is an F. Fractions of marks are rounded to the nearest whole number. GPA is the sum of credit hours times grade points divided by the credit hours registered in the semester. The regulations are from the 2012 QAU Calendar, so check for later revisions with your department.",
+        ],
+        table: {
+          caption: "QAU BS marks, grades and grade points",
+          head: ["Marks", "Grade", "Grade points"],
+          rows: [["80 and above", "A", "4.00"], ["76 to 79", "A-", "3.80"], ["72 to 75", "B+", "3.50"], ["68 to 71", "B", "3.00"], ["64 to 67", "B-", "2.80"], ["60 to 63", "C+", "2.50"], ["55 to 59", "C", "2.00"], ["50 to 54", "D", "1.00"], ["Below 50", "F", "0"]],
+        },
+        source: { label: "Quaid-i-Azam University Calendar 2012, Regulations Relating to BS Programmes (Syndicate, 25 June 2011), checked December 2026", href: "https://cs.qau.edu.pk/doc/Rules-BS.pdf" },
+      },
+      {
+        id: "qau-rules",
+        heading: "QAU probation, repeat and Honor Board rules",
+        paragraphs: [
+          "A CGPA below 1.0 at the end of a semester means you are dropped (the first semester uses GPA). A CGPA from 1.0 to below 2.0 puts you on probation with three chances, and failing to reach 2.0 a fourth time ends your enrolment. You must finish within 12 semesters or 6 years, and a regular semester carries 15 to 18 credit hours.",
+          "You can repeat a course graded D or C (under 60%) to improve your CGPA, up to 4 courses in the whole programme, in summer sessions of at most 2 courses. You can take a course at most 3 times, and a failed compulsory course must be repeated. The Honor Board lists students with a CGPA of 3.8 or better.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "Quaid-i-Azam University Calendar 2012, Regulations Relating to BS Programmes, sections 2, 5, 7 and 8, checked December 2026", href: "https://cs.qau.edu.pk/doc/Rules-BS.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "What is the QAU grading system?", answer: "For BS programmes, 80 and above is A (4.00), 76 to 79 A- (3.80), 72 to 75 B+ (3.50), 68 to 71 B (3.00), 64 to 67 B- (2.80), 60 to 63 C+ (2.50), 55 to 59 C (2.00), 50 to 54 D (1.00) and below 50 is F." },
+      { question: "What happens if your CGPA is below 2.0 at QAU?", answer: "A CGPA from 1.0 to below 2.0 puts you on probation with three chances to reach 2.0. Below 1.0 you are dropped." },
+      { question: "What CGPA is needed for the QAU Honor Board?", answer: "3.8 or better, and you stay on the Honor Board while your CGPA stays at 3.8 or above." },
+      { question: "Can you repeat courses at QAU to improve your CGPA?", answer: "Yes, for grades D or C, up to 4 courses in the programme, in summer sessions with at most 2 courses per summer." },
+    ],
+  },
+
+  // Air University: Academic Regulations 2025 (relative grading; fixed bands only for classes under 15 students).
+  "islamabad/air-university": {
+    h1: "Air University GPA Calculator & CGPA Calculator (Islamabad)",
+    heroDescription:
+      "Free Air University GPA calculator and CGPA calculator. Air University grades on a curve, so pick your letter grade, then check the warning, repeat and honours rules below.",
+    metaTitle: "Air University GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free Air University GPA and CGPA calculator: A 4.00, A- 3.67, B+ 3.33. Relative grading, warning below 2.0 CGPA, repeat rules and gold medal criteria.",
+      "Free Air University GPA and CGPA calculator: A = 4.00, A- = 3.67, D = 1.00.",
+      "Free Air University GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 2, grade: "A-" },
+      { creditHours: 1, grade: "C" },
+    ],
+    secondSemester: { gpa: 3.3, creditHours: 16 },
+    sections: [
+      {
+        id: "au-grading",
+        heading: "How Air University grades are decided",
+        paragraphs: [
+          "Air University uses relative (curve) grading for undergraduate courses, so there is no fixed marks-to-letter scale for a normal class. Your grade depends on where your marks fall in the class distribution. Fixed marks bands apply only to classes with fewer than 15 students and to summer courses: 85 to 100 is A, 80 to 84.99 A-, 75 to 79.99 B+, 70 to 74.99 B, 65 to 69.99 B-, 55 to 64.99 C+, 50 to 54.99 C, 45 to 49.99 C-, 40 to 44.99 D and below 40 F.",
+          "GPA is the sum of grade point times credit hours divided by the semester's credit hours, and CGPA covers all courses across the degree. Because grades are curved, the calculator takes your letter grade, not your marks.",
+        ],
+        table: {
+          caption: "Air University undergraduate grade points",
+          head: ["Grade", "Grade points"],
+          rows: [["A", "4.00"], ["A-", "3.67"], ["B+", "3.33"], ["B", "3.00"], ["B-", "2.67"], ["C+", "2.33"], ["C", "2.00"], ["C-", "1.67"], ["D", "1.00"], ["F", "0.00"]],
+        },
+        source: { label: "Air University Academic Regulations 2025 (Table B2 and Table B1-2), checked December 2026", href: "https://webdata.au.edu.pk/Pages/Academics/assets/forms/AU_Regulation_2025_21_November.pdf" },
+      },
+      {
+        id: "au-standings",
+        heading: "Air University CGPA standings, warnings and repeat rules",
+        paragraphs: [
+          "Academic standing is set by CGPA: 3.75 to 4.00 is High Honors, 3.50 to under 3.75 Honors, 3.00 to under 3.50 Good, 2.50 to under 3.00 Fair and 2.00 to under 2.50 Satisfactory. A CGPA from 1.80 to under 2.00 is a Warning, 1.50 to under 1.80 a Serious Warning and below 1.50 means dismissal. In the first year the bands are lower. Three consecutive warnings or 21 or more credit hours of F grades also mean dismissal, and summer results never cause a warning or dismissal.",
+          "You must repeat F courses and can repeat courses graded below B- to improve. All attempts show on the transcript but only the highest grade counts in the CGPA, and summer repeats are capped at B+. The gold medal goes to the highest CGPA of 3.50 or more with the degree completed in 4 years, no D or lower, and no I or W grades.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "Air University Academic Regulations 2025, chapter IV (Table C1), chapter XI and paragraphs 47 to 49, checked December 2026", href: "https://webdata.au.edu.pk/Pages/Academics/assets/forms/AU_Regulation_2025_21_November.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "Does Air University grade on a curve?", answer: "Yes. Undergraduate grading is relative, with fixed marks bands only for classes under 15 students and for summer courses." },
+      { question: "What CGPA gives a warning at Air University?", answer: "A CGPA from 1.80 to under 2.00 is a Warning, 1.50 to under 1.80 a Serious Warning, and below 1.50 means dismissal. First-year bands are lower." },
+      { question: "If you repeat a course at Air University, which grade counts?", answer: "Only the highest grade counts in the CGPA, and all attempts appear on the transcript. You can repeat courses graded below B-." },
+      { question: "What CGPA is needed for the Air University gold medal?", answer: "At least 3.50 and the highest in the batch, with the degree finished in 4 years, no D or lower and no I or W grades." },
+    ],
+  },
+
+  // IUB: only graduate rules (M.Phil/PhD/MS) and an ADP circular were readable; no BS table published online.
+  "bahawalpur/islamia-university-bahawalpur": {
+    h1: "IUB GPA Calculator & CGPA Calculator (Islamia University Bahawalpur)",
+    heroDescription:
+      "Free IUB GPA calculator and CGPA calculator. The page explains how IUB computes GPA and CGPA and which published rules apply to which programme.",
+    metaTitle: "IUB GPA Calculator & CGPA Calculator (Bahawalpur)",
+    metaDescriptions: [
+      "Free IUB Bahawalpur GPA and CGPA calculator. How IUB computes SGPA and CGPA, plus the published MPhil/MS rules and the ADP first-semester 1.70 rule.",
+      "Free IUB Bahawalpur GPA and CGPA calculator with the IUB SGPA and CGPA formula.",
+      "Free IUB GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 2, grade: "A" },
+      { creditHours: 1, grade: "C" },
+    ],
+    secondSemester: { gpa: 3.2, creditHours: 16 },
+    sections: [
+      {
+        id: "iub-formula-rules",
+        heading: "IUB GPA and CGPA formula and published rules",
+        paragraphs: [
+          "IUB's examination regulations define SGPA as the quality points of a semester divided by its credit hours, and CGPA as the sum of the quality points of all semesters divided by the sum of their credit hours. Fractional marks are rounded up. All IUB documents read use a 4.00 maximum.",
+          "IUB publishes grade tables and pass rules for its M.Phil, PhD and MS programmes: for M.Phil and MS the pass mark is 60%, only the better grade counts after improving, and the minimum CGPA to graduate is 2.70. For ADP (associate degree) students in affiliated colleges, an SGPA of 1.70 or more in the first semester promotes you on probation and below 1.70 means being dropped, and 80% attendance is mandatory. A published undergraduate BS grade table was not found online, so the grade table in the calculator above has not been checked against an IUB handbook.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "IUB Regulations for MPhil/MS/LLM/MSc(Hons)/MBA (revised 2015) and ADP circular ADP/272/D (19 May 2023), iub.edu.pk, checked December 2026", href: "https://www.iub.edu.pk/uploads/765/advance-studies-and-research-board/regulations-for-mphil-ms-llm-mschonsmba-academic-programs-2015.pdf" },
+      },
+    ],
+    extraFaq: [
+      { question: "How is CGPA calculated at IUB?", answer: "Add the quality points (credit hours times grade points) of all semesters and divide by the total credit hours of all semesters." },
+      { question: "What is the minimum CGPA for MPhil and MS at IUB?", answer: "2.70, with no D grade, and the pass mark for MPhil and MS courses is 60%, according to IUB's 2015 regulations." },
+      { question: "What is the probation rule for ADP students at IUB?", answer: "An SGPA of 1.70 or more in the first semester means promotion on probation, and below 1.70 means being dropped, per circular ADP/272/D dated 19 May 2023." },
+      { question: "Is the IUB grade table on this page official?", answer: "No. A BS grade table was not found online, so the table has not been checked against an IUB handbook. Confirm with your department or the IUB Examinations Department." },
+    ],
+  },
+
+  // Habib University: Course Catalog 2023-24, chapter 2 (Academic Policies), and the Policies & Regulations page.
+  "karachi/habib-university": {
+    h1: "Habib University GPA Calculator & CGPA Calculator",
+    heroDescription:
+      "Free Habib University GPA calculator and CGPA calculator: A+ and A are 4.00, C- is 1.67, and there are no D grades. You need a CGPA of 2.33 to graduate.",
+    metaTitle: "Habib University GPA Calculator & CGPA Calculator",
+    metaDescriptions: [
+      "Free Habib University GPA and CGPA calculator: A+/A = 4.00, B+ 3.33, C- 1.67, no D grades. Minimum CGPA 2.33 to graduate, retake rules and probation levels.",
+      "Free Habib University GPA and CGPA calculator: A = 4.00, C- = 1.67, no D grades, graduate at 2.33.",
+      "Free Habib University GPA calculator and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "A-" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 3, grade: "B-" },
+    ],
+    secondSemester: { gpa: 3.3, creditHours: 15 },
+    sections: [
+      {
+        id: "habib-grades",
+        heading: "Habib University grading scale",
+        paragraphs: [
+          "Habib's course catalog lists letter grades only, without marks ranges. A+ and A are both 4.00, and the lowest passing grade is C- (1.67). There are no D grades, and F is 0.00. GPA divides total quality points (credit hours times grade points) by total attempted credits, and AU, W, I, CR, NCR and P grades are left out.",
+          "In your first semester all courses are graded CR or NCR, so they do not count in your CGPA, although the credits count towards graduation. Some majors, such as CS foundation and kernel courses, ask for at least a C+.",
+        ],
+        table: {
+          caption: "Habib University grade points",
+          head: ["Grade", "Grade points"],
+          rows: [["A+", "4.00"], ["A", "4.00"], ["A-", "3.67"], ["B+", "3.33"], ["B", "3.00"], ["B-", "2.67"], ["C+", "2.33"], ["C", "2.00"], ["C-", "1.67"], ["F", "0.00"]],
+        },
+        source: { label: "Habib University Course Catalog 2023-24, section 2.15, checked December 2026", href: "https://habib.edu.pk/wp-content/uploads/2024/03/HU-Course-Catalog-2023-24.pdf" },
+      },
+      {
+        id: "habib-standing",
+        heading: "Habib minimum CGPA, retakes and academic standing",
+        paragraphs: [
+          "You need a cumulative GPA of at least 2.33 to graduate, and good standing also requires 2.33 and at least 12 credits. Academic Alert applies at a CGPA of 2.33 to 2.67, and Academic Warning below 2.33. If you are not back in good standing after the warning semester you go on First Probation, then Final Probation (12 to 14 credits only), and dismissal follows if you do not recover.",
+          "You can take a course at most three times in total (two retakes), and only the best grade counts towards your GPA. A retake is allowed for F, W, W-A, W-F or NCR, or to improve a grade. A normal load is 12 to 20 credits, and overload needs a petition and a CGPA of at least 3.0.",
+        ],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "Habib University Course Catalog 2023-24, sections 2.11, 2.16, 2.19 and 2.20, checked December 2026. The catalog says it is not a binding contract.", href: "https://habib.edu.pk/academics/academic-policies-and-regulations/" },
+      },
+    ],
+    extraFaq: [
+      { question: "What is the grading scale at Habib University?", answer: "A+ and A are 4.00, A- 3.67, B+ 3.33, B 3.00, B- 2.67, C+ 2.33, C 2.00, C- 1.67 and F 0.00. There are no D grades." },
+      { question: "What CGPA do you need to graduate from Habib University?", answer: "At least 2.33, which is a C+." },
+      { question: "Do first-semester grades count at Habib University?", answer: "No. First-semester courses are graded CR or NCR and do not count in the CGPA, but the credits count towards graduation." },
+      { question: "How many times can you retake a course at Habib University?", answer: "Twice, for three attempts in total. Only the best grade counts towards your GPA." },
+    ],
+  },
+
   // "uaf gpa calculator" 4,400/mo (Semrush, KD 6), site not ranking before this page.
   "faisalabad/university-of-agriculture-faisalabad": {
     h1: "UAF GPA Calculator & CGPA Calculator (University of Agriculture Faisalabad)",

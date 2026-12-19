@@ -331,7 +331,9 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
           )}
         </dl>
             <p className="mt-6 rounded-2xl bg-brand-100 px-4 py-3 text-sm font-medium text-brand-900">
-              Grade table verified. For important decisions, confirm with your department.
+              {university.isVerified
+                ? "Grade table checked against a published source. For important decisions, confirm with your department."
+                : "Grade table not yet checked against a handbook. For important decisions, confirm with your department."}
             </p>
           </div>
         </aside>
