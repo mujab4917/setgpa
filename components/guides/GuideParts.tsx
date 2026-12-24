@@ -61,19 +61,22 @@ export function GuideTable({
   caption,
   head,
   children,
+  fit = false,
 }: {
   caption: string;
   head: string[];
   children: ReactNode;
+  /** For short values: fit a phone screen instead of scrolling sideways. */
+  fit?: boolean;
 }) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-ink-900/10 bg-white">
-      <table className="w-full min-w-[28rem] text-left text-base">
+      <table className={`w-full text-left text-base ${fit ? "" : "min-w-[28rem]"}`}>
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-brand-800 text-sm text-white">
           <tr>
             {head.map((label, i) => (
-              <th key={label} scope="col" className={`px-4 py-3 font-semibold ${i > 0 ? "text-right" : ""}`}>
+              <th key={label} scope="col" className={`py-3 font-semibold ${fit ? "px-2 sm:px-4" : "px-4"} ${i > 0 ? "text-right" : ""}`}>
                 {label}
               </th>
             ))}

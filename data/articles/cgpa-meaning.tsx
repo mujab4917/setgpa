@@ -10,6 +10,16 @@ import type { Article } from "./types";
  * published regulations (see the source line in the page).
  */
 
+/** The calculator page of each university named in the limits table. */
+const pages: Record<string, string> = {
+  "FAST-NUCES": routes.university("lahore", "fast-nuces"),
+  "UET Lahore": routes.university("lahore", "uet-lahore"),
+  UCP: routes.university("lahore", "ucp-lahore"),
+  IIUI: routes.university("islamabad", "iiui"),
+  "University of Lahore": routes.university("lahore", "university-of-lahore"),
+  "University of Gujrat": routes.university("gujrat", "university-of-gujrat"),
+};
+
 export const cgpaMeaning: Article = {
   slug: "cgpa-meaning",
   title: "What does a 3.0, 3.33 or 3.67 CGPA mean?",
@@ -19,7 +29,7 @@ export const cgpaMeaning: Article = {
   category: "Basics",
   readingMinutes: 4,
   published: "2026-12-18",
-  updated: "2026-12-18",
+  updated: "2026-12-24",
   intro:
     "On the common 4.0 table used by most Pakistani universities, a 3.67 CGPA is an A-, 3.33 is a B+ and 3.0 is a B. NUST is different: its B+ is 3.50, so there is no 3.33 or 3.67 there.",
   points: ["3.0, 3.33, 3.67 and 3.5 in letters", "CGPA limits at FAST, UET, UCP, IIUI, UOL", "What to do next to raise it"],
@@ -42,7 +52,7 @@ export const cgpaMeaning: Article = {
     ],
     chip: "Guide",
   },
-  related: [routes.gpaVsCgpa(), routes.howToCalculateGpa(), routes.targetPlanner()],
+  related: [routes.gradingSystem(), routes.howToCalculateGpa(), routes.gpaVsCgpa()],
   sections: [
     {
       id: "letters",
@@ -75,7 +85,8 @@ export const cgpaMeaning: Article = {
             ))}
           </GuideTable>
           <p>
-            A CGPA is an average, so it can sit between two letters. The table shows which letter it is closest to on
+            A 3.4 or 3.43 CGPA, for example, is between a B+ and an A- on the common table. A CGPA is an average, so it
+            can sit between two letters. The table shows which letter it is closest to on
             each scale. See the exact table for{" "}
             <GuideLink href={routes.university("islamabad", "nust")}>NUST</GuideLink> or find yours in the{" "}
             <GuideLink href={routes.universities()}>university list</GuideLink>.
@@ -103,7 +114,7 @@ export const cgpaMeaning: Article = {
             ].map(([uni, grad, honours, warn]) => (
               <tr key={uni}>
                 <th scope="row" className="px-4 py-3 font-semibold">
-                  {uni}
+                  <GuideLink href={pages[uni]}>{uni}</GuideLink>
                 </th>
                 <td className="px-4 py-3 tabular-nums">{grad}</td>
                 <td className="px-4 py-3">{honours}</td>
@@ -136,13 +147,19 @@ export const cgpaMeaning: Article = {
           <p>
             To check your current number first, use the{" "}
             <GuideLink href={routes.sgpaToCgpa()}>SGPA to CGPA calculator</GuideLink> or read{" "}
-            <GuideLink href={routes.gpaVsCgpa()}>GPA vs CGPA</GuideLink>.
+            <GuideLink href={routes.gpaVsCgpa()}>GPA vs CGPA</GuideLink>. To see which marks earn each grade point,
+            read the <GuideLink href={routes.gradingSystem()}>grading system in Pakistan</GuideLink>.
           </p>
         </>
       ),
     },
   ],
   faq: [
+    {
+      question: "What is a good CGPA?",
+      answer:
+        "On a 4.0 scale, 3.0 or more is usually seen as good: it is well above the 2.00 minimum to graduate and meets many scholarship lines. Honours start higher, from 3.50 to 3.80 at the universities listed here.",
+    },
     {
       question: "What is a 3.67 CGPA in letter grade?",
       answer:

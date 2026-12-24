@@ -1,11 +1,11 @@
 import { articles } from "@/data/articles";
 import type { GuideSummary } from "@/data/articles/types";
-import { GUIDE_UPDATED } from "@/data/guides";
+import { GRADING_GUIDE, GUIDE_UPDATED } from "@/data/guides";
 import { routes } from "@/lib/routes";
 
 /**
  * One list of every guide for the hub, the "keep reading" blocks and the footer:
- * the two hand-built guides plus every article in data/articles. Plain data (no
+ * the hand-built guides plus every article in data/articles. Plain data (no
  * React), so it can be passed to client components.
  */
 const handBuilt: GuideSummary[] = [
@@ -42,8 +42,19 @@ const fromArticles: GuideSummary[] = articles.map((a) => ({
   cover: a.cover,
 }));
 
-/** Newest first; the hand-built guides keep their place after the new ones. */
-export const guideSummaries: GuideSummary[] = [...fromArticles, ...handBuilt];
+const gradingGuide: GuideSummary = {
+  href: routes.gradingSystem(),
+  title: GRADING_GUIDE.title,
+  description: "What grade your marks get at Pakistani universities, and the marks needed for 4.00, 3.00 and a pass.",
+  category: "Basics",
+  readingMinutes: GRADING_GUIDE.readingMinutes,
+  updated: GUIDE_UPDATED,
+  points: ["Type your marks, see your grade", "4.00, 3.00 and pass marks compared", "Each university's own table"],
+  cover: GRADING_GUIDE.cover,
+};
+
+/** Newest first; the older hand-built guides keep their place after the articles. */
+export const guideSummaries: GuideSummary[] = [gradingGuide, ...fromArticles, ...handBuilt];
 
 export function getSummary(href: string): GuideSummary | undefined {
   return guideSummaries.find((g) => g.href === href);

@@ -405,6 +405,24 @@ export default async function HomePage() {
             </article>
           </div>
 
+          <p className="mt-4 text-sm leading-relaxed text-ink-700 sm:mt-6 sm:text-base">
+            More guides:{" "}
+            {[
+              { label: "grading system in Pakistan", href: routes.gradingSystem() },
+              { label: "what your CGPA means", href: routes.guide("cgpa-meaning") },
+              { label: "CGPA to percentage", href: routes.cgpaToPercentage() },
+              { label: "SGPA to CGPA", href: routes.sgpaToCgpa() },
+              { label: "CGPA full form", href: routes.cgpaFullForm() },
+            ].map((item, index, all) => (
+              <span key={item.href}>
+                <Link href={item.href} className="font-semibold text-brand-700 underline underline-offset-4">
+                  {item.label}
+                </Link>
+                {index < all.length - 1 ? ", " : "."}
+              </span>
+            ))}
+          </p>
+
           <UniversityFaq items={homeFaq} />
         </Container>
       </section>

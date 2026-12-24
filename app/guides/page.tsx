@@ -35,6 +35,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 /** Shortcuts by what the reader has in front of them. */
 const goals = [
+  { href: routes.gradingSystem(), heading: "I have my marks and want my grade", hint: "Marks to grade at Pakistani universities" },
   { href: routes.cgpaToPercentage(), heading: "I have a CGPA and need a percentage", hint: "CGPA to percentage converter" },
   { href: routes.sgpaToCgpa(), heading: "I have my semester results", hint: "SGPA to CGPA calculator" },
   { href: routes.cgpaFullForm(), heading: "I want the terms explained", hint: "CGPA, SGPA and GPA in plain words" },
@@ -132,7 +133,7 @@ export default function GuidesPage() {
             Start with what you have
           </h2>
           <p className="mt-2 max-w-xl text-ink-700">Pick the situation closest to yours.</p>
-          <ul className="mt-5 grid gap-3 sm:mt-7 sm:gap-5 md:grid-cols-3">
+          <ul className="mt-5 grid gap-3 sm:mt-7 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
             {goals.map((goal) => {
               const g = getSummary(goal.href);
               if (!g) return null;

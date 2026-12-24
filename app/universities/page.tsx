@@ -328,6 +328,8 @@ function buildDirectoryContent(
         { label: "CGPA to percentage", href: routes.cgpaToPercentage() },
         { label: "SGPA to CGPA", href: routes.sgpaToCgpa() },
         { label: "GPA vs CGPA", href: routes.gpaVsCgpa() },
+        { label: "Grading system in Pakistan", href: routes.gradingSystem() },
+        { label: "What your CGPA means", href: routes.guide("cgpa-meaning") },
       ],
     },
     {

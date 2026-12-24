@@ -21,6 +21,16 @@ const totalQuality = rows.reduce((sum, r) => sum + r.quality, 0);
 const cgpa = totalQuality / totalCredits;
 const simple = semesters.reduce((sum, s) => sum + s.sgpa, 0) / semesters.length;
 
+/** A full 4-year degree on a 4.0 scale, to show the running CGPA after each semester. */
+const degree = [
+  [3.1, 17], [3.25, 18], [2.9, 18], [3.4, 17], [3.5, 18], [3.3, 15], [3.6, 15], [3.7, 12],
+] as const;
+const running = degree.map(([sgpa, credits], i) => {
+  const done = degree.slice(0, i + 1);
+  const hours = done.reduce((sum, [, c]) => sum + c, 0);
+  return { number: i + 1, sgpa, credits, cgpa: done.reduce((sum, [g, c]) => sum + g * c, 0) / hours };
+});
+
 export const sgpaToCgpa: Article = {
   slug: "sgpa-to-cgpa",
   title: "SGPA to CGPA: formula, calculator and example",
@@ -28,9 +38,9 @@ export const sgpaToCgpa: Article = {
   metaDescription:
     "Convert SGPA to CGPA by weighting each semester by its credit hours. Free calculator, the formula and a worked 4-semester example.",
   category: "Conversion",
-  readingMinutes: 4,
+  readingMinutes: 5,
   published: "2026-11-06",
-  updated: "2026-11-06",
+  updated: "2026-12-24",
   intro:
     "To get your CGPA from your SGPAs, multiply each semester's SGPA by its credit hours, add the results, and divide by your total credit hours. If every semester has the same credits, a plain average works.",
   points: ["Free SGPA to CGPA calculator", "Credit-weighted formula explained", "Why a plain average can be wrong"],
@@ -49,7 +59,7 @@ export const sgpaToCgpa: Article = {
     ],
     chip: "Guide",
   },
-  related: [routes.cgpaToPercentage(), routes.cgpaFullForm(), routes.howToCalculateGpa()],
+  related: [routes.howToCalculateGpa(), routes.cgpaToPercentage(), routes.guide("cgpa-meaning")],
   sections: [
     {
       id: "formula",
@@ -108,6 +118,62 @@ export const sgpaToCgpa: Article = {
             strong 12-credit semester.
           </p>
         </>
+      ),
+    },
+    {
+      id: "eight-semesters",
+      title: "CGPA from 8 semesters of SGPA",
+      body: (
+        <>
+          <p>
+            The method does not change with more semesters. Here is a full degree on a 4.0 scale, with the CGPA after
+            each semester.
+          </p>
+          <GuideTable caption="Running CGPA across eight semesters" head={["Semester", "SGPA", "Credits", "CGPA"]} fit>
+            {running.map((r) => (
+              <tr key={r.number}>
+                <th scope="row" className="px-2 py-3 font-semibold sm:px-4">
+                  Semester {r.number}
+                </th>
+                <td className="px-2 py-3 text-right tabular-nums sm:px-4">{r.sgpa.toFixed(2)}</td>
+                <td className="px-2 py-3 text-right tabular-nums sm:px-4">{r.credits}</td>
+                <td className="px-2 py-3 text-right tabular-nums sm:px-4">{r.cgpa.toFixed(2)}</td>
+              </tr>
+            ))}
+          </GuideTable>
+          <p>
+            Late semesters move the CGPA less, because they are a smaller share of all your credit hours. To plan the
+            ones still ahead, use the <GuideLink href={routes.targetPlanner()}>target GPA calculator</GuideLink>.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "sgpa-first",
+      title: "How to calculate SGPA first",
+      body: (
+        <>
+          <GuideFormula>SGPA = Σ (course credit hours × grade points) ÷ Σ credit hours of the semester</GuideFormula>
+          <p>
+            For each course, multiply its credit hours by the grade points of your grade. Add them and divide by the
+            semester&rsquo;s credit hours. The full worked example is in{" "}
+            <GuideLink href={routes.howToCalculateGpa()}>how to calculate GPA and CGPA</GuideLink>, and the{" "}
+            <GuideLink href={routes.gradingSystem()}>grading system in Pakistan</GuideLink> shows the grade points
+            your marks earn.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "sgpa-vs-cgpa",
+      title: "SGPA vs CGPA: the difference",
+      body: (
+        <p>
+          SGPA covers the courses of one semester. CGPA covers every semester you have completed. A weak SGPA pulls the
+          CGPA down only as far as that semester&rsquo;s credit hours allow. More on this in{" "}
+          <GuideLink href={routes.gpaVsCgpa()}>GPA vs CGPA</GuideLink> and{" "}
+          <GuideLink href={routes.guide("cgpa-meaning")}>what your CGPA means</GuideLink>.
+        </p>
       ),
     },
     {

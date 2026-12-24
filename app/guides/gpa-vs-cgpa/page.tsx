@@ -35,6 +35,7 @@ const TOC = [
   { id: "difference", label: "The difference" },
   { id: "comparison", label: "Side by side" },
   { id: "sgpa", label: "Where SGPA fits" },
+  { id: "tgpa-agpa", label: "TGPA and AGPA" },
   { id: "example", label: "Example" },
   { id: "which-matters", label: "Which matters more" },
   { id: "scales", label: "4.0 vs 10-point" },
@@ -84,7 +85,7 @@ export default function GpaVsCgpaPage() {
         ]}
         toc={TOC}
         faq={gpaVsCgpaFaq}
-        related={[routes.cgpaFullForm(), routes.cgpaToPercentage(), routes.sgpaToCgpa()]}
+        related={[routes.guide("cgpa-meaning"), routes.cgpaFullForm(), routes.sgpaToCgpa()]}
       >
         <GuideSection id="difference" title="GPA vs CGPA in one minute">
           <p>
@@ -95,6 +96,9 @@ export default function GpaVsCgpaPage() {
             <strong>CGPA</strong> (cumulative grade point average) answers &ldquo;how am I doing overall?&rdquo; It
             combines every completed semester, weighted by credit hours. Some universities call the semester
             figure SGPA; it means the same as GPA here.
+          </p>
+          <p>
+            The full form of GPA is grade point average, and the full form of CGPA is cumulative grade point average.
           </p>
           <GuideFormula>{universityPageContent.gpaFormula}</GuideFormula>
           <GuideFormula>{universityPageContent.cgpaFormula}</GuideFormula>
@@ -149,6 +153,17 @@ export default function GpaVsCgpaPage() {
           </p>
         </GuideSection>
 
+        <GuideSection id="tgpa-agpa" title="TGPA vs CGPA and AGPA vs CGPA">
+          <p>
+            <strong>TGPA</strong> means term grade point average. It is the GPA of one term, so compare it with CGPA in
+            the same way as GPA or SGPA.
+          </p>
+          <p>
+            <strong>AGPA</strong> does not mean the same thing everywhere. Some universities use it for an annual GPA
+            that covers one academic year. Check how your university defines it before you compare it with your CGPA.
+          </p>
+        </GuideSection>
+
         <GuideSection id="example" title="Example: how one semester moves your CGPA">
           <p>
             After two semesters ({before.map((s) => s.gpa.toFixed(2)).join(" and ")} GPA, {beforeCredits} credit
@@ -189,6 +204,10 @@ export default function GpaVsCgpaPage() {
             and applications) CGPA is the number people look at. GPA matters for each term&rsquo;s result and for
             checks such as probation. The exact thresholds are set by your university, so confirm them in your
             handbook.
+          </p>
+          <p>
+            So if you ask which one is more important, the answer is usually CGPA, while a low GPA is still the early
+            warning that your CGPA is about to fall.
           </p>
           <p>
             To plan ahead, use the{" "}

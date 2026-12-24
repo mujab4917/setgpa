@@ -25,6 +25,7 @@ const glyphs: Record<ArtId, string> = {
   semesters: "Σ",
   gpa: "4.0",
   versus: "vs",
+  marks: "80",
 };
 
 export function GuideHeroBand({

@@ -10,7 +10,20 @@ import { universityPageContent } from "@/data/site-content";
 
 /** ISO dates used in Article structured data and the on-page "updated" line. */
 export const GUIDE_PUBLISHED = "2026-10-02";
-export const GUIDE_UPDATED = "2026-12-18";
+export const GUIDE_UPDATED = "2026-12-24";
+
+/** The grading system guide: its page reads the grade tables, so only its words live here. */
+export const GRADING_GUIDE = {
+  title: "Grading system in Pakistan: marks, grades and GPA points",
+  metaTitle: "Grading System in Pakistan: Marks, Grades and GPA Points",
+  metaDescription:
+    "See what grade your marks get at Pakistani universities, the marks needed for 4.00, 3.00 and a pass, and each university's own grade table.",
+  intro:
+    "There is no single grading system in Pakistan. Each university decides which marks earn each grade, so the same marks can be a different grade and GPA somewhere else.",
+  published: "2026-12-24",
+  readingMinutes: 4,
+  cover: { art: "marks", tone: "terracotta" },
+} as const;
 
 /** Footer "Guides" column. */
 export const guideLinks = [
@@ -20,6 +33,8 @@ export const guideLinks = [
   { label: "CGPA to percentage", href: routes.cgpaToPercentage() },
   { label: "SGPA to CGPA", href: routes.sgpaToCgpa() },
   { label: "CGPA full form", href: routes.cgpaFullForm() },
+  { label: "What your CGPA means", href: routes.guide("cgpa-meaning") },
+  { label: "Grading system in Pakistan", href: routes.gradingSystem() },
   { label: "Target GPA calculator", href: routes.targetPlanner() },
 ] as const;
 

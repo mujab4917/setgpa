@@ -76,6 +76,36 @@ export async function getCityGradingOverview(citySlug: string): Promise<Overview
   return universities;
 }
 
+/**
+ * Every checked grade table of a Pakistani university that publishes marks
+ * ranges. Feeds the grading system guide, so the article always says what the
+ * university pages say. Uganda is left out: its marks and scale are different.
+ */
+export async function getCheckedMarksTables() {
+  const universities = await prisma.university.findMany({
+    where: {
+      isActive: true,
+      isVerified: true,
+      city: { isActive: true, slug: { not: "kampala" } },
+      gradeRules: { some: { minPercentage: { not: null } } },
+    },
+    orderBy: [{ name: "asc" }],
+    select: {
+      name: true,
+      shortName: true,
+      slug: true,
+      gpaScale: true,
+      city: { select: { slug: true, name: true } },
+      gradeRules: {
+        orderBy: { sortOrder: "asc" },
+        select: { grade: true, gradePoint: true, minPercentage: true, maxPercentage: true },
+      },
+    },
+  });
+
+  return universities;
+}
+
 /** One distinct grade-point value for a grade, and the universities that use it. */
 export interface GradeSpreadItem {
   gradePoint: number;

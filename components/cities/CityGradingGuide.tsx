@@ -110,7 +110,12 @@ export function CityGradingGuide({
         </div>
       )}
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-700">
-        These are the grade tables shown on each university&apos;s page. Check yours against your latest result card or your department before relying on it.
+        These are the grade tables shown on each university&apos;s page. Check yours against your latest result card or your department before relying on it. To compare with other
+        cities, see the{" "}
+        <Link href={routes.gradingSystem()} className="font-semibold text-brand-700 underline underline-offset-4">
+          grading system in Pakistan
+        </Link>
+        .
       </p>
 
       <h2 className="mt-10 text-xl font-extrabold text-ink-900 sm:text-3xl">

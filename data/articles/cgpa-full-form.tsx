@@ -20,7 +20,7 @@ export const cgpaFullForm: Article = {
   category: "Basics",
   readingMinutes: 4,
   published: "2026-11-06",
-  updated: "2026-11-06",
+  updated: "2026-12-24",
   intro:
     "CGPA stands for Cumulative Grade Point Average: your grade point average across every semester you have completed. SGPA is the same idea for a single semester.",
   points: ["CGPA and SGPA full forms", "The formula with a worked example", "10-point vs 4.0 scale"],
@@ -40,7 +40,7 @@ export const cgpaFullForm: Article = {
     ],
     chip: "Guide",
   },
-  related: [routes.sgpaToCgpa(), routes.cgpaToPercentage(), routes.howToCalculateGpa()],
+  related: [routes.gpaVsCgpa(), routes.cgpaToPercentage(), routes.howToCalculateGpa()],
   sections: [
     {
       id: "full-form",
@@ -108,6 +108,10 @@ export const cgpaFullForm: Article = {
       body: (
         <>
           <p>It depends on the university. Both are common:</p>
+          <p>
+            So CGPA is out of how much? Out of the highest grade point your university gives: usually 4.00 in Pakistan,
+            10 at many Indian universities, and 5.0 at some, such as Makerere University in Uganda.
+          </p>
           <GuideTable caption="Common CGPA scales" head={["Scale", "Where you see it", "Top grade"]}>
             <tr>
               <th scope="row" className="px-4 py-3 font-semibold">
@@ -142,7 +146,10 @@ export const cgpaFullForm: Article = {
           Nobody can give you one number that fits every case. Cut-offs for scholarships, honours, probation, job
           applications and further study are set by each university or employer, and they differ widely. Look for the
           figure in the notice or handbook that applies to you. If you need to know what next semester must deliver,
-          the <GuideLink href={routes.targetPlanner()}>target GPA calculator</GuideLink> works it out.
+          the <GuideLink href={routes.targetPlanner()}>target GPA calculator</GuideLink> works it out. For what 3.0,
+          3.33 and 3.67 mean in letters, see <GuideLink href={routes.guide("cgpa-meaning")}>what your CGPA means</GuideLink>,
+          and for the marks behind each grade, the{" "}
+          <GuideLink href={routes.gradingSystem()}>grading system in Pakistan</GuideLink>.
         </p>
       ),
     },

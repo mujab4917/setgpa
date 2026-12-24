@@ -272,6 +272,18 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
           <Link href={routes.gpaVsCgpa()} className="font-semibold text-brand-700 underline underline-offset-4">
             the difference between GPA and CGPA
           </Link>
+          . You can also see{" "}
+          <Link href={routes.guide("cgpa-meaning")} className="font-semibold text-brand-700 underline underline-offset-4">
+            what your CGPA means
+          </Link>
+          , turn semester GPAs into a CGPA with the{" "}
+          <Link href={routes.sgpaToCgpa()} className="font-semibold text-brand-700 underline underline-offset-4">
+            SGPA to CGPA calculator
+          </Link>{" "}
+          or compare the{" "}
+          <Link href={routes.gradingSystem()} className="font-semibold text-brand-700 underline underline-offset-4">
+            grading system in Pakistan
+          </Link>
           .
         </p>
 

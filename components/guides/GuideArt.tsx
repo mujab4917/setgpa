@@ -4,7 +4,7 @@ import type { ArtId } from "@/data/articles/types";
  * Illustrations for the guides, drawn in code (no stock photos, so nothing to
  * license and nothing to download). Each one shows the idea of its guide:
  * a CGPA turning into a percentage, the letters of CGPA, semesters merging
- * into one number, a grade sheet, GPA beside CGPA.
+ * into one number, a grade sheet, GPA beside CGPA, one mark with two grades.
  *
  * Decorative only: the page title already says the same in words, so they are
  * hidden from screen readers. The viewBox is 480x320 and the scene is kept
@@ -151,12 +151,42 @@ function Versus() {
   );
 }
 
+/** The same mark, a different grade at two universities: the point of the guide. */
+function Marks() {
+  // Kept in the upper part of the picture: the hub lays a title card over the bottom.
+  const cards = [
+    { x: 250, y: 46, place: "University X", grade: "A", points: "4.00", bg: C.white, fg: C.ink, soft: C.muted, turn: 3 },
+    { x: 262, y: 142, place: "University Y", grade: "B", points: "3.00", bg: C.dark, fg: C.white, soft: C.peach, turn: -2 },
+  ];
+  return (
+    <>
+      <circle cx="40" cy="40" r="76" fill={C.peach} opacity=".5" />
+      <circle cx="440" cy="300" r="80" fill={C.dark} opacity=".15" />
+      <circle cx="118" cy="138" r="78" fill={C.terra} />
+      <text x="118" y="154" fontSize="62" fontWeight="800" fill={C.white} textAnchor="middle">80</text>
+      <text x="118" y="182" fontSize="17" fontWeight="700" fill={C.white} textAnchor="middle">marks</text>
+      {cards.map((c) => (
+        <g key={c.place}>
+          <path d={`M198 138 C 230 138 220 ${c.y + 40} 252 ${c.y + 40}`} stroke={C.terra} strokeWidth="3" fill="none" strokeLinecap="round" />
+          <g transform={`rotate(${c.turn} ${c.x + 90} ${c.y + 40})`}>
+            <rect x={c.x} y={c.y} width="180" height="80" rx="18" fill={c.bg} />
+            <text x={c.x + 20} y={c.y + 26} fontSize="13" fontWeight="700" fill={c.soft}>{c.place}</text>
+            <text x={c.x + 20} y={c.y + 66} fontSize="40" fontWeight="800" fill={c.fg}>{c.grade}</text>
+            <text x={c.x + 160} y={c.y + 64} fontSize="24" fontWeight="800" fill={c.soft} textAnchor="end">{c.points}</text>
+          </g>
+        </g>
+      ))}
+    </>
+  );
+}
+
 const scenes: Record<ArtId, () => React.JSX.Element> = {
   percent: Percent,
   terms: Terms,
   semesters: Semesters,
   gpa: Gpa,
   versus: Versus,
+  marks: Marks,
 };
 
 export function GuideArt({ art }: { art: ArtId }) {

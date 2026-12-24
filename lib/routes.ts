@@ -18,6 +18,7 @@ export const routes = {
   cgpaToPercentage: () => "/guides/cgpa-to-percentage",
   cgpaFullForm: () => "/guides/cgpa-full-form",
   sgpaToCgpa: () => "/guides/sgpa-to-cgpa",
+  gradingSystem: () => "/guides/grading-system-in-pakistan",
   /** Any guide kept in data/articles. */
   guide: (slug: string) => `/guides/${slug}`,
   city: (citySlug: string) => `/universities/${citySlug}`,
