@@ -6,13 +6,16 @@ import { GuideCover } from "@/components/guides/GuideCover";
 import { GuideHeroBand } from "@/components/guides/GuideHeroBand";
 import { GuideCta } from "@/components/guides/GuideParts";
 import { QuickAnswers } from "@/components/guides/QuickAnswers";
+import { VideoPlayer } from "@/components/guides/VideoPlayer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { getSummary, guideSummaries } from "@/data/guide-index";
+import { videos } from "@/data/videos";
 import { routes } from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo/schema";
+import { socialLinks } from "@/lib/site-config";
 
 /**
  * GUIDES HUB -> /guides
@@ -44,6 +47,7 @@ const goals = [
 export default function GuidesPage() {
   const [lead] = guideSummaries;
   const start = getSummary(routes.howToCalculateGpa());
+  const channel = socialLinks.find((link) => link.name === "YouTube")?.href;
 
   return (
     <>
@@ -157,6 +161,51 @@ export default function GuidesPage() {
           </ul>
         </Container>
       </section>
+
+      {/* ---------- Videos from the YouTube channel ---------- */}
+      {videos.length > 0 && (
+        <section aria-labelledby="videos-heading" className="py-10 sm:py-20">
+          <Container>
+            <h2 id="videos-heading" className="font-serif text-2xl font-semibold text-ink-900 sm:text-4xl">
+              Watch on YouTube
+            </h2>
+            <ul className="mt-5 space-y-10 sm:mt-8">
+              {videos.map((video) => (
+                <li key={video.id} className="grid items-start gap-5 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+                  <VideoPlayer id={video.id} title={video.title} image={video.image} />
+                  <div>
+                    <h3 className="font-serif text-xl font-semibold leading-snug text-ink-900 sm:text-3xl">{video.title}</h3>
+                    <p className="mt-2 text-sm font-semibold text-terracotta-600">{video.length}</p>
+                    <p className="mt-3 text-base leading-relaxed text-ink-700">{video.summary}</p>
+                    {channel && (
+                      <a
+                        href={channel}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-5 inline-flex rounded-full bg-ink-900 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-700"
+                      >
+                        More on the SetGPA channel
+                      </a>
+                    )}
+                    <p className="mt-5 text-xs leading-relaxed text-ink-700">
+                      Photos in the picture:{" "}
+                      {video.credits.map((credit, i) => (
+                        <span key={credit.href}>
+                          {i > 0 && "; "}
+                          <a href={credit.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                            {credit.label}
+                          </a>
+                        </span>
+                      ))}
+                      . {video.licence}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
 
       {/* ---------- Start here (the editor's pick) ---------- */}
       {start && (

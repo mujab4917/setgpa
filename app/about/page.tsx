@@ -10,7 +10,7 @@ import { getAllUniversitiesForSearch } from "@/lib/queries/universities";
 import { routes } from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { FOUNDER, founderJsonLd, webPageJsonLd } from "@/lib/seo/schema";
-import { siteConfig, socialLinks } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site-config";
 import { buildWhatsAppLink, generalFeedbackMessage } from "@/lib/whatsapp";
 
 /**
@@ -40,7 +40,7 @@ export default async function AboutPage() {
   const email = siteConfig.contactEmail.trim();
   const whatsappHref = buildWhatsAppLink(generalFeedbackMessage());
 
-  const linkedIn = socialLinks.find((link) => link.name === "LinkedIn")?.href;
+  const linkedIn = FOUNDER.linkedIn;
   const facts: Array<[string, string]> = [
     ["Website", "setgpa.com"],
     ["What it is", "Free GPA and CGPA calculators with a target GPA planner"],

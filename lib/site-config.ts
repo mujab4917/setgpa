@@ -80,7 +80,9 @@ export const siteConfig = {
 export const socialLinks = [
   { name: "Facebook", href: "https://www.facebook.com/", icon: "facebook" },
   { name: "Instagram", href: "https://www.instagram.com/setgpa", icon: "instagram" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/mujab-seo-analyst", icon: "linkedin" },
+  { name: "YouTube", href: "https://www.youtube.com/@setgpa", icon: "youtube" },
+  // SetGPA's company page. The founder's own profile is in lib/seo/schema.ts.
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/setgpa", icon: "linkedin" },
 ] as const;
 
 export type SocialIconName = (typeof socialLinks)[number]["icon"];

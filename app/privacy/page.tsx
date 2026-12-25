@@ -25,7 +25,7 @@ import { buildWhatsAppLink, generalFeedbackMessage } from "@/lib/whatsapp";
 const TITLE = "Privacy Policy";
 const DESCRIPTION =
   "How SetGPA handles your information: your GPA results stay in your browser, Google Analytics counts visits, and Google AdSense shows ads and uses cookies.";
-const UPDATED = "2026-12-01";
+const UPDATED = "2026-12-25";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -135,11 +135,23 @@ export default function PrivacyPage() {
       ),
     },
     {
+      id: "videos",
+      heading: "YouTube videos",
+      body: (
+        <p>
+          Some pages have a SetGPA video. The picture you see first is stored on this site. When you press play, the
+          video loads from YouTube (Google), which then receives your IP address and browser details and may use
+          cookies. We use YouTube&rsquo;s privacy-enhanced player, and{" "}
+          <External href="https://policies.google.com/privacy">Google&rsquo;s privacy policy</External> applies.
+        </p>
+      ),
+    },
+    {
       id: "links",
       heading: "WhatsApp and other links",
       body: (
         <p>
-          The site has links that open WhatsApp, Instagram, Facebook and LinkedIn, and links to universities&rsquo; own
+          The site has links that open WhatsApp, Instagram, Facebook, YouTube and LinkedIn, and links to universities&rsquo; own
           websites. When you follow one, you leave SetGPA and that service&rsquo;s own privacy policy applies. If you
           message us on WhatsApp, we see the number and the message you send, and we use them only to reply.
         </p>

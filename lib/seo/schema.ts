@@ -50,6 +50,8 @@ export const FOUNDER = {
   jobTitle: "SEO Analyst",
   employer: "dubizzle Labs",
   degree: "BS Software Engineering",
+  /** A personal profile, not the SetGPA company page in the site's social links. */
+  linkedIn: "https://www.linkedin.com/in/mujab-seo-analyst",
 } as const;
 
 function profileUrl(name: string): string | undefined {
@@ -62,7 +64,7 @@ function realProfile(href: string | undefined): string | undefined {
 }
 
 export function founderJsonLd() {
-  const sameAs = [realProfile(profileUrl("LinkedIn"))].filter(Boolean);
+  const sameAs = [FOUNDER.linkedIn];
   return {
     "@context": CONTEXT,
     "@type": "Person",
@@ -72,13 +74,13 @@ export function founderJsonLd() {
     url: absoluteUrl("/about"),
     worksFor: { "@type": "Organization", name: FOUNDER.employer },
     knowsAbout: ["SEO", "Software engineering", "University GPA and CGPA calculation"],
-    ...(sameAs.length > 0 ? { sameAs } : {}),
+    sameAs,
   };
 }
 
 /** Site-wide organisation: who runs SetGPA. Used on the homepage. */
 export function organizationJsonLd() {
-  const sameAs = [realProfile(profileUrl("Instagram")), realProfile(profileUrl("LinkedIn"))].filter(Boolean);
+  const sameAs = ["Instagram", "YouTube", "LinkedIn"].map((name) => realProfile(profileUrl(name))).filter(Boolean);
   return {
     "@context": CONTEXT,
     ...organizationNode(),
