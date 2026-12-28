@@ -155,6 +155,8 @@ export interface SeedUniversity {
   verified?: boolean;
   /** Where the verified table came from. Required when `verified` is true. */
   sourceNote?: string;
+  /** Replaces the generated grading paragraph, e.g. when no table is published. */
+  gradingNotes?: string;
   /** Year the institution was founded or granted university status. */
   established: number | null;
   sector: "Public" | "Private";

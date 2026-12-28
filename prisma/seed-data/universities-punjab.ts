@@ -521,6 +521,28 @@ export const punjabUniversities: SeedUniversity[] = [
     detail:
       "The University of Lahore's Gujrat campus brings the university's business, computing, allied health and social sciences programmes to the Gujrat district, following the grading policy in the University of Lahore Student Handbook.",
   },
+  {
+    citySlug: "gujrat",
+    name: "University of Chenab",
+    shortName: "UChenab",
+    slug: "university-of-chenab",
+    campus: "G.T. Road, Chenab Bridge",
+    website: "https://uchenab.edu.pk",
+    // No grade table is published on uchenab.edu.pk (checked December 2026), so
+    // this is the common private-university pattern, left unverified and without
+    // marks ranges. Use customGrades once the official table is available.
+    scale: "thirds",
+    gradingNotes:
+      "The University of Chenab has not published a grade table on its website. Until it does, this calculator uses the four point table with 0.33 steps that is common at private universities, from A (4.00) down to D (1.00) and F (0.00). Compare it with your result card before you rely on the number.",
+    established: 2021,
+    sector: "Private",
+    type: "General",
+    notableFor: "Private university on G.T. Road at the Chenab Bridge, upgraded from the University of Lahore's Gujrat campus.",
+    summary:
+      "Private university beside the Chenab Bridge, upgraded from the University of Lahore's Gujrat campus in 2021.",
+    detail:
+      "The University of Chenab, often called Chenab University, is a private university on G.T. Road beside the Chenab Bridge in Gujrat. The Higher Education Commission records that the University of Lahore's Gujrat campus was upgraded to the University of Chenab on 1 October 2021, and the university works under the University of Chenab Act 2021. Its departments include allied health sciences, business, computer science, languages, law, pharmacy, physical sciences, rehabilitation sciences and technology, and it teaches in fall and spring semesters.",
+  },
 
   // ------------------------------ GUJRANWALA -----------------------------
   {

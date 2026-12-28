@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { ArtId, CoverTone } from "@/data/articles/types";
 
 /**
- * The coloured band at the top of the guides hub and of every guide.
+ * The coloured band at the top of every guide and of the cities and universities pages.
  *
  * It is a gradebook page turned dark: graph-paper ruling in faint cream, and a
  * huge outlined symbol behind the headline (4.0, %, Σ ...) that says what the
@@ -26,6 +26,7 @@ const glyphs: Record<ArtId, string> = {
   gpa: "4.0",
   versus: "vs",
   marks: "80",
+  credits: "CH",
 };
 
 export function GuideHeroBand({
@@ -35,7 +36,7 @@ export function GuideHeroBand({
   children,
 }: {
   tone: CoverTone;
-  /** Picks the outlined symbol. The hub passes `glyph` instead. */
+  /** Picks the outlined symbol. Those pages pass `glyph` instead. */
   art?: ArtId;
   glyph?: string;
   children: ReactNode;

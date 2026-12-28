@@ -207,7 +207,7 @@ async function seedUniversities(cityIdBySlug: Map<string, string>): Promise<void
       universityType: university.type,
       notableFor: university.notableFor,
       gpaScale: scaleFor(university),
-      gradingSystemNotes: buildGradingNotes(university),
+      gradingSystemNotes: university.gradingNotes ?? buildGradingNotes(university),
       gpaExplanation: buildGpaExplanation(university),
       cgpaExplanation: buildCgpaExplanation(university),
       metaTitle: buildMetaTitle(university),

@@ -6,7 +6,7 @@ export type GuideCategory = "Basics" | "Conversion";
 export type CoverTone = "brand" | "marker" | "cream" | "terracotta";
 
 /** Which illustration a guide uses (drawn in components/guides/GuideArt.tsx). */
-export type ArtId = "percent" | "terms" | "semesters" | "gpa" | "versus" | "marks";
+export type ArtId = "percent" | "terms" | "semesters" | "gpa" | "versus" | "marks" | "credits";
 
 /** The illustration on a guide's card and page header. */
 export interface GuideCover {

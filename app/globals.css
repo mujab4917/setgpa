@@ -1001,3 +1001,99 @@
 @media (prefers-reduced-motion: reduce) {
   .city-bar { animation: none !important; }
 }
+
+/* ==========================================================================
+   GUIDES PAGE (/guides)
+   A wider page, and quick motion for its pictures and cards. CSS only.
+   ========================================================================== */
+
+:root:has([data-wide-page]) {
+  --container-max: 88rem;
+}
+
+@keyframes guide-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes guide-pop { from { opacity: 0; transform: translateY(26px) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes guide-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-13px); } }
+@keyframes guide-beat { 0%, 30%, 100% { transform: scale(1); } 15% { transform: scale(1.15); } }
+@keyframes guide-grow { from { transform: scaleY(0.55); } to { transform: scaleY(1); } }
+@keyframes guide-arrow { 0% { transform: translate(60px, -60px); opacity: 0; } 12% { opacity: 1; } 28%, 85% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(0, 0); opacity: 0; } }
+@keyframes guide-ring { from { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8); } to { box-shadow: 0 0 0 11px rgba(255, 255, 255, 0); } }
+
+@layer utilities {
+  .guide-paper {
+    background-image:
+      linear-gradient(rgba(47, 94, 73, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47, 94, 73, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+  }
+
+  .guide-rise { animation: guide-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+  .guide-pop { animation: guide-pop 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) var(--d, 0s) both; }
+  .guide-ring { animation: guide-ring 1.2s ease-out infinite; }
+  .guide-arrow { animation: guide-arrow 2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
+  /* Pictures on the guides page move; on guide articles they stay still. */
+  .art-live .art-bob { animation: guide-bob 2s ease-in-out var(--d, 0s) infinite; }
+  .art-live .art-beat {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: guide-beat 1.8s ease-in-out var(--d, 0s) infinite;
+  }
+  .art-live .art-grow {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: guide-grow 0.9s ease-in-out var(--d, 0s) infinite alternate;
+  }
+
+  /* A springier, quick version of the scroll reveal. */
+  :where(html.js) .reveal.reveal-pop:not(.is-visible) { transform: translateY(36px) scale(0.95); }
+  :where(html.js) .reveal.reveal-pop {
+    transition:
+      opacity 0.25s ease-out,
+      transform 0.35s cubic-bezier(0.34, 1.45, 0.64, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+/* The guide card under the mouse (or the keyboard) pops up sharp; the others
+   step back. Not on touch screens, where a tap would leave the rest blurred. */
+.guide-grid > li > article {
+  transition: translate 0.2s ease, scale 0.2s ease, filter 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+@media (hover: hover) {
+  .guide-grid > li:is(:hover, :focus-within) { z-index: 1; }
+  .guide-grid > li:is(:hover, :focus-within) > article {
+    translate: 0 -10px;
+    scale: 1.04;
+    border-color: var(--color-brand-600);
+    box-shadow: var(--shadow-elevation-3);
+  }
+  .guide-grid:has(> li:is(:hover, :focus-within)) > li:not(:is(:hover, :focus-within)) > article {
+    filter: blur(1.5px);
+    opacity: 0.8;
+  }
+  /* Their pictures hold still too, so the eye stays on one card. */
+  .guide-grid:has(> li:is(:hover, :focus-within)) > li:not(:is(:hover, :focus-within)) * {
+    animation-play-state: paused !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-grid > li > article { translate: none !important; scale: none !important; }
+}
+
+/* Fold-out answers glide open where the browser can animate height. */
+.guide-faq { interpolate-size: allow-keywords; }
+.guide-faq details::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.2s ease, content-visibility 0.2s allow-discrete;
+}
+.guide-faq details[open]::details-content { height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-rise, .guide-pop, .guide-ring, .guide-arrow,
+  .art-live .art-bob, .art-live .art-beat, .art-live .art-grow {
+    animation: none !important;
+  }
+}

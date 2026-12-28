@@ -6,7 +6,7 @@ import { OtherCities } from "@/components/cities/OtherCities";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cityFocus } from "@/data/focus-pages";
+import { cityFocus, universityFocus } from "@/data/focus-pages";
 import { FocusSections } from "@/components/universities/FocusSections";
 import { UniversityFaq } from "@/components/universities/UniversityFaq";
 import { breadcrumbJsonLd } from "@/lib/seo/schema";
@@ -176,7 +176,7 @@ export default async function CityPage({ params }: CityPageProps) {
         )}
       </section>
 
-        <CityGradingGuide cityName={city.name} citySlug={city.slug} universities={gradingOverview} />
+        <CityGradingGuide cityName={city.name} citySlug={city.slug} universities={gradingOverview.map((u) => ({ ...u, tableUnpublished: universityFocus[`${city.slug}/${u.slug}`]?.hideComparison }))} />
 
         {focus?.sections && <FocusSections sections={focus.sections} idPrefix="city" />}
         {focus?.faq && <UniversityFaq items={focus.faq} />}

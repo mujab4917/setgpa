@@ -263,6 +263,24 @@ export async function getAllUniversitiesForSearch(): Promise<UniversityListItem[
   }));
 }
 
+/** Sector and main field of every active university, for the counts on /universities. */
+export async function getUniversityDirectoryFacts() {
+  const universities = await prisma.university.findMany({
+    where: { isActive: true, city: { isActive: true } },
+    orderBy: { name: "asc" },
+    select: {
+      name: true,
+      shortName: true,
+      slug: true,
+      sector: true,
+      universityType: true,
+      city: { select: { slug: true } },
+    },
+  });
+
+  return universities.map(({ city, ...university }) => ({ ...university, citySlug: city.slug }));
+}
+
 /**
  * Every active university with its grade table attached, so the standalone
  * target GPA planner can let a student search their own university and get

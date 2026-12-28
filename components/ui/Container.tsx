@@ -9,7 +9,8 @@ export function Container({
   className?: string;
 }) {
   return (
-    <div className={`mx-auto w-full max-w-6xl px-4 sm:px-6 ${className}`}>
+    // A page with data-wide-page on it widens the header, content and footer together.
+    <div className={`mx-auto w-full max-w-[var(--container-max,72rem)] px-4 sm:px-6 ${className}`}>
       {children}
     </div>
   );

@@ -46,7 +46,7 @@ export interface FocusSection {
 }
 
 /** Questions that the generated FAQ in lib/seo/focus-faq.ts can leave out. */
-export type FocusFaqKey = "lowestPass" | "minus" | "percentage";
+export type FocusFaqKey = "lowestPass" | "minus" | "percentage" | "grading";
 
 export interface UniversityFocus {
   /** The <h1>: includes both "University of Gujrat" and "UOG". */
@@ -66,6 +66,8 @@ export interface UniversityFocus {
   extraFaq?: FaqItem[];
   /** Generated questions that do not fit this university's rules. */
   skipFaq?: FocusFaqKey[];
+  /** Leave out the "compared with other universities" section, e.g. when no table is published. */
+  hideComparison?: boolean;
 }
 
 /** Makerere's policy document: the grading table, degree classes, retakes and probation. */
@@ -813,6 +815,118 @@ export const universityFocus: Record<string, UniversityFocus> = {
     ],
   },
 
+  // UChenab: scholarship, attendance and calendar facts from uchenab.edu.pk. No grade table published there.
+  "gujrat/university-of-chenab": {
+    h1: "University of Chenab GPA Calculator & CGPA Calculator (UChenab Gujrat)",
+    heroDescription:
+      "Free GPA calculator and CGPA calculator for the University of Chenab, Gujrat, often called Chenab University. See the CGPA you need to keep each scholarship.",
+    metaTitle: "University of Chenab GPA & CGPA Calculator (Gujrat)",
+    metaDescriptions: [
+      "Free University of Chenab GPA and CGPA calculator for Gujrat students, with the CGPA needed to keep merit, need-based and sports scholarships.",
+      "Free University of Chenab GPA and CGPA calculator, with the CGPA needed to keep a UChenab scholarship.",
+      "Free University of Chenab GPA and CGPA calculator.",
+    ],
+    exampleCourses: [
+      { creditHours: 3, grade: "A" },
+      { creditHours: 3, grade: "B+" },
+      { creditHours: 3, grade: "B" },
+      { creditHours: 2, grade: "A-" },
+      { creditHours: 1, grade: "C+" },
+    ],
+    secondSemester: { gpa: 3.4, creditHours: 17 },
+    skipFaq: ["grading", "minus"],
+    hideComparison: true,
+    sections: [
+      {
+        id: "uchenab-grade-table",
+        heading: "Is there an official University of Chenab grade table?",
+        paragraphs: [
+          "We checked the university's website, scholarship policies and programme pages in December 2026 and found no published table of marks, letter grades and grade points. The calculator above therefore uses a four point table that is common at private universities, with no marks ranges, because any range we added would be a guess.",
+          "To check it, look at your result card. If a B+ counts as 3.33 and an A- as 3.67, the table matches. If it does not, send us the grade key printed on your transcript on WhatsApp and we will correct this page.",
+        ],
+        source: { label: "University of Chenab policies and notifications page, checked 28 December 2026", href: "https://uchenab.edu.pk/policies-notifications/" },
+      },
+      {
+        id: "uchenab-keep-scholarship",
+        heading: "CGPA needed to keep a UChenab scholarship",
+        paragraphs: [
+          "Scholarships are reviewed against your SGPA or CGPA, so work it out after every semester. The merit rules below are from the university's scholarship page, effective Fall 2026.",
+          "A stopped merit award can return once your CGPA is 3.50 again, and a stopped need-based award at 3.00, at most two times in a degree. The merit page also still prints an older Fall 2025 review table, so if you were admitted before Fall 2026, ask the Office of Student Affairs which rules apply to you.",
+        ],
+        table: {
+          caption: "SGPA or CGPA needed for each University of Chenab award",
+          head: ["Award", "Full award", "Reduced", "Stops"],
+          rows: [
+            ["Merit", "3.50 or above", "3.25 to 3.49", "Below 3.25"],
+            ["Need-based", "3.00 or above", "2.75 to 2.99", "Below 2.75"],
+            ["Sports", "2.00 or above", "Not stated", "Below 2.00"],
+          ],
+        },
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        source: { label: "University of Chenab merit, need-based and sports scholarship pages, checked 28 December 2026", href: "https://uchenab.edu.pk/merit-based-scholarship/" },
+      },
+      {
+        id: "uchenab-earn-scholarship",
+        heading: "GPA that can earn a scholarship at the University of Chenab",
+        paragraphs: [
+          "If you did not get a merit award at admission, students in the Open and Tier B programmes can still earn a 25% scholarship from the next semester: score an SGPA of 3.75 or above in the first semester, or reach a CGPA of 3.75 or above in any later one. Open programmes include computer science, business, English, mathematics, physics and the associate degrees.",
+          "For lateral entry into the 5th semester after an ADP, the marks and the CGPA in the table must both be met.",
+        ],
+        table: {
+          caption: "5th semester entry merit scholarship at the University of Chenab",
+          head: ["Marks", "CGPA", "Tuition scholarship"],
+          rows: [
+            ["90% and above", "3.85 and above", "75%"],
+            ["85% to below 90%", "3.70 to below 3.85", "60%"],
+            ["80% to below 85%", "3.50 to below 3.70", "40%"],
+            ["75% to below 80%", "3.25 to below 3.50", "20%"],
+          ],
+        },
+        source: { label: "University of Chenab Merit Based Scholarship page, checked 28 December 2026", href: "https://uchenab.edu.pk/merit-based-scholarship/" },
+      },
+      {
+        id: "uchenab-ms-scholarship",
+        heading: "MS, MPhil and MBA scholarship by CGPA",
+        paragraphs: [
+          "For MS, MPhil and MBA admission, the merit scholarship is based on your undergraduate CGPA from the university that awarded your degree.",
+        ],
+        table: {
+          caption: "University of Chenab postgraduate merit scholarship",
+          head: ["Undergraduate CGPA", "Tuition scholarship"],
+          rows: [
+            ["3.90 and above, or gold medallist", "60%"],
+            ["3.70 to below 3.90", "50%"],
+            ["3.50 to below 3.70", "35%"],
+            ["3.30 to below 3.50", "20%"],
+            ["Below 3.30", "Not eligible"],
+          ],
+        },
+        source: { label: "University of Chenab Merit Based Scholarship page, checked 28 December 2026", href: "https://uchenab.edu.pk/merit-based-scholarship/" },
+      },
+      {
+        id: "uchenab-semester-rules",
+        heading: "UChenab attendance, semesters and programme length",
+        paragraphs: [
+          "The university's programme pages ask for at least 75% attendance. In the Fall 2026 calendar, undergraduate classes start on 21 September 2026, mid-term exams run from 16 to 22 November, final exams from 11 to 24 January 2027, and results are declared on 28 January 2027.",
+          "As examples of length, the BS Business Analytics page sets 135 credit hours over 8 semesters, and the ADP in Physics is 70 credit hours over at least 4 and at most 6 regular semesters. Entry to the 5th semester of BS Physics after an ADP needs a CGPA of at least 2.0 out of 4.0.",
+        ],
+        links: [
+          { label: "University of Gujrat (UOG) GPA calculator", href: "/universities/gujrat/university-of-gujrat" },
+          { label: "UOL Gujrat GPA calculator", href: "/universities/gujrat/uol-gujrat" },
+        ],
+        source: { label: "University of Chenab academic calendar and programme pages, checked 28 December 2026", href: "https://uchenab.edu.pk/academic-calendar/" },
+      },
+    ],
+    extraFaq: [
+      { question: "Is Chenab University Gujrat the same as the University of Chenab?", answer: "Yes. Students often say Chenab University, and the official name is The University of Chenab, on G.T. Road beside the Chenab Bridge in Gujrat. It is not Chenab University of Science and Technology in Rahim Yar Khan." },
+      { question: "Was the University of Chenab the UOL Gujrat campus?", answer: "HEC records that the University of Lahore's Gujrat campus was upgraded to the University of Chenab on 1 October 2021. If you studied at the old campus, your grades may follow University of Lahore rules, so check the UOL Gujrat page." },
+      { question: "What CGPA do you need to keep a merit scholarship at UChenab?", answer: "At least 3.50 for the full award. From 3.25 to below 3.50 it is reduced, and below 3.25 it stops, under the rules effective Fall 2026." },
+      { question: "What GPA can earn a scholarship after admission at UChenab?", answer: "3.75 or above. An SGPA of 3.75 in the first semester, or a CGPA of 3.75 later, can earn 25% for students in Open and Tier B programmes who did not get a merit award at admission." },
+      { question: "How much attendance is required at the University of Chenab?", answer: "At least 75%, according to the university's programme pages." },
+      { question: "Does the University of Chenab publish its grading table?", answer: "We found none on its website in December 2026. This calculator uses a four point table common at private universities, so compare it with your result card." },
+    ],
+  },
+
   // UOL Gujrat: follows the UOL Student Handbook policy (no separate Gujrat table published).
   "gujrat/uol-gujrat": {
     h1: "UOL Gujrat GPA Calculator & CGPA Calculator (University of Lahore Gujrat Campus)",
@@ -854,7 +968,7 @@ export const universityFocus: Record<string, UniversityFocus> = {
           "SGPA is the sum of credit hours times grade points divided by the semester's credit hours, and CGPA applies the same formula across all semesters. An F must be repeated and stays on the transcript. An undergraduate may repeat a course graded below C and only the better grade counts in the CGPA, with fewer than 6 repeats in an eight-semester degree.",
           "Undergraduates are on probation when their CGPA is below 2.0, and a BS needs a CGPA of at least 2.00 to graduate. There are no supplementary exams in the semester system, an incomplete (I) lasts one semester and becomes an F if unresolved, and medals and positions go to students who passed courses on the first attempt.",
         ],
-        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }],
+        links: [{ label: "Check what GPA you need", href: "/target-gpa-calculator" }, { label: "University of Chenab GPA calculator", href: "/universities/gujrat/university-of-chenab" }],
         source: { label: "University of Lahore Student Handbook, sections 8, 10, 12, 13 and 17, checked December 2026", href: "https://virtual.uol.edu.pk/sites/default/files/2026-02/Student_Handbook.pdf" },
       },
     ],
@@ -4582,7 +4696,7 @@ export const cityFocus: Record<string, CityFocus> = {
         id: "gujrat-hec-list",
         heading: "How many universities are in Gujrat?",
         paragraphs: [
-          "HEC's recognised-universities list, checked on 19 December 2026, shows 3 institutions tagged to Gujrat: 1 public and 2 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 3 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
+          "HEC's recognised-universities list, checked on 19 December 2026, shows 3 institutions tagged to Gujrat: 1 public and 2 private, as HEC tags their sector. The page shows no list date, and campuses of universities based elsewhere are listed separately, so the number of places you can study here is higher. The list at the top of this page shows the 4 we have added so far, each with its own grade table; message us on WhatsApp if yours is missing.",
         ],
         source: { label: "HEC recognised universities list, checked 19 December 2026", href: "https://www.hec.gov.pk/english/universities/pages/recognised.aspx" },
       },
@@ -4610,6 +4724,7 @@ export const cityFocus: Record<string, CityFocus> = {
         links: [
           { label: "University of Gujrat (UOG) GPA calculator", href: routes.university("gujrat", "university-of-gujrat") },
           { label: "UOL Gujrat GPA calculator", href: routes.university("gujrat", "uol-gujrat") },
+          { label: "University of Chenab GPA calculator", href: routes.university("gujrat", "university-of-chenab") },
         ],
       },
     ],
@@ -4642,7 +4757,7 @@ export const cityFocus: Record<string, CityFocus> = {
       {
         question: "Which Gujrat universities have a GPA calculator on SetGPA?",
         answer:
-          "These Gujrat universities have their own calculator page: University of Gujrat (UOG), UOL Gujrat. Pick yours to open the calculator.",
+          "These Gujrat universities have their own calculator page: University of Gujrat (UOG), UOL Gujrat, University of Chenab. Pick yours to open the calculator.",
       },
       {
         question: "Do all Gujrat universities use the same grade table?",

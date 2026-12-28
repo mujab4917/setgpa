@@ -26,10 +26,12 @@ export function buildFocusFaq(
   const skip = new Set(focus?.skipFaq ?? []);
   const items: FaqItem[] = [];
 
-  items.push({
-    question: `What is the ${alias} grading system?`,
-    answer: `${name} uses a ${scale} scale with these grade points: ${table}. Each course's grade points are multiplied by its credit hours, and the total is divided by the total credit hours to give the GPA.`,
-  });
+  if (!skip.has("grading")) {
+    items.push({
+      question: `What is the ${alias} grading system?`,
+      answer: `${name} uses a ${scale} scale with these grade points: ${table}. Each course's grade points are multiplied by its credit hours, and the total is divided by the total credit hours to give the GPA.`,
+    });
+  }
 
   // Marks -> grade, only when the table really has marks ranges.
   const ranged = rules.filter(

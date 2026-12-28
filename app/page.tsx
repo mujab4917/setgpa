@@ -6,6 +6,7 @@ import { WhatsAppContact } from "@/components/feedback/WhatsAppContact";
 import { GradeExplorer } from "@/components/homepage/GradeExplorer";
 import { HeroFloaters } from "@/components/homepage/HeroFloaters";
 import { HeroGradebook } from "@/components/homepage/HeroGradebook";
+import { HomeVideos } from "@/components/homepage/HomeVideos";
 import { UniversityTicker } from "@/components/homepage/UniversityTicker";
 import { HeroBackdrop } from "@/components/layout/HeroBackdrop";
 import { ParallaxBand } from "@/components/layout/ParallaxBand";
@@ -262,6 +263,9 @@ export default async function HomePage() {
           <GradeExplorer spreads={gradeSpreads} />
         </Container>
       </section>
+      {/* ---------- YouTube videos ---------- */}
+      <HomeVideos />
+
       {/* ---------- Cities ---------- */}
       <section id="cities" aria-labelledby="cities-heading" className="scroll-mt-4 bg-white">
         <Container className="py-12 sm:py-20">

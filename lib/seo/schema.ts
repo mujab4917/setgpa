@@ -121,6 +121,27 @@ export function webPageJsonLd(input: {
   };
 }
 
+/** A SetGPA YouTube video shown on a page. */
+export function videoJsonLd(video: {
+  id: string;
+  title: string;
+  summary: string;
+  seconds: number;
+  uploaded: string;
+  image?: string;
+}) {
+  return {
+    "@context": CONTEXT,
+    "@type": "VideoObject",
+    name: video.title,
+    description: video.summary,
+    thumbnailUrl: video.image ? absoluteUrl(video.image) : `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`,
+    uploadDate: video.uploaded,
+    duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
+  };
+}
+
 /** An editorial guide. Self-contained, with author, publisher, image and dates. */
 export function articleJsonLd(input: {
   headline: string;

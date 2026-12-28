@@ -19,6 +19,8 @@ export interface OverviewUniversity {
   sector: string | null;
   universityType: string | null;
   gradeRules: OverviewGradeRule[];
+  /** No published grade table: counted in the city, left out of the comparison. */
+  tableUnpublished?: boolean;
 }
 
 export interface OverviewRow {
@@ -95,7 +97,7 @@ export function buildCityOverview(
   const total = universities.length;
   if (total === 0) return null;
 
-  const rows: OverviewRow[] = universities.map((university) => {
+  const rows: OverviewRow[] = universities.filter((u) => !u.tableUnpublished).map((university) => {
     const lowest = lowestPassing(university.gradeRules);
     return {
       slug: university.slug,
@@ -139,20 +141,20 @@ export function buildCityOverview(
   const aText = describeGroups(
     "An A is worth",
     groupBy(rows.filter((r) => r.aPoints !== null).map((r) => ({ label: r.label, value: points(r.aPoints as number) }))),
-    total,
+    rows.length,
   );
   if (aText) takeaways.push(aText);
 
   const bPlusText = describeGroups(
     "A B+ is worth",
     groupBy(rows.filter((r) => r.bPlusPoints !== null).map((r) => ({ label: r.label, value: points(r.bPlusPoints as number) }))),
-    total,
+    rows.length,
   );
   if (bPlusText) takeaways.push(bPlusText);
 
   const minus = rows.filter((r) => r.hasMinusGrades);
   if (total > 1) {
-    if (minus.length === total) {
+    if (minus.length === rows.length) {
       takeaways.push("Every table uses minus grades, but not the same ones, so check your own result card for the exact letters.");
     } else if (minus.length === 0) {
       takeaways.push("None of these tables use minus grades; a grade is a plain letter such as A, B+ or C.");
@@ -166,9 +168,16 @@ export function buildCityOverview(
   const lowestText = describeGroups(
     "The lowest passing grade is",
     groupBy(rows.filter((r) => r.lowestPass !== "-").map((r) => ({ label: r.label, value: r.lowestPass.replace(" = ", " (") + ")" }))),
-    total,
+    rows.length,
   );
   if (lowestText) takeaways.push(lowestText);
+
+  const unpublished = universities.filter((u) => u.tableUnpublished).map(labelOf);
+  if (unpublished.length > 0) {
+    takeaways.push(
+      `${joinNames(unpublished)} ${unpublished.length === 1 ? "has" : "have"} not published a grade table, so ${unpublished.length === 1 ? "it is" : "they are"} not compared here.`,
+    );
+  }
 
   // ---- FAQ ----
   const distinctA = new Set(rows.map((r) => r.aPoints)).size;

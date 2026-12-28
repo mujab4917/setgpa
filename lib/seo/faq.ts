@@ -32,7 +32,7 @@ function article(grade: string): string {
   return "AEFHILMNORSX".includes(first) ? "an" : "a";
 }
 
-export function buildUniversityFaq(university: UniversityDetail): FaqItem[] {
+export function buildUniversityFaq(university: UniversityDetail, skip: readonly string[] = []): FaqItem[] {
   const label = university.shortName ?? university.name;
   const scale = formatPoints(university.gpaScale);
   const items: FaqItem[] = [];
@@ -69,7 +69,7 @@ export function buildUniversityFaq(university: UniversityDetail): FaqItem[] {
 
   // The top of the grade table, taken straight from the GradeRule rows.
   const best = university.gradeRules[0];
-  if (best) {
+  if (best && !skip.includes("grading")) {
     items.push({
       question: `How many grade points is ${article(best.grade)} ${best.grade} worth at ${label}?`,
       answer: `${article(best.grade) === "an" ? "An" : "A"} ${best.grade} is worth ${formatGpa(
@@ -91,7 +91,7 @@ export function buildUniversityFaq(university: UniversityDetail): FaqItem[] {
 
   items.push({
     question: `Is this calculator official for ${label}?`,
-    answer: `No. This is an independent project, not a ${university.name} service. The grade table used here has been checked, but always confirm anything important with your own department.`,
+    answer: `No. This is an independent project, not a ${university.name} service. The grade table used here has ${university.isVerified ? "been checked" : "not been checked against a handbook yet"}, but always confirm anything important with your own department.`,
   });
 
   return items;

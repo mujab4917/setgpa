@@ -116,10 +116,10 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
 
   // Questions generated from this university's own data (lib/seo/faq.ts).
   const self = everyUniversity.find((u) => u.citySlug === citySlug && u.slug === universitySlug);
-  const insights = self ? buildGradeInsights(self, everyUniversity) : null;
+  const insights = self && !focus?.hideComparison ? buildGradeInsights(self, everyUniversity) : null;
 
   const faqItems = [
-    ...buildUniversityFaq(university),
+    ...buildUniversityFaq(university, focus?.skipFaq),
     ...(focus ? buildFocusFaq(university, university.shortName ?? university.name, focus) : []),
   ];
 

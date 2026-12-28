@@ -8,12 +8,19 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { ResponsiveDetails } from "@/components/ui/ResponsiveDetails";
 import { FocusSections } from "@/components/universities/FocusSections";
+import { OpenLinkedRegion } from "@/components/universities/OpenLinkedRegion";
+import { PakistanGuide } from "@/components/universities/PakistanGuide";
 import { UniversityFaq } from "@/components/universities/UniversityFaq";
 import { UniversitySearch } from "@/components/universities/UniversitySearch";
+import { QS_RANKING, THE_RANKED_COUNT, THE_RANKING, TOP_UNIVERSITIES } from "@/data/pakistan-universities";
 import { footerContent } from "@/data/site-content";
 import type { FocusSection } from "@/data/focus-pages";
 import type { FaqItem } from "@/lib/seo/faq";
-import { getAllUniversitiesForSearch, getAllUniversitiesWithGrading } from "@/lib/queries/universities";
+import {
+  getAllUniversitiesForSearch,
+  getAllUniversitiesWithGrading,
+  getUniversityDirectoryFacts,
+} from "@/lib/queries/universities";
 import { getRegion, REGION_ORDER, type Region } from "@/lib/regions";
 import { routes } from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -25,12 +32,11 @@ import type { UniversityListItem } from "@/types/domain";
 /**
  * ALL UNIVERSITIES -> /universities
  *
- * A directory, laid out like the index of a book rather than a grid of cards:
- * a search box on the dark band for the student who knows the name, then one
- * row per region with the region's name large on the left and its cities
- * flowing in columns on the right. Every university is a plain link in the
- * server-rendered HTML (only the search box needs JavaScript), so this page
- * is also what lets search engines reach all of them in one click.
+ * A search box on the dark band for the student who knows the name, then the
+ * written part about universities in Pakistan, then the full directory: one
+ * closed row per region that opens to its cities. Every university stays a
+ * plain link in the server-rendered HTML, closed or not, so this page is also
+ * what lets search engines reach all of them in one click.
  */
 
 const TITLE = "University GPA Calculator for Pakistan and Uganda";
@@ -69,7 +75,11 @@ const regionId = (region: Region) => `region-${region.toLowerCase().replace(/\s+
 const regionLabel = (region: Region) => (region === "Other" ? "Other places" : region);
 
 export default async function AllUniversitiesPage() {
-  const [universities, graded] = await Promise.all([getAllUniversitiesForSearch(), getAllUniversitiesWithGrading()]);
+  const [universities, graded, facts] = await Promise.all([
+    getAllUniversitiesForSearch(),
+    getAllUniversitiesWithGrading(),
+    getUniversityDirectoryFacts(),
+  ]);
   const stats = directoryStats(graded);
   const cityCount = new Set(universities.map((u) => u.citySlug)).size;
   const mostUsed = MOST_USED.filter((item) => universities.some((u) => `${u.citySlug}/${u.slug}` === item.key));
@@ -147,6 +157,20 @@ export default async function AllUniversitiesPage() {
               </a>
             ))}
           </nav>
+
+          <nav aria-label="On this page" className="mt-4 flex flex-wrap gap-x-5 text-sm font-semibold text-[#fbf6ea]">
+            {[
+              ["top-universities", "Top universities in Pakistan"],
+              ["universities-in-pakistan", "Universities by field"],
+              ["entry-tests", "Entry tests"],
+              ["all-universities", "All universities"],
+              ["faq-heading", "Questions"],
+            ].map(([id, label]) => (
+              <a key={id} href={`#${id}`} className="inline-flex min-h-10 items-center underline underline-offset-4 hover:text-marker-300">
+                {label}
+              </a>
+            ))}
+          </nav>
         </Container>
       </GuideHeroBand>
 
@@ -172,31 +196,60 @@ export default async function AllUniversitiesPage() {
         </Container>
       )}
 
-      {/* ---------- The index: one row per region ---------- */}
-      <div className="pb-2 pt-2 sm:pb-6 sm:pt-8">
-        {regions.map(({ region, cities, count }, index) => (
-          <section
-            key={region}
-            id={regionId(region)}
-            aria-labelledby={`${regionId(region)}-heading`}
-            className={`scroll-mt-20 ${index % 2 === 1 ? "bg-white/60" : ""}`}
-          >
-            <Container className="grid gap-3 py-6 sm:gap-6 sm:py-14 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
-              <div className="lg:sticky lg:top-24 lg:self-start">
-                <h2
-                  id={`${regionId(region)}-heading`}
-                  className="text-2xl font-extrabold leading-none tracking-[-0.03em] text-ink-900 sm:text-5xl"
-                >
-                  {regionLabel(region)}
-                </h2>
-                <p className="mt-1.5 text-sm text-ink-700 sm:mt-2 sm:text-base">
-                  <span className="font-bold text-brand-800">{count}</span>{" "}
-                  {count === 1 ? "university" : "universities"} in {cities.length}{" "}
-                  {cities.length === 1 ? "city" : "cities"}
-                </p>
-              </div>
+      {/* ---------- Pakistan: rankings, fields, entry tests ---------- */}
+      <div className="mt-6 sm:mt-12">
+        <PakistanGuide universities={facts} />
+      </div>
 
-              <div className="columns-1 gap-x-10 sm:columns-2 xl:columns-3">
+      {/* ---------- The index: one row per region ---------- */}
+      <section
+        id="all-universities"
+        aria-labelledby="all-universities-heading"
+        className="scroll-mt-20 pb-2 pt-8 sm:pb-6 sm:pt-14"
+      >
+        <Container>
+          <h2 id="all-universities-heading" className="text-2xl font-extrabold tracking-[-0.02em] text-ink-900 sm:text-4xl">
+            All universities by region
+          </h2>
+          <p className="mt-2 text-[15px] text-ink-700">Open your region, then pick your city and university.</p>
+
+          <div className="mt-5 space-y-3 sm:mt-7">
+            {regions.map(({ region, cities, count }) => (
+              <section
+                key={region}
+                id={regionId(region)}
+                aria-labelledby={`${regionId(region)}-heading`}
+                className="scroll-mt-24 overflow-hidden rounded-2xl border border-ink-900/10 bg-white shadow-elevation-1"
+              >
+                <details className="group/region">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 transition-colors hover:bg-brand-50 sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">
+                    <span className="min-w-0">
+                      <h2
+                        id={`${regionId(region)}-heading`}
+                        className="text-xl font-extrabold leading-tight tracking-[-0.02em] text-ink-900 sm:text-2xl"
+                      >
+                        {regionLabel(region)}
+                      </h2>
+                      <span className="mt-0.5 block text-sm text-ink-700">
+                        <span className="font-bold text-brand-800">{count}</span>{" "}
+                        {count === 1 ? "university" : "universities"} in {cities.length}{" "}
+                        {cities.length === 1 ? "city" : "cities"}
+                      </span>
+                    </span>
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="h-5 w-5 shrink-0 text-brand-700 transition-transform group-open/region:rotate-180"
+                    >
+                      <path d="m3.5 6 4.5 4.5L12.5 6" />
+                    </svg>
+                  </summary>
+                  <div className="columns-1 gap-x-10 border-t border-ink-900/10 px-4 pt-4 sm:columns-2 sm:px-6 sm:pt-6 lg:columns-3">
                 {cities.map((city) => (
                   <ResponsiveDetails
                     key={city.slug}
@@ -250,11 +303,14 @@ export default async function AllUniversitiesPage() {
                     </ul>
                   </ResponsiveDetails>
                 ))}
-              </div>
-            </Container>
-          </section>
-        ))}
-      </div>
+                  </div>
+                </details>
+              </section>
+            ))}
+          </div>
+        </Container>
+        <OpenLinkedRegion />
+      </section>
 
       {/* ---------- Written content: facts worked out from the grade tables ---------- */}
       <Container className="pb-2">
@@ -375,6 +431,24 @@ function buildDirectoryContent(
     {
       question: "Are the university GPA calculators free?",
       answer: "Yes. They are free, need no account, and nothing you enter is saved or shared.",
+    },
+    {
+      question: "Which is the number 1 university in Pakistan?",
+      answer: `${TOP_UNIVERSITIES[0].name} in Islamabad is the highest-placed Pakistani university in both ${QS_RANKING.name} and ${THE_RANKING.name}, with NUST second. Rankings score whole universities, so also compare your own subject.`,
+    },
+    {
+      question: "How many Pakistani universities are in the world rankings?",
+      answer: `${QS_RANKING.name} lists ${TOP_UNIVERSITIES.length} Pakistani universities. ${THE_RANKING.name} gives a place or band to ${THE_RANKED_COUNT}.`,
+    },
+    {
+      question: "How do I check if a university is recognised by HEC?",
+      answer:
+        "Look for the university, and the campus you want, in the list of recognised universities on the Higher Education Commission website, hec.gov.pk, before you apply.",
+    },
+    {
+      question: "Which entry test do I need for university admission in Pakistan?",
+      answer:
+        "It depends on the programme and university: MDCAT for MBBS and BDS, NET for NUST, ECAT for engineering in Punjab, the ETEA test for UET Peshawar, and FAST-NUCES takes its own test, the SAT or an NTS NAT test. Many others set their own test or admit on marks.",
     },
   ];
 
