@@ -28,6 +28,18 @@ I work as an SEO analyst, so the site was planned around search from the start.
 - **Internal linking:** related universities, city pages and guides link to each other
 - **One canonical domain:** `www` redirects permanently to the main domain
 
+## Search results
+
+**Google Search Console, 3 to 30 December 2026**
+
+- 31.6K impressions and 271 clicks, with weekly clicks up about 4.5x
+- 5.1K impressions and 48 clicks from Google's generative AI features
+
+**Seen in Google Pakistan, January 2027**
+
+- Cited in the AI Overview for "gpa vs cgpa"
+- On the first page for "nust gpa calculator" and "uet gpa calculator"
+
 ## Tech stack
 
 | Area | Tools |
